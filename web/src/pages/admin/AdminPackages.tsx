@@ -193,11 +193,158 @@ export const AdminPackages = () => {
     setBroadcastProgress(null);
     setTestOnlyAdmin(false);
 
-    let defaultNotes = '• New LMS Skill Assess Helper integrated with automated Ctrl+U keyboard shortcut.\n• Updated Safe Exam Browser (SEB 3.10.x) zero-detection whitelist signatures.\n• Enhanced AI accuracy and low-latency response generation.\n• Seamless in-place upgrade — no license key reset required.';
+    let defaultNotes = `Dear Users,
+
+We have released an important update for the LMS MCQ Helper and LMS Reasoning MCQ Helper extensions to give you full control during your quizzes and tests.
+
+🔔 What’s New in This Update?
+• Stopped Automatic Background Execution:
+In previous versions, when you clicked "Next Page", the extension would automatically run in the background and select an answer.
+Now fixed: The extension will remain completely idle and clean on every question. Nothing will run in the background without your command.
+
+• Strict Per-Question Hotkey Control:
+You now have 100% control over when each question is solved.
+Simply press the shortcut key for that specific question. It will calculate the answer, select the best option, show the derivation card, and immediately stop.
+When you click "Next", it will wait for you to press the shortcut again.
+
+• 100% Dual-Verification Accuracy:
+Enhanced step-by-step cross-checking for Quants, Mathematics, Verbal, and Multimodal Visual Reasoning diagrams.
+
+──────────────────────────────────────────────────────────
+📢 [TAMIL / TANGLISH EXPLANATION - முக்கிய அறிவிப்பு]:
+
+Unga quiz and test-la ungalukku full control irukkanum-nu LMS MCQ Helper & Reasoning MCQ Helper-la periya update kondu vanthurukkom:
+
+1. Automatic Background Run Fully Blocked:
+Munnala neenga "Next Page" click panna udaney, extension background-la automatic-ah run aagi answer select pannidum.
+Ippo athu completely fix panniyaachu! Neenga sollaama background-la ethuvum automatic-ah run aagathu. Extension complete idle & safe-ah irukkum.
+
+2. Ungalukku Mattumey Full Hotkey Control:
+Each and every question-ai eppo solve pannanum-nu neenga thaan mudivu pannuveenga.
+Specific question vandha udaney shortcut key press pannunga:
+• Athu correct answer calculate panni option-ai select pannum
+• Derivation card-ai kattitu udaney STOP aagidum
+• Neenga "Next" click pannappuram, thirumba shortcut press panna mattumey next question calculate aagum!
+
+3. 100% Dual-Verification Accuracy:
+Quants, Maths, Verbal, and Visual Reasoning diagram questions-ku extra cross-check step add panni accuracy upgrade pannirukkom.
+
+Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pannikkonga!`;
+
     if (pkg.package_code === 'FULL_ACCESS') {
-      defaultNotes = '• All 7 extensions upgraded: Skill Assess, LMS MCQs, Viva Explainer, Java, Python 3, and C coding helpers.\n• Full Ctrl+U multi-question auto-solver support for LMS skill tests.\n• Updated Safe Exam Browser (SEB 3.10.x) compatibility.\n• Faster Gemini AI inference engine with lower latency.';
+      defaultNotes = `Dear Users,
+
+We have released an important update for the LMS MCQ Helper and LMS Reasoning MCQ Helper extensions across the Full Access Suite to give you full control during your quizzes and tests.
+
+🔔 What’s New in This Update?
+• Stopped Automatic Background Execution:
+In previous versions, when you clicked "Next Page", the extension would automatically run in the background and select an answer.
+Now fixed: The extension will remain completely idle and clean on every question. Nothing will run in the background without your command.
+
+• Strict Per-Question Hotkey Control:
+You now have 100% control over when each question is solved.
+Simply press the shortcut key for that specific question. It will calculate the answer, select the best option, show the derivation card, and immediately stop.
+When you click "Next", it will wait for you to press the shortcut again.
+
+• 100% Dual-Verification Accuracy:
+Enhanced step-by-step cross-checking for Quants, Mathematics, Verbal, and Multimodal Visual Reasoning diagrams.
+
+──────────────────────────────────────────────────────────
+📢 [TAMIL / TANGLISH EXPLANATION - முக்கிய அறிவிப்பு]:
+
+Unga quiz and test-la ungalukku full control irukkanum-nu LMS MCQ Helper & Reasoning MCQ Helper-la periya update kondu vanthurukkom:
+
+1. Automatic Background Run Fully Blocked:
+Munnala neenga "Next Page" click panna udaney, extension background-la automatic-ah run aagi answer select pannidum.
+Ippo athu completely fix panniyaachu! Neenga sollaama background-la ethuvum automatic-ah run aagathu. Extension complete idle & safe-ah irukkum.
+
+2. Ungalukku Mattumey Full Hotkey Control:
+Each and every question-ai eppo solve pannanum-nu neenga thaan mudivu pannuveenga.
+Specific question vandha udaney shortcut key press pannunga:
+• Athu correct answer calculate panni option-ai select pannum
+• Derivation card-ai kattitu udaney STOP aagidum
+• Neenga "Next" click pannappuram, thirumba shortcut press panna mattumey next question calculate aagum!
+
+3. 100% Dual-Verification Accuracy:
+Quants, Maths, Verbal, and Visual Reasoning diagram questions-ku extra cross-check step add panni accuracy upgrade pannirukkom.
+
+Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pannikkonga!`;
+    } else if (pkg.package_code === 'QA_PLACEMENT') {
+      defaultNotes = `Dear Users,
+
+We have released an important update for the LMS MCQ Helper and LMS Reasoning MCQ Helper extensions to give you full control during your quizzes and tests.
+
+🔔 What’s New in This Update?
+• Stopped Automatic Background Execution:
+In previous versions, when you clicked "Next Page", the extension would automatically run in the background and select an answer.
+Now fixed: The extension will remain completely idle and clean on every question. Nothing will run in the background without your command.
+
+• Strict Per-Question Hotkey Control:
+You now have 100% control over when each question is solved.
+Simply press the shortcut key for that specific question. It will calculate the answer, select the best option, show the derivation card, and immediately stop.
+When you click "Next", it will wait for you to press the shortcut again.
+
+• 100% Dual-Verification Accuracy:
+Enhanced step-by-step cross-checking for Quants, Mathematics, Verbal, and Multimodal Visual Reasoning diagrams.
+
+──────────────────────────────────────────────────────────
+📢 [TAMIL / TANGLISH EXPLANATION - முக்கிய அறிவிப்பு]:
+
+Unga quiz and test-la ungalukku full control irukkanum-nu LMS MCQ Helper & Reasoning MCQ Helper-la periya update kondu vanthurukkom:
+
+1. Automatic Background Run Fully Blocked:
+Munnala neenga "Next Page" click panna udaney, extension background-la automatic-ah run aagi answer select pannidum.
+Ippo athu completely fix panniyaachu! Neenga sollaama background-la ethuvum automatic-ah run aagathu. Extension complete idle & safe-ah irukkum.
+
+2. Ungalukku Mattumey Full Hotkey Control:
+Each and every question-ai eppo solve pannanum-nu neenga thaan mudivu pannuveenga.
+Specific question vandha udaney shortcut key press pannunga:
+• Athu correct answer calculate panni option-ai select pannum
+• Derivation card-ai kattitu udaney STOP aagidum
+• Neenga "Next" click pannappuram, thirumba shortcut press panna mattumey next question calculate aagum!
+
+3. 100% Dual-Verification Accuracy:
+Quants, Maths, Verbal, and Visual Reasoning diagram questions-ku extra cross-check step add panni accuracy upgrade pannirukkom.
+
+Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pannikkonga!`;
     } else if (pkg.package_code === 'JAVA_QA') {
-      defaultNotes = '• Skill Assess Helper (Ctrl+U) added alongside Java Coding, Viva Paragraphs, and LMS MCQs.\n• SEB 3.10.x whitelist signatures updated.\n• Enhanced code generation accuracy.';
+      defaultNotes = `Dear Users,
+
+We have released an important update for the LMS MCQ Helper extension to give you full control during your quizzes and tests.
+
+🔔 What’s New in This Update?
+• Stopped Automatic Background Execution:
+In previous versions, when you clicked "Next Page", the extension would automatically run in the background and select an answer.
+Now fixed: The extension will remain completely idle and clean on every question. Nothing will run in the background without your command.
+
+• Strict Per-Question Hotkey Control:
+You now have 100% control over when each question is solved.
+Simply press the shortcut key for that specific question. It will calculate the answer, select the best option, show the derivation card, and immediately stop.
+When you click "Next", it will wait for you to press the shortcut again.
+
+• 100% Dual-Verification Accuracy:
+Enhanced step-by-step cross-checking for Quants, Mathematics, and Verbal questions.
+
+──────────────────────────────────────────────────────────
+📢 [TAMIL / TANGLISH EXPLANATION - முக்கிய அறிவிப்பு]:
+
+Unga quiz and test-la ungalukku full control irukkanum-nu LMS MCQ Helper-la periya update kondu vanthurukkom:
+
+1. Automatic Background Run Fully Blocked:
+Munnala neenga "Next Page" click panna udaney, extension background-la automatic-ah run aagi answer select pannidum.
+Ippo athu completely fix panniyaachu! Neenga sollaama background-la ethuvum automatic-ah run aagathu. Extension complete idle & safe-ah irukkum.
+
+2. Ungalukku Mattumey Full Hotkey Control:
+Each and every question-ai eppo solve pannanum-nu neenga thaan mudivu pannuveenga.
+Specific question vandha udaney shortcut key press pannunga:
+• Athu correct answer calculate panni option-ai select pannum
+• Derivation card-ai kattitu udaney STOP aagidum
+• Neenga "Next" click pannappuram, thirumba shortcut press panna mattumey next question calculate aagum!
+
+3. 100% Accuracy:
+Quants, Maths, and Verbal questions-ku extra cross-check step add panni accuracy upgrade pannirukkom.
+
+Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pannikkonga!`;
     }
     setBroadcastNotes(defaultNotes);
 
