@@ -18,19 +18,37 @@ export const ALL_TOOLS: Record<string, ToolGuide> = {
     id: 'mcq',
     name: 'LMS MCQ Helper',
     icon: '🎯',
-    badge: 'MCQ & Online Tests',
+    badge: 'MCQ & Online Tests (Auto)',
     shortcut: 'Ctrl + J',
     secondaryShortcut: 'Ctrl + I / F8',
     colorBorder: 'border-blue-500/40',
     colorBg: 'bg-blue-500/10',
     colorText: 'text-blue-400',
-    instructionTitle: 'How to use LMS MCQ Helper:',
+    instructionTitle: 'How to use LMS MCQ Helper (Auto Mode):',
     instructions: [
       'After attempting a quiz or question in Safe Exam Browser, press Ctrl + J (or Ctrl + I).',
       'The assistant will automatically analyze the question options and select the correct answer for you.',
-      'When you click "Next", you do NOT need to press Ctrl + J again! It runs continuously once triggered.'
+      'When you click "Next", press the shortcut again to solve the new question.'
     ],
-    tips: 'Continuous Mode: Press Ctrl + J once at the start of the quiz section and navigate smoothly.'
+    tips: 'Auto Mode: Solves and selects the radio option for you directly.'
+  },
+  mcq_manual: {
+    id: 'mcq_manual',
+    name: 'LMS MCQ Helper (Manual Selection)',
+    icon: '✋',
+    badge: 'Zero-Touch • Manual Selection Mode',
+    shortcut: 'Ctrl + J',
+    secondaryShortcut: 'Ctrl + I / F8',
+    colorBorder: 'border-emerald-500/40',
+    colorBg: 'bg-emerald-500/10',
+    colorText: 'text-emerald-400',
+    instructionTitle: 'How to use LMS MCQ Helper (Manual Selection):',
+    instructions: [
+      'In Safe Exam Browser, press Ctrl + J (or Ctrl + I / F8) on any quiz question.',
+      'A draggable solution card will appear showing the verified answer, derivation, and reasoning.',
+      'It NEVER auto-clicks or touches the webpage. You select the radio option yourself with 100% safety!'
+    ],
+    tips: 'Manual Selection: Clean popup display without automated webpage DOM clicks.'
   },
   skill_assess: {
     id: 'skill_assess',
@@ -145,6 +163,9 @@ export const ALL_TOOLS: Record<string, ToolGuide> = {
 export const getToolsForPackage = (packageCode?: string | null): ToolGuide[] => {
   const code = (packageCode || '').toUpperCase();
 
+  if (code === 'FULL_ACCESS_MANUAL' || code.includes('MANUAL')) {
+    return [ALL_TOOLS.mcq_manual, ALL_TOOLS.skill_assess, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python];
+  }
   if (code.includes('FULL') || code === 'FULL_ACCESS') {
     return [ALL_TOOLS.mcq, ALL_TOOLS.skill_assess, ALL_TOOLS.reasoning, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python];
   }

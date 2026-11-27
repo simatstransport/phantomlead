@@ -23,9 +23,15 @@ import {
 
 const packageGuides: Record<string, { purpose: string; badge: string; includes: string[]; highlight?: boolean }> = {
   FULL_ACCESS: {
-    purpose: 'Complete all-in-one assistant bundle with all 7 tools for MCQs, reasoning, multi-question skill assessments, viva, and multi-language programming.',
-    badge: 'Most Popular • All-in-One Suite',
+    purpose: 'Complete all-in-one assistant bundle with all 7 automated tools for MCQs, visual reasoning, skill assessments, viva, and programming.',
+    badge: 'Most Popular • Full Auto Suite',
     includes: ['LMS MCQ Helper', 'LMS Reasoning MCQ Helper', 'LMS Skill Assess Helper', 'Viva Paragraph Explainer', 'Java Coding Helper', 'Python 3 Coding Helper', 'C Coding Helper'],
+    highlight: true
+  },
+  FULL_ACCESS_MANUAL: {
+    purpose: 'Zero-touch stealth edition: Displays verified MCQ answers & derivations for you to select manually, plus viva, coding & skill assessment assistants.',
+    badge: 'Stealth • Manual Selection Edition',
+    includes: ['LMS MCQ Helper (Manual Selection)', 'LMS Skill Assess Helper', 'Viva Paragraph Explainer', 'Java Coding Helper', 'Python 3 Coding Helper', 'C Coding Helper'],
     highlight: true
   },
   JAVA_QA: {

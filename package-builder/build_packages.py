@@ -14,6 +14,10 @@ PACKAGES = {
         "version": "2.2.0",
         "alt_version": "2.3.0"
     },
+    "FULL_ACCESS_MANUAL": {
+        "extensions": ["lms_mcq_manual_selection", "viva_paragraph", "java_coding", "python_coding", "c_coding", "skill_assess"],
+        "version": "2.3.0"
+    },
     "PYTHON_C": {
         "extensions": ["python_coding", "c_coding"],
         "version": "2.0.0"

@@ -14,7 +14,23 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.2.0.zip",
     "alt_zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.3.0.zip",
-    "sha256": "e5b574974ef6cf6efdd4ea2699233e94edbb7bf4746b51de43ac1a844f8d66ed"
+    "sha256": "ac2b202127ec9c38bb60779f386ce72845f25be0b021d3e9c2a291757ec44611"
+  },
+  {
+    "package_code": "FULL_ACCESS_MANUAL",
+    "version": "2.3.0",
+    "alt_version": null,
+    "extensions": [
+      "lms_mcq_manual_selection",
+      "viva_paragraph",
+      "java_coding",
+      "python_coding",
+      "c_coding",
+      "skill_assess"
+    ],
+    "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_MANUAL_version-2.3.0.zip",
+    "alt_zip_path": null,
+    "sha256": "8487c26b758075f6e37832f0160fca8a49451653288f3a91fa1847455f0243c8"
   },
   {
     "package_code": "PYTHON_C",
@@ -38,7 +54,7 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_VIVA_version-2.0.0.zip",
     "alt_zip_path": null,
-    "sha256": "686bf09a946f4b45f879cb4dd4d958c1c0f7290f92799053b8068905fcb0d69a"
+    "sha256": "1f448ab90cfa548f0441c54a57059aac82d3e32c7dacea5c722a069f52a52e56"
   },
   {
     "package_code": "JAVA_QA",
@@ -52,7 +68,7 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.0.0.zip",
     "alt_zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.1.0.zip",
-    "sha256": "3dcfa490af0ddf61e45a69099df05ccb60f42c7b6a870560d25d4690bfea7bd0"
+    "sha256": "1b32ceec0828344852c26e9f2a94ac5b28b29a31c9f9dac2af9d865b83db95f6"
   },
   {
     "package_code": "QA_PLACEMENT",
