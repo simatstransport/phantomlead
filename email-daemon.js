@@ -117,21 +117,14 @@ const server = http.createServer((req, res) => {
                   </div>
 
                   <div class="highlights-box">
-                    <div style="font-size: 12px; font-weight: bold; color: #00ffff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">
-                      ⚡ What's New in This Release:
+                    <div style="font-size: 13px; font-weight: bold; color: #00ffff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
+                      ⚡ Release Briefing &amp; What's New:
                     </div>
-                    <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #e2e8f0; line-height: 1.7;">
-                      ${releaseNotes ? `<li>${releaseNotes.replace(/\n/g, '<br/>')}</li>` : `
-                      <li><strong>New LMS Skill Assess Helper:</strong> Seamless multi-question assessment solver with instant automated keyboard shortcut <code>Ctrl+U</code>.</li>
-                      <li><strong>SEB 3.10.x Compatibility:</strong> Updated integrity signatures and zero-detection background whitelist verification.</li>
-                      <li><strong>AI Engine Optimization:</strong> Low latency Gemini AI reasoning engine with enhanced code and viva answer generation.</li>
-                      <li><strong>Zero Data Loss Upgrade:</strong> Seamless in-place upgrade — keep your existing machine binding and license key without re-registration.</li>
-                      `}
-                    </ul>
+                    <div style="font-size: 13px; color: #e2e8f0; line-height: 1.7; white-space: pre-wrap; font-family: inherit;">${releaseNotes || `• Enhanced zero-detection background whitelist signatures.\n• Low latency AI reasoning engine with enhanced accuracy.\n• Seamless in-place upgrade — keep your existing machine binding and license key.`}</div>
                   </div>
 
                   <div style="text-align: center; margin: 28px 0 16px;">
-                    <a href="${downloadUrl || 'https://myphantolead.vercel.app/dashboard/licenses'}" class="btn">
+                    <a href="${downloadUrl || 'https://myopphantom.vercel.app/dashboard/licenses'}" class="btn">
                       Access Dashboard &amp; Download Update &rarr;
                     </a>
                   </div>
