@@ -10,11 +10,12 @@
       "java_coding",
       "python_coding",
       "c_coding",
+      "dbms_coding",
       "skill_assess"
     ],
     "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.2.0.zip",
     "alt_zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.3.0.zip",
-    "sha256": "41060d6d08a941966ab2db704724e4acc6585307bd2d3e14173cf5d35826ae9f"
+    "sha256": "6baa4e645e59944d93c29b6ac729bc8960f7ee3183961ef544b51474a9057be5"
   },
   {
     "package_code": "FULL_ACCESS_MANUAL",
@@ -26,11 +27,12 @@
       "java_coding",
       "python_coding",
       "c_coding",
+      "dbms_coding",
       "skill_assess"
     ],
     "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_MANUAL_version-2.3.0.zip",
     "alt_zip_path": null,
-    "sha256": "a4ef5b59849a332cebd89b95b6f028a4352e955aa0f90162b54fff7e69915234"
+    "sha256": "9ea3acb89367264a93d20dd5ea4175760d5b9ad586601a292fc3f3692feb0840"
   },
   {
     "package_code": "PYTHON_C",

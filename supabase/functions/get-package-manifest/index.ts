@@ -10,6 +10,7 @@ const PACKAGE_EXTENSIONS_MAP: Record<string, string[]> = {
     'java_coding',
     'python_coding',
     'c_coding',
+    'dbms_coding',
     'skill_assess'
   ],
   'FULL_ACCESS_MANUAL': [
@@ -18,6 +19,7 @@ const PACKAGE_EXTENSIONS_MAP: Record<string, string[]> = {
     'java_coding',
     'python_coding',
     'c_coding',
+    'dbms_coding',
     'skill_assess'
   ],
   'PYTHON_C': [

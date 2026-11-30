@@ -10,12 +10,12 @@ OUTPUT_DIR = os.path.join(BASE_DIR, "dist_packages")
 
 PACKAGES = {
     "FULL_ACCESS": {
-        "extensions": ["lms_mcq", "reasoning_mcq", "viva_paragraph", "java_coding", "python_coding", "c_coding", "skill_assess"],
+        "extensions": ["lms_mcq", "reasoning_mcq", "viva_paragraph", "java_coding", "python_coding", "c_coding", "dbms_coding", "skill_assess"],
         "version": "2.2.0",
         "alt_version": "2.3.0"
     },
     "FULL_ACCESS_MANUAL": {
-        "extensions": ["lms_mcq_manual_selection", "viva_paragraph", "java_coding", "python_coding", "c_coding", "skill_assess"],
+        "extensions": ["lms_mcq_manual_selection", "viva_paragraph", "java_coding", "python_coding", "c_coding", "dbms_coding", "skill_assess"],
         "version": "2.3.0"
     },
     "PYTHON_C": {

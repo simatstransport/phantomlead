@@ -154,6 +154,24 @@ export const ALL_TOOLS: Record<string, ToolGuide> = {
       'Click "Replace Code" to inject the Python 3 solution with clean indentation. Press Ctrl + T again to regenerate if needed.'
     ],
     tips: 'Zero indentation errors. Resolves data structure logic and test inputs cleanly.'
+  },
+  dbms: {
+    id: 'dbms',
+    name: 'DBMS & SQL Coding Helper',
+    icon: '🗄️',
+    badge: 'SQL Queries & PL/SQL',
+    shortcut: 'Ctrl + D',
+    colorBorder: 'border-indigo-500/40',
+    colorBg: 'bg-indigo-500/10',
+    colorText: 'text-indigo-400',
+    instructionTitle: 'How to use DBMS & SQL Coding Helper (Ctrl + D):',
+    instructions: [
+      'Place your cursor in the problem description or schema description area (outside the SQL editor).',
+      'Press Ctrl + D. A floating HUD solution overlay will appear in the bottom-right corner.',
+      'The AI analyzes relational schemas, tables, joins, and requirements to generate 100% verified SQL / PL-SQL queries.',
+      'Click "Replace Code" to automatically inject the SQL query into the code editor. Press Ctrl + D again to regenerate if needed.'
+    ],
+    tips: 'Specialized in complex SQL joins, aggregations, DDL, DML, subqueries, and PL/SQL blocks.'
   }
 };
 
@@ -164,10 +182,10 @@ export const getToolsForPackage = (packageCode?: string | null): ToolGuide[] => 
   const code = (packageCode || '').toUpperCase();
 
   if (code === 'FULL_ACCESS_MANUAL' || code.includes('MANUAL')) {
-    return [ALL_TOOLS.mcq_manual, ALL_TOOLS.skill_assess, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python];
+    return [ALL_TOOLS.mcq_manual, ALL_TOOLS.skill_assess, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python, ALL_TOOLS.dbms];
   }
   if (code.includes('FULL') || code === 'FULL_ACCESS') {
-    return [ALL_TOOLS.mcq, ALL_TOOLS.skill_assess, ALL_TOOLS.reasoning, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python];
+    return [ALL_TOOLS.mcq, ALL_TOOLS.skill_assess, ALL_TOOLS.reasoning, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python, ALL_TOOLS.dbms];
   }
   if (code.includes('JAVA_QA') || (code.includes('JAVA') && code.includes('QA'))) {
     return [ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.mcq, ALL_TOOLS.skill_assess];
