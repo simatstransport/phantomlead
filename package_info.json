@@ -15,7 +15,7 @@
     ],
     "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.2.0.zip",
     "alt_zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.3.0.zip",
-    "sha256": "6baa4e645e59944d93c29b6ac729bc8960f7ee3183961ef544b51474a9057be5"
+    "sha256": "d7a04ff4068d7a0663541a4059da3fc3c7ad104776c1d50d29ed67970592fc0e"
   },
   {
     "package_code": "FULL_ACCESS_MANUAL",
@@ -28,11 +28,11 @@
       "python_coding",
       "c_coding",
       "dbms_coding",
-      "skill_assess"
+      "skill_assess_manual_selection"
     ],
     "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_MANUAL_version-2.3.0.zip",
     "alt_zip_path": null,
-    "sha256": "9ea3acb89367264a93d20dd5ea4175760d5b9ad586601a292fc3f3692feb0840"
+    "sha256": "7a4dfd1a29c23ec22032ba6a94a46e98881228a78d41d5f230c891b4f8b2f669"
   },
   {
     "package_code": "PYTHON_C",
@@ -70,7 +70,7 @@
     ],
     "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.0.0.zip",
     "alt_zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.1.0.zip",
-    "sha256": "9bff4062dc46d7a986f7832141e0b56a7b10da322d7665b72506e3a551f42001"
+    "sha256": "247ecc5799a656047350f1fe24678be1e27301b5774e083bb96ce5d9b92fa10f"
   },
   {
     "package_code": "QA_PLACEMENT",
@@ -78,10 +78,11 @@
     "alt_version": null,
     "extensions": [
       "lms_mcq",
-      "reasoning_mcq"
+      "reasoning_mcq",
+      "skill_assess"
     ],
     "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\QA_PLACEMENT_version-2.2.0.zip",
     "alt_zip_path": null,
-    "sha256": "c1f76932f53f6a997a394a6a256eb9366250ffce642564a5e0de2ca4bf8b729b"
+    "sha256": "2d4ae534a94fb7325553a7ccbd9ae7d99d041854c1295daed0ee859d252eff7a"
   }
 ]

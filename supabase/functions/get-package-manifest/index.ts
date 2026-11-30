@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.7.1'
 
-// Default hardcoded mappings for fallback safety
+// Canonical extensions for each package
 const PACKAGE_EXTENSIONS_MAP: Record<string, string[]> = {
   'FULL_ACCESS': [
     'lms_mcq',
@@ -20,7 +20,7 @@ const PACKAGE_EXTENSIONS_MAP: Record<string, string[]> = {
     'python_coding',
     'c_coding',
     'dbms_coding',
-    'skill_assess'
+    'skill_assess_manual_selection'
   ],
   'PYTHON_C': [
     'python_coding',
@@ -38,7 +38,8 @@ const PACKAGE_EXTENSIONS_MAP: Record<string, string[]> = {
   ],
   'QA_PLACEMENT': [
     'lms_mcq',
-    'reasoning_mcq'
+    'reasoning_mcq',
+    'skill_assess'
   ]
 };
 
@@ -81,38 +82,33 @@ serve(async (req) => {
 
     const packageCode = licenseData.packages.package_code;
 
-    // First attempt: fetch authorized extensions from database
+    // Fetch authorized extensions from database table
     const { data: extensionsData, error: extError } = await supabaseClient
       .from('package_extensions')
       .select('extension_name')
       .eq('package_id', licenseData.packages.id)
       .eq('active', true)
 
-    let extensions: string[] = []
-    if (!extError && extensionsData && extensionsData.length > 0) {
-      extensions = extensionsData.map((e: any) => e.extension_name)
-    } else {
-      // Fallback to static mapping if database table row is missing or empty
-      extensions = PACKAGE_EXTENSIONS_MAP[packageCode] || []
-    }
+    const dbExtensions: string[] = (!extError && extensionsData) ? extensionsData.map((e: any) => e.extension_name) : []
+    const canonicalExtensions: string[] = PACKAGE_EXTENSIONS_MAP[packageCode] || []
 
-    // Double-check: ensure extensions is populated if mapped
-    if (extensions.length === 0 && PACKAGE_EXTENSIONS_MAP[packageCode]) {
-      extensions = PACKAGE_EXTENSIONS_MAP[packageCode]
-    }
+    // Union: always include both DB configured and canonical package extensions
+    const extensionsSet = new Set<string>([...dbExtensions, ...canonicalExtensions])
+    const extensions = Array.from(extensionsSet)
 
-    // Auto-sync back to package_extensions table if missing in DB
-    if ((!extensionsData || extensionsData.length === 0) && extensions.length > 0) {
-      try {
-        const rowsToInsert = extensions.map((ext: string) => ({
-          package_id: licenseData.packages.id,
-          extension_name: ext,
-          relative_path: `Application/Extensions/${ext}`,
-          active: true
-        }))
-        await supabaseClient.from('package_extensions').insert(rowsToInsert)
-      } catch (insertErr) {
-        console.error('Failed auto-syncing package_extensions:', insertErr)
+    // Sync any missing canonical extensions back into the database
+    for (const ext of canonicalExtensions) {
+      if (!dbExtensions.includes(ext)) {
+        try {
+          await supabaseClient.from('package_extensions').insert({
+            package_id: licenseData.packages.id,
+            extension_name: ext,
+            relative_path: `Application/Extensions/${ext}`,
+            active: true
+          })
+        } catch (insertErr) {
+          console.error(`Failed auto-syncing ${ext}:`, insertErr)
+        }
       }
     }
 

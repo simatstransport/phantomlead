@@ -15,7 +15,7 @@ PACKAGES = {
         "alt_version": "2.3.0"
     },
     "FULL_ACCESS_MANUAL": {
-        "extensions": ["lms_mcq_manual_selection", "viva_paragraph", "java_coding", "python_coding", "c_coding", "dbms_coding", "skill_assess"],
+        "extensions": ["lms_mcq_manual_selection", "viva_paragraph", "java_coding", "python_coding", "c_coding", "dbms_coding", "skill_assess_manual_selection"],
         "version": "2.3.0"
     },
     "PYTHON_C": {
@@ -32,7 +32,7 @@ PACKAGES = {
         "alt_version": "1.1.0"
     },
     "QA_PLACEMENT": {
-        "extensions": ["lms_mcq", "reasoning_mcq"],
+        "extensions": ["lms_mcq", "reasoning_mcq", "skill_assess"],
         "version": "2.2.0"
     }
 }

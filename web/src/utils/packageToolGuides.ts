@@ -54,12 +54,12 @@ export const ALL_TOOLS: Record<string, ToolGuide> = {
     id: 'skill_assess',
     name: 'LMS Skill Assess Helper',
     icon: '⚡',
-    badge: 'Multi-Question Assessment Solver',
+    badge: 'Multi-Question Assessment Solver (Auto)',
     shortcut: 'Ctrl + U',
     colorBorder: 'border-amber-500/40',
     colorBg: 'bg-amber-500/10',
     colorText: 'text-amber-400',
-    instructionTitle: 'How to use LMS Skill Assess Helper (Ctrl + U):',
+    instructionTitle: 'How to use LMS Skill Assess Helper (Auto Mode - Ctrl + U):',
     instructions: [
       'Open your multi-question skill assessment or comprehensive exam test page in Safe Exam Browser.',
       'Press Ctrl + U once anywhere on the test page.',
@@ -67,6 +67,24 @@ export const ALL_TOOLS: Record<string, ToolGuide> = {
       'Works seamlessly for single-page tests containing 10, 20, or more questions at once.'
     ],
     tips: 'One-Click Batch Solve: Press Ctrl + U on any skill assessment test page to auto-solve and select all options across the entire questionnaire.'
+  },
+  skill_assess_manual: {
+    id: 'skill_assess_manual',
+    name: 'LMS Skill Assess Helper (Manual Selection)',
+    icon: '⚡',
+    badge: 'Zero-Touch • Manual Selection Mode',
+    shortcut: 'Ctrl + U',
+    colorBorder: 'border-amber-500/40',
+    colorBg: 'bg-amber-500/10',
+    colorText: 'text-amber-400',
+    instructionTitle: 'How to use LMS Skill Assess Helper (Manual Selection - Ctrl + U):',
+    instructions: [
+      'Open your multi-question assessment test page in Safe Exam Browser.',
+      'Press Ctrl + U once anywhere on the test page.',
+      'A draggable floating card appears displaying verified answers, derivations, and step-by-step proofs for all questions simultaneously.',
+      'Zero DOM manipulation: it NEVER auto-clicks or touches the webpage. You select each radio option yourself with 100% safety!'
+    ],
+    tips: 'Manual Multi-Question Solve: Shows all question solutions in a clear card for you to manually select without automated webpage clicks.'
   },
   reasoning: {
     id: 'reasoning',
@@ -182,7 +200,7 @@ export const getToolsForPackage = (packageCode?: string | null): ToolGuide[] => 
   const code = (packageCode || '').toUpperCase();
 
   if (code === 'FULL_ACCESS_MANUAL' || code.includes('MANUAL')) {
-    return [ALL_TOOLS.mcq_manual, ALL_TOOLS.skill_assess, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python, ALL_TOOLS.dbms];
+    return [ALL_TOOLS.mcq_manual, ALL_TOOLS.skill_assess_manual, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python, ALL_TOOLS.dbms];
   }
   if (code.includes('FULL') || code === 'FULL_ACCESS') {
     return [ALL_TOOLS.mcq, ALL_TOOLS.skill_assess, ALL_TOOLS.reasoning, ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.c_code, ALL_TOOLS.python, ALL_TOOLS.dbms];
@@ -191,7 +209,7 @@ export const getToolsForPackage = (packageCode?: string | null): ToolGuide[] => 
     return [ALL_TOOLS.java, ALL_TOOLS.viva, ALL_TOOLS.mcq, ALL_TOOLS.skill_assess];
   }
   if (code.includes('QA') || code.includes('PLACEMENT')) {
-    return [ALL_TOOLS.mcq, ALL_TOOLS.reasoning];
+    return [ALL_TOOLS.mcq, ALL_TOOLS.reasoning, ALL_TOOLS.skill_assess];
   }
   if (code.includes('PYTHON') && code.includes('C')) {
     return [ALL_TOOLS.python, ALL_TOOLS.c_code];
