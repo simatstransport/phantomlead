@@ -13,9 +13,9 @@
       "dbms_coding",
       "skill_assess"
     ],
-    "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.2.0.zip",
-    "alt_zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.3.0.zip",
-    "sha256": "d7a04ff4068d7a0663541a4059da3fc3c7ad104776c1d50d29ed67970592fc0e"
+    "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.2.0.zip",
+    "alt_zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.3.0.zip",
+    "sha256": "6bf41a1c268f9babfa3176df68185c2a97c9a380de9dfbc04fc6f303166b9de5"
   },
   {
     "package_code": "FULL_ACCESS_MANUAL",
@@ -68,9 +68,9 @@
       "lms_mcq",
       "skill_assess"
     ],
-    "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.0.0.zip",
-    "alt_zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.1.0.zip",
-    "sha256": "247ecc5799a656047350f1fe24678be1e27301b5774e083bb96ce5d9b92fa10f"
+    "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.0.0.zip",
+    "alt_zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.1.0.zip",
+    "sha256": "0002a2fa4f56b5d6098dd56b26ea5bfc599d0a04868742a1b4a4c3e2fe024b9c"
   },
   {
     "package_code": "QA_PLACEMENT",
@@ -81,8 +81,8 @@
       "reasoning_mcq",
       "skill_assess"
     ],
-    "zip_path": "C:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\QA_PLACEMENT_version-2.2.0.zip",
+    "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\QA_PLACEMENT_version-2.2.0.zip",
     "alt_zip_path": null,
-    "sha256": "2d4ae534a94fb7325553a7ccbd9ae7d99d041854c1295daed0ee859d252eff7a"
+    "sha256": "8b356685543b5c2a0099ef0e0b00c17f936363059d22ff9b88025396d2465bfa"
   }
 ]
