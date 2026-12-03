@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../services/supabase';
 import { FeedbackModal } from '../components/FeedbackModal';
+import {
+  COMMON_DEPARTMENTS,
+  cleanIndianPhoneNumber,
+  isValidIndianPhoneNumber,
+  validateRealHumanName,
+  validateDepartment,
+} from '../utils/profileValidation';
 import { 
   CreditCard, 
   CheckCircle2,
@@ -14,12 +21,15 @@ import {
   User, 
   Phone, 
   School, 
-  GraduationCap, 
+  GraduationCap,
+  Building2,
   Package, 
   ChevronRight,
   ShieldCheck,
   Lock
 } from 'lucide-react';
+
+export { cleanIndianPhoneNumber, isValidIndianPhoneNumber };
 
 const packageGuides: Record<string, { purpose: string; badge: string; includes: string[]; highlight?: boolean }> = {
   FULL_ACCESS: {
@@ -126,34 +136,6 @@ export const getDiscountLabel = (months: number | null, packageCode?: string): s
   return null;
 };
 
-export const cleanIndianPhoneNumber = (raw: string): string => {
-  let digits = (raw || '').replace(/\D/g, '');
-  if (digits.length === 12 && digits.startsWith('91')) {
-    digits = digits.slice(2);
-  } else if (digits.length === 11 && digits.startsWith('0')) {
-    digits = digits.slice(1);
-  }
-  return digits;
-};
-
-export const isValidIndianPhoneNumber = (phone: string): { isValid: boolean; error?: string } => {
-  const cleaned = cleanIndianPhoneNumber(phone);
-  if (!cleaned) {
-    return { isValid: false, error: 'Phone number is required' };
-  }
-  if (cleaned.length < 10) {
-    return { isValid: false, error: `Enter complete 10-digit number (${cleaned.length}/10 entered)` };
-  }
-  if (cleaned.length > 10) {
-    return { isValid: false, error: 'Enter only 10 digits (without +91/0 prefix)' };
-  }
-  const firstDigit = cleaned.charAt(0);
-  if (!['6', '7', '8', '9'].includes(firstDigit)) {
-    return { isValid: false, error: 'Must begin with 6, 7, 8, or 9 for Indian mobile numbers' };
-  }
-  return { isValid: true };
-};
-
 export const CustomerPackages = () => {
   const [packages, setPackages] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -169,12 +151,20 @@ export const CustomerPackages = () => {
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
+    confirmPhone: '',
     collegeName: '',
+    department: '',
+    customDepartment: '',
     academicYear: '',
     upiId: ''
   });
 
   const [phoneTouched, setPhoneTouched] = useState(false);
+  const [confirmPhoneTouched, setConfirmPhoneTouched] = useState(false);
+  const [nameTouched, setNameTouched] = useState(false);
+  const [phoneOwnershipConfirmed, setPhoneOwnershipConfirmed] = useState(false);
+  const [detailsError, setDetailsError] = useState('');
+  const [verifyingDetails, setVerifyingDetails] = useState(false);
   const [submittingPayment, setSubmittingPayment] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [merchantUpiId, setMerchantUpiId] = useState('phantomlead@upi');
@@ -186,6 +176,14 @@ export const CustomerPackages = () => {
   const [currentUserEmail, setCurrentUserEmail] = useState<string>('');
 
   const phoneStatus = isValidIndianPhoneNumber(formData.phone);
+  const nameStatus = validateRealHumanName(formData.fullName);
+  const resolvedDepartment =
+    formData.department === 'Other'
+      ? formData.customDepartment.trim()
+      : formData.department.trim();
+  const phonesMatch =
+    cleanIndianPhoneNumber(formData.phone).length === 10 &&
+    cleanIndianPhoneNumber(formData.phone) === cleanIndianPhoneNumber(formData.confirmPhone);
 
   useEffect(() => {
     fetchPackages();
@@ -243,11 +241,18 @@ export const CustomerPackages = () => {
         .maybeSingle();
 
       if (customer) {
+        const cleanedSavedPhone = cleanIndianPhoneNumber(customer.phone || '');
+        const savedDept = (customer.department || '').trim();
+        const isKnownDept = (COMMON_DEPARTMENTS as readonly string[]).includes(savedDept) && savedDept !== 'Other';
+
         setFormData(prev => ({
           ...prev,
           fullName: customer.full_name || '',
-          phone: cleanIndianPhoneNumber(customer.phone || ''),
+          phone: cleanedSavedPhone,
+          confirmPhone: cleanedSavedPhone,
           collegeName: customer.college_name || '',
+          department: savedDept ? (isKnownDept ? savedDept : 'Other') : '',
+          customDepartment: savedDept && !isKnownDept ? savedDept : '',
           academicYear: customer.academic_year || ''
         }));
       }
@@ -275,45 +280,121 @@ export const CustomerPackages = () => {
 
   const handleDetailsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setDetailsError('');
+    setNameTouched(true);
     setPhoneTouched(true);
+    setConfirmPhoneTouched(true);
+
+    const nameValidation = validateRealHumanName(formData.fullName);
+    if (!nameValidation.isValid) {
+      setDetailsError(nameValidation.error || 'Please enter your genuine full name.');
+      return;
+    }
 
     const validation = isValidIndianPhoneNumber(formData.phone);
     if (!validation.isValid) {
-      alert(`Invalid Phone Number: ${validation.error}`);
+      setDetailsError(`Invalid Mobile Number: ${validation.error}`);
       return;
     }
 
     const cleanPhone = cleanIndianPhoneNumber(formData.phone);
-
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
-    const { data: existingCustomer } = await supabase
-      .from('customers')
-      .select('id')
-      .eq('user_id', user.id)
-      .maybeSingle();
-
-    if (existingCustomer) {
-      await supabase.from('customers').update({
-        full_name: formData.fullName,
-        phone: cleanPhone,
-        college_name: formData.collegeName,
-        academic_year: formData.academicYear
-      }).eq('id', existingCustomer.id);
-    } else {
-      await supabase.from('customers').insert({
-        user_id: user.id,
-        full_name: formData.fullName,
-        phone: cleanPhone,
-        college_name: formData.collegeName,
-        academic_year: formData.academicYear
-      });
+    const cleanConfirmPhone = cleanIndianPhoneNumber(formData.confirmPhone);
+    if (cleanPhone !== cleanConfirmPhone) {
+      setDetailsError('Mobile numbers do not match. Please re-enter the same 10-digit number.');
+      return;
     }
 
-    setFormData(prev => ({ ...prev, phone: cleanPhone }));
-    setStep(3);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!phoneOwnershipConfirmed) {
+      setDetailsError('Please confirm that this 10-digit mobile number belongs to you.');
+      return;
+    }
+
+    const trimmedCollege = formData.collegeName.trim();
+    if (trimmedCollege.length < 3) {
+      setDetailsError('Please enter your complete college or university name.');
+      return;
+    }
+
+    const deptValidation = validateDepartment(resolvedDepartment);
+    if (!deptValidation.isValid) {
+      setDetailsError(deptValidation.error || 'Please select or enter your department.');
+      return;
+    }
+
+    if (!formData.academicYear.trim()) {
+      setDetailsError('Please enter your academic year.');
+      return;
+    }
+
+    setVerifyingDetails(true);
+    try {
+      // Server-side verification: blocks dummy patterns & duplicate phone across other accounts, updates phone_verified
+      const { data: verifyData, error: verifyErr } = await supabase.functions.invoke('verify-phone-number', {
+        body: { phone: cleanPhone }
+      });
+
+      if (verifyErr) {
+        let serverMsg = verifyErr.message || 'Could not verify mobile number.';
+        try {
+          const ctx = await (verifyErr as any).context?.json?.();
+          if (ctx?.error) serverMsg = ctx.error;
+        } catch {}
+        setDetailsError(serverMsg);
+        return;
+      }
+
+      if (verifyData && verifyData.valid === false) {
+        setDetailsError(verifyData.error || 'Mobile number verification failed.');
+        return;
+      }
+
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const cleanName = formData.fullName.trim().replace(/\s+/g, ' ');
+      const nowIso = new Date().toISOString();
+
+      const { data: existingCustomer } = await supabase
+        .from('customers')
+        .select('id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (existingCustomer) {
+        const { error: updateErr } = await supabase.from('customers').update({
+          full_name: cleanName,
+          phone: cleanPhone,
+          college_name: trimmedCollege,
+          department: resolvedDepartment,
+          academic_year: formData.academicYear.trim(),
+          phone_verified: true,
+          phone_verified_at: nowIso,
+          updated_at: nowIso
+        }).eq('id', existingCustomer.id);
+        if (updateErr) throw updateErr;
+      } else {
+        const { error: insertErr } = await supabase.from('customers').insert({
+          user_id: user.id,
+          email: user.email,
+          full_name: cleanName,
+          phone: cleanPhone,
+          college_name: trimmedCollege,
+          department: resolvedDepartment,
+          academic_year: formData.academicYear.trim(),
+          phone_verified: true,
+          phone_verified_at: nowIso
+        });
+        if (insertErr) throw insertErr;
+      }
+
+      setFormData(prev => ({ ...prev, fullName: cleanName, phone: cleanPhone, confirmPhone: cleanPhone }));
+      setStep(3);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err: any) {
+      setDetailsError(err?.message || 'Could not save verified student details.');
+    } finally {
+      setVerifyingDetails(false);
+    }
   };
 
   const handlePaymentSubmit = async (e: React.FormEvent) => {
@@ -359,6 +440,7 @@ export const CustomerPackages = () => {
           candidateEmail: user.email,
           candidateName: formData.fullName || user.email?.split('@')[0],
           customerPhone: formData.phone || '',
+          department: resolvedDepartment || '',
           utrNumber: formData.upiId.trim(),
           packageNameSubmitted: selectedPackage.package_name,
           amountSubmitted: selectedPrice,
@@ -681,18 +763,47 @@ export const CustomerPackages = () => {
           </div>
 
           <form onSubmit={handleDetailsSubmit} className="space-y-4">
+            {detailsError && (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/40 text-rose-300 text-xs font-mono flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{detailsError}</span>
+              </div>
+            )}
+
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-slate-400" /> Full Name
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-slate-400" /> Full Name
+                </label>
+                {nameStatus.isValid ? (
+                  <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" /> Real Name Verified
+                  </span>
+                ) : nameTouched && (
+                  <span className="text-[11px] text-rose-400 font-mono flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5" /> Invalid name
+                  </span>
+                )}
+              </div>
               <input 
                 required 
                 type="text" 
                 value={formData.fullName} 
-                onChange={e => setFormData({...formData, fullName: e.target.value})} 
-                placeholder="e.g. John Doe"
-                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 text-white text-sm font-mono transition-all" 
+                onBlur={() => setNameTouched(true)}
+                onChange={e => {
+                  setNameTouched(true);
+                  setFormData({...formData, fullName: e.target.value});
+                }} 
+                placeholder="e.g. Karthik Subramanian"
+                className={`w-full px-4 py-2.5 bg-slate-950/80 border rounded-xl focus:outline-none focus:ring-2 text-white text-sm font-mono transition-all ${
+                  nameTouched && !nameStatus.isValid
+                    ? 'border-rose-500 focus:ring-rose-500/40 focus:border-rose-400'
+                    : 'border-white/10 focus:ring-emerald-500/40 focus:border-emerald-400'
+                }`}
               />
+              {nameTouched && !nameStatus.isValid && nameStatus.error && (
+                <span className="text-[11px] text-rose-400 font-mono mt-1 block">{nameStatus.error}</span>
+              )}
             </div>
 
             <div>
@@ -702,7 +813,7 @@ export const CustomerPackages = () => {
                 </label>
                 {phoneStatus.isValid ? (
                   <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" /> Valid
+                    <Check className="w-3.5 h-3.5" /> Valid 10-Digit
                   </span>
                 ) : phoneTouched && (
                   <span className="text-[11px] text-rose-400 font-mono flex items-center gap-1">
@@ -736,9 +847,59 @@ export const CustomerPackages = () => {
                   className="w-full px-4 py-2.5 bg-slate-950/80 text-white text-sm font-mono tracking-wider focus:outline-none"
                 />
               </div>
-              <span className="text-[11px] text-slate-500 mt-1 block">
-                Used to verify payment and support device license recovery.
-              </span>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Confirm 10-Digit Mobile Number
+                </label>
+                {phonesMatch ? (
+                  <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" /> Matched
+                  </span>
+                ) : confirmPhoneTouched && (
+                  <span className="text-[11px] text-rose-400 font-mono flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5" /> Numbers do not match
+                  </span>
+                )}
+              </div>
+              <div className={`relative flex rounded-xl overflow-hidden border transition-all ${
+                confirmPhoneTouched && !phonesMatch
+                  ? 'border-rose-500'
+                  : 'border-white/10 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/30'
+              }`}>
+                <div className="inline-flex items-center px-3.5 bg-slate-900 border-r border-white/10 text-slate-300 text-xs font-mono font-bold select-none gap-1.5">
+                  <span>🇮🇳</span>
+                  <span className="text-slate-400">+91</span>
+                </div>
+                <input
+                  required
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+                  placeholder="Re-enter your 10-digit number"
+                  value={formData.confirmPhone}
+                  onBlur={() => setConfirmPhoneTouched(true)}
+                  onChange={e => {
+                    setConfirmPhoneTouched(true);
+                    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+                    setFormData({...formData, confirmPhone: digitsOnly});
+                  }}
+                  className="w-full px-4 py-2.5 bg-slate-950/80 text-white text-sm font-mono tracking-wider focus:outline-none"
+                />
+              </div>
+              <label className="mt-2.5 flex items-start gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={phoneOwnershipConfirmed}
+                  onChange={e => setPhoneOwnershipConfirmed(e.target.checked)}
+                  className="mt-0.5 accent-emerald-500 rounded cursor-pointer"
+                />
+                <span>
+                  I verify this is my active personal 10-digit mobile number (used for UPI payment verification and license support).
+                </span>
+              </label>
             </div>
 
             <div>
@@ -757,7 +918,34 @@ export const CustomerPackages = () => {
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-slate-400" /> Academic Year / Branch
+                <Building2 className="w-3.5 h-3.5 text-cyan-400" /> Department
+              </label>
+              <select
+                required
+                value={formData.department}
+                onChange={e => setFormData({...formData, department: e.target.value})}
+                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 text-white text-sm font-mono transition-all"
+              >
+                <option value="" disabled className="bg-slate-950">Select your department</option>
+                {COMMON_DEPARTMENTS.map(dept => (
+                  <option key={dept} value={dept} className="bg-slate-950">{dept}</option>
+                ))}
+              </select>
+              {formData.department === 'Other' && (
+                <input
+                  required
+                  type="text"
+                  value={formData.customDepartment}
+                  onChange={e => setFormData({...formData, customDepartment: e.target.value})}
+                  placeholder="Enter your department (e.g. Biotechnology)"
+                  className="mt-2 w-full px-4 py-2.5 bg-slate-950/80 border border-cyan-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 text-white text-sm font-mono transition-all"
+                />
+              )}
+            </div>
+
+            <div>
+              <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
+                <GraduationCap className="w-3.5 h-3.5 text-slate-400" /> Academic Year
               </label>
               <input 
                 required 
@@ -765,7 +953,7 @@ export const CustomerPackages = () => {
                 value={formData.academicYear} 
                 onChange={e => setFormData({...formData, academicYear: e.target.value})} 
                 className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 text-white text-sm font-mono transition-all" 
-                placeholder="e.g. 3rd Year B.Tech CSE" 
+                placeholder="e.g. 3rd Year" 
               />
             </div>
 
@@ -779,9 +967,10 @@ export const CustomerPackages = () => {
               </button>
               <button 
                 type="submit" 
-                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                disabled={verifyingDetails}
+                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
               >
-                <span>Continue to Payment</span>
+                <span>{verifyingDetails ? 'Verifying Details...' : 'Continue to Payment'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

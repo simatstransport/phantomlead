@@ -1,17 +1,32 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../services/supabase';
-import { User, School, GraduationCap } from 'lucide-react';
+import { User, School, GraduationCap, Building2, Check, AlertCircle } from 'lucide-react';
+import {
+  COMMON_DEPARTMENTS,
+  validateRealHumanName,
+  validateDepartment,
+} from '../utils/profileValidation';
 
 export const OnboardingModal = ({ session, onComplete }: { session: any, onComplete: () => void }) => {
   const [loading, setLoading] = useState(true);
   const [needsOnboarding, setNeedsOnboarding] = useState(false);
+  const [hadCoreProfile, setHadCoreProfile] = useState(false);
   const [formData, setFormData] = useState({
     full_name: '',
     college_name: '',
+    department: '',
+    custom_department: '',
     academic_year: ''
   });
+  const [nameTouched, setNameTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  const nameCheck = validateRealHumanName(formData.full_name);
+  const resolvedDepartment =
+    formData.department === 'Other'
+      ? formData.custom_department.trim()
+      : formData.department.trim();
 
   useEffect(() => {
     const checkProfile = async () => {
@@ -19,12 +34,31 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
 
       const { data, error } = await supabase
         .from('customers')
-        .select('full_name, college_name, academic_year')
+        .select('full_name, college_name, department, academic_year')
         .eq('user_id', session.user.id)
         .single();
 
       if (!error && data) {
-        if (!data.full_name || !data.college_name || !data.academic_year) {
+        const hasValidName = Boolean(data.full_name && validateRealHumanName(data.full_name).isValid);
+        const hasCore = Boolean(data.full_name && data.college_name && data.academic_year);
+        setHadCoreProfile(hasCore);
+
+        const savedDept = (data.department || '').trim();
+        const isKnownDept = (COMMON_DEPARTMENTS as readonly string[]).includes(savedDept) && savedDept !== 'Other';
+
+        setFormData({
+          full_name: data.full_name || '',
+          college_name: data.college_name || '',
+          department: savedDept ? (isKnownDept ? savedDept : 'Other') : '',
+          custom_department: savedDept && !isKnownDept ? savedDept : '',
+          academic_year: data.academic_year || ''
+        });
+
+        if (!hasValidName || !data.college_name || !savedDept || !data.academic_year) {
+          if (data.full_name && !hasValidName) {
+            setNameTouched(true);
+            setError('Please enter your genuine full name (random words or invalid characters are not accepted).');
+          }
           setNeedsOnboarding(true);
         } else {
           onComplete(); // Already has everything
@@ -42,18 +76,39 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setSubmitting(true);
+    setNameTouched(true);
 
-    if (!formData.full_name || !formData.college_name || !formData.academic_year) {
-      setError('Please fill out all fields.');
-      setSubmitting(false);
+    const nameValidation = validateRealHumanName(formData.full_name);
+    if (!nameValidation.isValid) {
+      setError(nameValidation.error || 'Please enter your genuine full name.');
       return;
     }
 
+    const trimmedCollege = formData.college_name.trim();
+    if (trimmedCollege.length < 3) {
+      setError('Please enter your complete college or university name.');
+      return;
+    }
+
+    const deptValidation = validateDepartment(resolvedDepartment);
+    if (!deptValidation.isValid) {
+      setError(deptValidation.error || 'Please select or enter your department.');
+      return;
+    }
+
+    if (!formData.academic_year) {
+      setError('Please select your academic year.');
+      return;
+    }
+
+    setSubmitting(true);
+    const cleanName = formData.full_name.trim().replace(/\s+/g, ' ');
+
     try {
       const { data, error: updateError } = await supabase.from('customers').update({
-        full_name: formData.full_name,
-        college_name: formData.college_name,
+        full_name: cleanName,
+        college_name: trimmedCollege,
+        department: resolvedDepartment,
         academic_year: formData.academic_year,
         updated_at: new Date().toISOString()
       }).eq('user_id', session.user.id).select();
@@ -64,43 +119,47 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
         const { error: insertError } = await supabase.from('customers').insert({
           user_id: session.user.id,
           email: session.user.email,
-          full_name: formData.full_name,
-          college_name: formData.college_name,
+          full_name: cleanName,
+          college_name: trimmedCollege,
+          department: resolvedDepartment,
           academic_year: formData.academic_year,
           phone: ''
         });
         if (insertError) throw insertError;
       }
 
-      // Dispatch ONE-TIME High-Priority New Student Enrollment Alert to Admin
-      const apiUrl = typeof window !== 'undefined' && window.location.hostname !== 'localhost'
-        ? '/api/send-invoice'
-        : 'http://localhost:3001/api/send-invoice';
+      // Dispatch ONE-TIME High-Priority New Student Enrollment Alert only on first-time onboarding
+      if (!hadCoreProfile) {
+        const apiUrl = typeof window !== 'undefined' && window.location.hostname !== 'localhost'
+          ? '/api/send-invoice'
+          : 'http://localhost:3001/api/send-invoice';
 
-      // 1. Alert Admin about new enrolled candidate
-      fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          isNewUserAlert: true,
-          candidateEmail: session.user.email,
-          candidateName: formData.full_name,
-          collegeName: formData.college_name,
-          academicYear: formData.academic_year,
-          timestamp: new Date().toISOString(),
-        }),
-      }).catch(err => console.warn('[Admin alert notice]:', err));
+        // 1. Alert Admin about new enrolled candidate
+        fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            isNewUserAlert: true,
+            candidateEmail: session.user.email,
+            candidateName: cleanName,
+            collegeName: trimmedCollege,
+            department: resolvedDepartment,
+            academicYear: formData.academic_year,
+            timestamp: new Date().toISOString(),
+          }),
+        }).catch(err => console.warn('[Admin alert notice]:', err));
 
-      // 2. Dispatch Welcome & Protocol Guidelines Email to Candidate
-      fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          isWelcome: true,
-          toEmail: session.user.email,
-          toName: formData.full_name,
-        }),
-      }).catch(err => console.warn('[Candidate welcome mail error]:', err));
+        // 2. Dispatch Welcome & Protocol Guidelines Email to Candidate
+        fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            isWelcome: true,
+            toEmail: session.user.email,
+            toName: cleanName,
+          }),
+        }).catch(err => console.warn('[Candidate welcome mail error]:', err));
+      }
 
       setNeedsOnboarding(false);
       onComplete();
@@ -114,8 +173,8 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
   if (loading || !needsOnboarding) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-      <div className="w-full max-w-md relative overflow-hidden rounded-3xl glass-panel p-7 sm:p-8 shadow-2xl border border-white/10 modal-enter">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+      <div className="w-full max-w-md relative overflow-hidden rounded-3xl glass-panel p-7 sm:p-8 shadow-2xl border border-white/10 modal-enter my-auto">
         <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -123,7 +182,7 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
-              FIRST TIME ENROLLMENT
+              {hadCoreProfile ? 'PROFILE UPDATE REQUIRED' : 'FIRST TIME ENROLLMENT'}
             </span>
           </div>
 
@@ -131,28 +190,51 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
             Complete Your Student Profile
           </h2>
           <p className="text-xs text-slate-400 mb-6 leading-relaxed">
-            Please register your academic details to configure your workstation and bind security licenses.
+            Please register your genuine academic details to configure your workstation and bind security licenses.
           </p>
           
           {error && (
-            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 text-red-300 text-xs rounded-xl">
-              {error}
+            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 text-red-300 text-xs rounded-xl flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{error}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-emerald-400" /> Full Name
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-emerald-400" /> Full Name
+                </label>
+                {nameCheck.isValid ? (
+                  <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" /> Verified Format
+                  </span>
+                ) : nameTouched && (
+                  <span className="text-[11px] text-rose-400 font-mono flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5" /> Real name required
+                  </span>
+                )}
+              </div>
               <input 
                 type="text" 
                 required
                 value={formData.full_name} 
-                onChange={e => setFormData({...formData, full_name: e.target.value})}
-                className="w-full px-4 py-2.5 bg-slate-950/70 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-400 text-white font-mono text-sm transition-all"
-                placeholder="e.g. Alex Mercer"
+                onBlur={() => setNameTouched(true)}
+                onChange={e => {
+                  setNameTouched(true);
+                  setFormData({...formData, full_name: e.target.value});
+                }}
+                className={`w-full px-4 py-2.5 bg-slate-950/70 border rounded-xl focus:outline-none focus:ring-2 text-white font-mono text-sm transition-all ${
+                  nameTouched && !nameCheck.isValid
+                    ? 'border-rose-500/70 focus:ring-rose-500/40 focus:border-rose-400'
+                    : 'border-white/10 focus:ring-emerald-500/50 focus:border-emerald-400'
+                }`}
+                placeholder="e.g. Karthik Subramanian"
               />
+              {nameTouched && !nameCheck.isValid && nameCheck.error && (
+                <p className="text-[11px] text-rose-400 font-mono mt-1">{nameCheck.error}</p>
+              )}
             </div>
             
             <div>
@@ -165,13 +247,40 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
                 value={formData.college_name} 
                 onChange={e => setFormData({...formData, college_name: e.target.value})}
                 className="w-full px-4 py-2.5 bg-slate-950/70 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-400 text-white font-mono text-sm transition-all"
-                placeholder="e.g. National Institute of Technology"
+                placeholder="e.g. Saveetha School of Engineering"
               />
             </div>
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-pink-400" /> Academic Year / Branch
+                <Building2 className="w-3.5 h-3.5 text-cyan-400" /> Department
+              </label>
+              <select
+                required
+                value={formData.department}
+                onChange={e => setFormData({...formData, department: e.target.value})}
+                className="w-full px-4 py-2.5 bg-slate-950/70 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-400 text-white font-mono text-sm transition-all"
+              >
+                <option value="" disabled className="bg-slate-950">Select your department</option>
+                {COMMON_DEPARTMENTS.map(dept => (
+                  <option key={dept} value={dept} className="bg-slate-950">{dept}</option>
+                ))}
+              </select>
+              {formData.department === 'Other' && (
+                <input
+                  type="text"
+                  required
+                  value={formData.custom_department}
+                  onChange={e => setFormData({...formData, custom_department: e.target.value})}
+                  className="mt-2 w-full px-4 py-2.5 bg-slate-950/70 border border-cyan-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-400 text-white font-mono text-sm transition-all"
+                  placeholder="Enter your department (e.g. Biotechnology)"
+                />
+              )}
+            </div>
+
+            <div>
+              <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
+                <GraduationCap className="w-3.5 h-3.5 text-pink-400" /> Academic Year
               </label>
               <select 
                 required

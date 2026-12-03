@@ -20,7 +20,9 @@ type Customer = {
   full_name: string;
   email: string;
   phone: string | null;
+  phone_verified?: boolean | null;
   college_name: string | null;
+  department: string | null;
   academic_year: string | null;
   status: string;
   created_at: string;
@@ -40,7 +42,7 @@ export const AdminCustomers = () => {
   const fetchCustomers = async () => {
     const { data, error: queryError } = await supabase
       .from('customers')
-      .select('id, full_name, email, phone, college_name, academic_year, status, created_at')
+      .select('id, full_name, email, phone, phone_verified, college_name, department, academic_year, status, created_at')
       .order('created_at', { ascending: false });
 
     if (queryError) setError(queryError.message);
@@ -119,6 +121,7 @@ export const AdminCustomers = () => {
         (c.email || '').toLowerCase().includes(q) ||
         (c.phone || '').toLowerCase().includes(q) ||
         (c.college_name || '').toLowerCase().includes(q) ||
+        (c.department || '').toLowerCase().includes(q) ||
         (c.academic_year || '').toLowerCase().includes(q);
 
       const matchStatus = 
@@ -302,11 +305,16 @@ export const AdminCustomers = () => {
                           <div className="flex items-center gap-1.5 text-emerald-400">
                             <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span className="font-mono text-[11px] font-bold">+91 {customer.phone}</span>
+                            {customer.phone_verified && (
+                              <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono uppercase">
+                                Verified
+                              </span>
+                            )}
                           </div>
                         )}
                       </td>
 
-                      {/* College & Academic Year */}
+                      {/* College, Department & Academic Year */}
                       <td className="py-4 px-5">
                         {customer.college_name ? (
                           <div className="space-y-1">
@@ -314,10 +322,18 @@ export const AdminCustomers = () => {
                               <School className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                               <span>{customer.college_name}</span>
                             </div>
-                            {customer.academic_year && (
-                              <div className="flex items-center gap-1 text-[11px] text-slate-400 font-mono">
+                            {(customer.department || customer.academic_year) && (
+                              <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 font-mono">
                                 <GraduationCap className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                                <span>{customer.academic_year}</span>
+                                {customer.department && (
+                                  <span className="text-purple-300">{customer.department}</span>
+                                )}
+                                {customer.department && customer.academic_year && (
+                                  <span className="text-slate-600">&bull;</span>
+                                )}
+                                {customer.academic_year && (
+                                  <span>{customer.academic_year}</span>
+                                )}
                               </div>
                             )}
                           </div>

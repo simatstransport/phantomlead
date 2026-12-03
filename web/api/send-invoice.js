@@ -84,6 +84,7 @@ export default async function handler(req, res) {
         candidateEmail,
         candidateName,
         collegeName,
+        department,
         academicYear,
         timestamp,
         // UTR Submission Alert to Admin
@@ -150,8 +151,14 @@ export default async function handler(req, res) {
                   </div>
                   ${customerPhone ? `
                   <div class="row">
-                    <span class="label">Phone / Contact:</span>
-                    <span class="val">${customerPhone}</span>
+                    <span class="label">Verified Mobile:</span>
+                    <span class="val" style="color: #10b981;">+91 ${customerPhone}</span>
+                  </div>
+                  ` : ''}
+                  ${department ? `
+                  <div class="row">
+                    <span class="label">Department:</span>
+                    <span class="val">${department}</span>
                   </div>
                   ` : ''}
                   <div class="row">
@@ -474,8 +481,14 @@ export default async function handler(req, res) {
                     <span class="label">College / Institute:</span>
                     <span class="val">${collegeName || 'Not specified'}</span>
                   </div>
+                  ${department ? `
                   <div class="row">
-                    <span class="label">Academic Year / Batch:</span>
+                    <span class="label">Department:</span>
+                    <span class="val">${department}</span>
+                  </div>
+                  ` : ''}
+                  <div class="row">
+                    <span class="label">Academic Year:</span>
                     <span class="val">${academicYear || 'Not specified'}</span>
                   </div>
                   <div class="row">

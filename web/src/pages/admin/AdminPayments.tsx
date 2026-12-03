@@ -31,7 +31,7 @@ export const AdminPayments = () => {
   const fetchPayments = async () => {
     const { data, error } = await supabase
       .from('payments')
-      .select('*, customers(full_name, email), packages(package_name, package_code)')
+      .select('*, customers(full_name, email, phone, department, phone_verified), packages(package_name, package_code)')
       .order('submitted_at', { ascending: false });
     
     if (error) console.error(error);
@@ -168,6 +168,8 @@ export const AdminPayments = () => {
       const matchSearch = 
         (p.customers?.full_name || '').toLowerCase().includes(q) ||
         (p.customers?.email || '').toLowerCase().includes(q) ||
+        (p.customers?.phone || '').toLowerCase().includes(q) ||
+        (p.customers?.department || '').toLowerCase().includes(q) ||
         (p.packages?.package_name || '').toLowerCase().includes(q) ||
         (p.upi_transaction_id || '').toLowerCase().includes(q);
 
@@ -330,6 +332,17 @@ export const AdminPayments = () => {
                             <Mail className="w-3 h-3 text-slate-500" />
                             {p.customers?.email || 'No email registered'}
                           </span>
+                          {(p.customers?.phone || p.customers?.department) && (
+                            <span className="text-[10.5px] font-mono text-emerald-400/90 flex flex-wrap items-center gap-1.5 pt-0.5">
+                              {p.customers?.phone && <span>+91 {p.customers.phone}</span>}
+                              {p.customers?.phone_verified && (
+                                <span className="px-1 py-0.2 rounded bg-emerald-500/15 border border-emerald-500/30 text-[9px] text-emerald-300 uppercase">Verified</span>
+                              )}
+                              {p.customers?.department && (
+                                <span className="text-purple-300">• {p.customers.department}</span>
+                              )}
+                            </span>
+                          )}
                         </div>
                       </td>
 
