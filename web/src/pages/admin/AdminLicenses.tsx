@@ -1,12 +1,40 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import { supabase } from '../../services/supabase';
 import { 
   Trash2, AlertTriangle, Clock, Search, Plus, 
   Laptop, Shield, RefreshCw, X, Download, Loader2, Key, CheckCircle2, ShieldAlert,
-  CalendarPlus, Check, Mail, Timer, Infinity as InfinityIcon
+  CalendarPlus, Calendar, Check, Mail, Timer, Infinity as InfinityIcon
 } from 'lucide-react';
 import { downloadInstaller } from '../../utils/download';
 import { processAndSendInvoice } from '../../services/billingService';
+
+const formatLocalDateYMD = (d: Date) => {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
+
+const addDaysYMD = (ymd: string, days: number) => {
+  const [y, m, d] = ymd.split('-').map(Number);
+  const dt = new Date(y, (m || 1) - 1, (d || 1) + days);
+  return formatLocalDateYMD(dt);
+};
+
+const diffInclusiveDaysYMD = (fromYmd: string, toYmd: string) => {
+  if (!fromYmd || !toYmd) return 0;
+  const [y1, m1, d1] = fromYmd.split('-').map(Number);
+  const [y2, m2, d2] = toYmd.split('-').map(Number);
+  const start = Date.UTC(y1, m1 - 1, d1);
+  const end = Date.UTC(y2, m2 - 1, d2);
+  return Math.floor((end - start) / 86400000) + 1;
+};
+
+const buildLocalExpiryDate = (ymd: string, hhmm: string) => {
+  const [y, m, d] = ymd.split('-').map(Number);
+  const [hh, mm] = (hhmm || '23:59').split(':').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1, hh || 23, mm ?? 59, 59);
+};
 
 export const AdminLicenses = () => {
   const [licenses, setLicenses] = useState<any[]>([]);
@@ -30,7 +58,12 @@ export const AdminLicenses = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [customerEmail, setCustomerEmail] = useState('');
   const [packageCode, setPackageCode] = useState('FULL_ACCESS');
-  const [duration, setDuration] = useState<number | null>(null);
+  const [duration, setDuration] = useState<number | 'custom_date' | null>(null);
+  const [customFromDate, setCustomFromDate] = useState<string>(() => formatLocalDateYMD(new Date()));
+  const [customToDate, setCustomToDate] = useState<string>(() => addDaysYMD(formatLocalDateYMD(new Date()), 6));
+  const [customExpiryTime, setCustomExpiryTime] = useState<string>('23:59');
+  const fromDateInputRef = useRef<HTMLInputElement | null>(null);
+  const toDateInputRef = useRef<HTMLInputElement | null>(null);
   const [lifetimeExe, setLifetimeExe] = useState<'L' | 'A'>('L');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [modalMessage, setModalMessage] = useState({ type: '', text: '' });
@@ -400,9 +433,13 @@ export const AdminLicenses = () => {
   };
 
   const handleOpenModal = () => {
+    const today = formatLocalDateYMD(new Date());
     setCustomerEmail('');
     setPackageCode('FULL_ACCESS');
     setDuration(null);
+    setCustomFromDate(today);
+    setCustomToDate(addDaysYMD(today, 6));
+    setCustomExpiryTime('23:59');
     setLifetimeExe('L');
     setModalMessage({ type: '', text: '' });
     setIsModalOpen(true);
@@ -412,6 +449,31 @@ export const AdminLicenses = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setModalMessage({ type: '', text: '' });
+
+    let customExpiresIso: string | undefined;
+    let customDaysCount: number | undefined;
+
+    if (duration === 'custom_date') {
+      if (!customFromDate || !customToDate) {
+        setModalMessage({ type: 'error', text: 'Please select both From Date and To Date from the calendar.' });
+        setIsSubmitting(false);
+        return;
+      }
+      const daysDiff = diffInclusiveDaysYMD(customFromDate, customToDate);
+      if (daysDiff < 1) {
+        setModalMessage({ type: 'error', text: 'To Date must be on or after From Date.' });
+        setIsSubmitting(false);
+        return;
+      }
+      const exactExpiry = buildLocalExpiryDate(customToDate, customExpiryTime);
+      if (isNaN(exactExpiry.getTime()) || exactExpiry.getTime() <= Date.now()) {
+        setModalMessage({ type: 'error', text: 'Selected expiry date & time must be in the future.' });
+        setIsSubmitting(false);
+        return;
+      }
+      customExpiresIso = exactExpiry.toISOString();
+      customDaysCount = daysDiff;
+    }
 
     const { data: sessionData } = await supabase.auth.getSession();
     const token = sessionData?.session?.access_token;
@@ -431,7 +493,10 @@ export const AdminLicenses = () => {
       body: JSON.stringify({
         customer_email: customerEmail.trim(),
         package_code: packageCode,
-        duration_months: duration === null ? (lifetimeExe === 'A' ? 0 : null) : duration
+        duration_months: duration === 'custom_date'
+          ? -2
+          : (duration === null ? (lifetimeExe === 'A' ? 0 : null) : duration),
+        ...(customExpiresIso ? { custom_expires_at: customExpiresIso, custom_days: customDaysCount } : {})
       })
     });
 
@@ -447,7 +512,9 @@ export const AdminLicenses = () => {
     if (issuedKey) {
       const exeAssigned = duration === null 
         ? (lifetimeExe === 'A' ? 'SecureInstaller_A.exe (Admin-Controlled)' : 'SecureInstaller_L.exe (Lifetime Vault)')
-        : 'SecureInstaller_T.exe (Timed Edition)';
+        : duration === 'custom_date'
+          ? `SecureInstaller_T.exe (Time-Bomb • ${customDaysCount} Day${customDaysCount && customDaysCount > 1 ? 's' : ''}: ${customFromDate} → ${customToDate})`
+          : 'SecureInstaller_T.exe (Timed Edition)';
 
       // Selected package metadata
       const selectedPkg = availablePackages.find(p => p.package_code === packageCode);
@@ -1053,8 +1120,8 @@ export const AdminLicenses = () => {
 
       {/* Issue Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#0b0c14] border border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-5 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+          <div className="bg-[#0b0c14] border border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full max-h-[92vh] overflow-y-auto space-y-5 shadow-2xl relative my-auto">
             <button 
               onClick={() => setIsModalOpen(false)}
               className="absolute right-5 top-5 text-slate-400 hover:text-white"
@@ -1115,20 +1182,159 @@ export const AdminLicenses = () => {
 
               <div>
                 <label className="block text-xs font-mono font-bold text-slate-300 mb-1.5 uppercase">
-                  Duration (Months)
+                  Duration / Time-Bomb Mode
                 </label>
                 <select
-                  value={duration === null ? 'null' : duration}
-                  onChange={e => setDuration(e.target.value === 'null' ? null : parseInt(e.target.value))}
+                  value={duration === null ? 'null' : String(duration)}
+                  onChange={e => {
+                    const val = e.target.value;
+                    if (val === 'null') setDuration(null);
+                    else if (val === 'custom_date') setDuration('custom_date');
+                    else setDuration(parseInt(val));
+                  }}
                   className="w-full px-4 py-2.5 rounded-xl bg-black border border-white/10 text-white text-xs focus:border-purple-500 focus:outline-none font-mono"
                 >
                   <option value="null">∞ Lifetime Access (Select A or L EXE below)</option>
+                  <option value="custom_date">📅 Custom Date-to-Date Expiry (Calendar Time-Bomb) → T.exe</option>
                   <option value="1">1 Month (Sprint) → T.exe</option>
                   <option value="2">2 Months (Mid-Sem) → T.exe</option>
                   <option value="3">3 Months (Semester Pass) → T.exe</option>
                   <option value="-10">⚡ 10-Minute Demo Trial → T.exe</option>
                 </select>
               </div>
+
+              {/* Calendar Date-to-Date Picker for Time-Bomb */}
+              {duration === 'custom_date' && (() => {
+                const daysCount = diffInclusiveDaysYMD(customFromDate, customToDate);
+                const exactExp = customToDate ? buildLocalExpiryDate(customToDate, customExpiryTime) : null;
+                const isRangeValid = daysCount >= 1 && exactExp && exactExp.getTime() > Date.now();
+                return (
+                  <div className="p-4 rounded-2xl bg-slate-900/80 border border-amber-500/40 space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono font-bold text-amber-300 uppercase flex items-center gap-1.5">
+                        <Timer className="w-4 h-4 text-amber-400" /> Time-Bomb Calendar Range
+                      </span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/30 text-amber-200">
+                        T.exe Auto-Expire
+                      </span>
+                    </div>
+
+                    {/* Quick Day Presets */}
+                    <div className="grid grid-cols-6 gap-1">
+                      {[1, 2, 3, 7, 15, 30].map(d => {
+                        const isPresetActive = daysCount === d;
+                        return (
+                          <button
+                            key={d}
+                            type="button"
+                            onClick={() => setCustomToDate(addDaysYMD(customFromDate || formatLocalDateYMD(new Date()), d - 1))}
+                            className={`py-1.5 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                              isPresetActive
+                                ? 'bg-amber-500 text-slate-950 border-amber-400'
+                                : 'bg-black/60 text-slate-300 border-white/10 hover:border-amber-500/40'
+                            }`}
+                          >
+                            {d}d
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* From & To Date Calendar Inputs */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[10px] font-mono font-bold text-slate-300 mb-1 uppercase">
+                          From Date
+                        </label>
+                        <div className="relative flex items-center">
+                          <input
+                            ref={fromDateInputRef}
+                            type="date"
+                            required
+                            value={customFromDate}
+                            onChange={e => {
+                              const nextFrom = e.target.value;
+                              setCustomFromDate(nextFrom);
+                              if (customToDate && nextFrom > customToDate) {
+                                setCustomToDate(nextFrom);
+                              }
+                            }}
+                            className="w-full px-3 py-2 pr-9 rounded-xl bg-black border border-white/15 text-white text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => (fromDateInputRef.current as any)?.showPicker?.()}
+                            title="Open From Calendar"
+                            className="absolute right-2.5 text-amber-400 hover:text-amber-300 cursor-pointer"
+                          >
+                            <Calendar className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-mono font-bold text-slate-300 mb-1 uppercase">
+                          To Date (Expiry)
+                        </label>
+                        <div className="relative flex items-center">
+                          <input
+                            ref={toDateInputRef}
+                            type="date"
+                            required
+                            min={customFromDate}
+                            value={customToDate}
+                            onChange={e => setCustomToDate(e.target.value)}
+                            className="w-full px-3 py-2 pr-9 rounded-xl bg-black border border-white/15 text-white text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => (toDateInputRef.current as any)?.showPicker?.()}
+                            title="Open To Calendar"
+                            className="absolute right-2.5 text-amber-400 hover:text-amber-300 cursor-pointer"
+                          >
+                            <Calendar className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Cutoff Time & Summary */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center pt-1">
+                      <div>
+                        <label className="block text-[10px] font-mono font-bold text-slate-300 mb-1 uppercase">
+                          Expiry Time
+                        </label>
+                        <input
+                          type="time"
+                          required
+                          value={customExpiryTime}
+                          onChange={e => setCustomExpiryTime(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-white text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark]"
+                        />
+                      </div>
+
+                      <div className={`sm:col-span-2 p-2.5 rounded-xl border text-[11px] font-mono ${
+                        isRangeValid
+                          ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                          : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+                      }`}>
+                        {isRangeValid && exactExp ? (
+                          <div className="space-y-0.5">
+                            <div className="font-bold text-amber-300">
+                              ⏳ {daysCount} Calendar Day{daysCount > 1 ? 's' : ''} Active ({customFromDate} → {customToDate})
+                            </div>
+                            <div className="text-[10px] text-slate-300">
+                              Self-destructs: {exactExp.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })} at {exactExp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </div>
+                          </div>
+                        ) : (
+                          <span>Select a valid future date &amp; time range.</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Selection of EXE for Lifetime: A exe vs L exe */}
               {duration === null && (

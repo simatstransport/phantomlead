@@ -246,9 +246,9 @@ export const CustomerLicenses = () => {
       installerName = 'SecureInstaller_T.exe';
       editionLabel = `${license.duration_months} Month${license.duration_months > 1 ? 's' : ''} Term`;
       badgeColor = 'bg-amber-500/15 text-amber-300 border-amber-500/40';
-    } else if (license.expires_at) {
+    } else if (license.duration_months === -2 || license.expires_at) {
       installerName = 'SecureInstaller_T.exe';
-      editionLabel = 'Time-Bomb Term';
+      editionLabel = license.duration_months === -2 ? 'Custom Date Time-Bomb' : 'Time-Bomb Term';
       badgeColor = 'bg-amber-500/15 text-amber-300 border-amber-500/40';
     } else if (license.duration_months === 0) {
       installerName = 'SecureInstaller_A.exe';
