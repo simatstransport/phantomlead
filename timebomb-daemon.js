@@ -12,7 +12,7 @@ const nodemailer = require(path.join(__dirname, 'web', 'node_modules', 'nodemail
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://wgxxitydatuoyjnxuvqw.supabase.co';
 const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndneHhpdHlkYXR1b3lqbnh1dnF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0Mzc0NDEsImV4cCI6MjEwNzAxMzQ0MX0.fGbnNvfFNOpbVUb1KzaxUF_2PBarovyX3pU58HVEoA0';
 const GMAIL_USER = process.env.GMAIL_USER || 'brokenvidplay0@gmail.com';
-const GMAIL_APP_PASSWORD = (process.env.GMAIL_APP_PASSWORD || 'uyfc tvol tsfc kwob').replace(/\s+/g, '');
+const GMAIL_APP_PASSWORD = (process.env.GMAIL_APP_PASSWORD || 'twjh usbh hrcz rlkn').replace(/\s+/g, '');
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -83,7 +83,7 @@ async function sendExpiryEmail(toEmail, toName, packageName) {
           </p>
 
           <p style="text-align: center;">
-            <a href="https://phantomlead.com/dashboard/packages" class="btn">Renew License &rarr;</a>
+            <a href="https://opphantomsafe.vercel.app/dashboard/packages" class="btn">Renew License &rarr;</a>
           </p>
         </div>
         <div class="footer">
@@ -98,6 +98,7 @@ async function sendExpiryEmail(toEmail, toName, packageName) {
   try {
     await transporter.sendMail({
       from: `"PhantomLead Expiration Daemon" <${GMAIL_USER}>`,
+      replyTo: `"PhantomLead Support Desk" <support@phantomlead.com>`,
       to: toEmail,
       subject: `[NOTICE] License Duration Expired - PhantomLead Workstation`,
       html,

@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 
+const PORTAL_URL = process.env.PORTAL_BASE_URL || 'https://opphantomsafe.vercel.app';
 const GMAIL_USER = process.env.GMAIL_USER || 'brokenvidplay0@gmail.com';
 const GMAIL_APP_PASSWORD = (process.env.GMAIL_APP_PASSWORD || 'twjh usbh hrcz rlkn').replace(/\s+/g, '');
 
@@ -14,10 +15,8 @@ const transporter = nodemailer.createTransport({
 export default async function handler(req, res) {
   // Production CORS Hardening
   const allowedOrigins = [
+    PORTAL_URL,
     'https://opphantomsafe.vercel.app',
-    'https://myopphantom.vercel.app',
-    'https://myphantolead.vercel.app',
-    'https://phantomlead.vercel.app',
     'http://localhost:5173',
     'http://localhost:3000'
   ];
@@ -177,7 +176,7 @@ export default async function handler(req, res) {
                 </div>
 
                 <div style="text-align: center;">
-                  <a href="https://opphantomsafe.vercel.app/admin/payments" class="btn">Open Admin Payments to Approve &rarr;</a>
+                  <a href="${PORTAL_URL}/admin/payments" class="btn">Open Admin Payments to Approve &rarr;</a>
                 </div>
               </div>
               <div class="footer">
@@ -254,6 +253,9 @@ export default async function handler(req, res) {
                 <p style="font-size: 13px; color: #00ffff; font-family: monospace;">
                   Support: support@phantomlead.com
                 </p>
+                <div style="text-align: center; margin-top: 20px;">
+                  <a href="${PORTAL_URL}/dashboard/packages" style="display: inline-block; padding: 10px 20px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">Open Student Portal &rarr;</a>
+                </div>
               </div>
               <div class="footer">
                 PhantomLead Security Platforms &bull; Central Identity Dispatch
@@ -315,7 +317,7 @@ export default async function handler(req, res) {
                   To select a new package, log into your student workstation portal anytime:
                 </p>
                 <p style="text-align: center;">
-                  <a href="https://opphantomsafe.vercel.app/dashboard/packages" style="display: inline-block; padding: 10px 20px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">View Available Packages &rarr;</a>
+                  <a href="${PORTAL_URL}/dashboard/packages" style="display: inline-block; padding: 10px 20px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">View Available Packages &rarr;</a>
                 </p>
               </div>
               <div class="footer">
@@ -409,7 +411,7 @@ export default async function handler(req, res) {
                 </div>
 
                 <div style="text-align: center; margin: 28px 0 16px;">
-                  <a href="${downloadUrl || 'https://opphantomsafe.vercel.app/dashboard/licenses'}" class="btn">
+                  <a href="${downloadUrl || `${PORTAL_URL}/dashboard/licenses`}" class="btn">
                     Access Dashboard &amp; Download Update &rarr;
                   </a>
                 </div>
@@ -500,6 +502,9 @@ export default async function handler(req, res) {
                 <p style="font-size: 12px; color: #64748b; margin-top: 20px;">
                   This is a single-time automated briefing dispatched only upon first-time profile submission. No routine login alerts are sent.
                 </p>
+                <div style="text-align: center; margin-top: 20px;">
+                  <a href="${PORTAL_URL}/admin/customers" style="display: inline-block; padding: 10px 20px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">View Student Directory &rarr;</a>
+                </div>
               </div>
               <div class="footer">
                 PhantomLead Security Telemetry &bull; Admin Incident Protocol
@@ -611,6 +616,9 @@ export default async function handler(req, res) {
                 <p style="font-size: 13px; color: #94a3b8; line-height: 1.5;">
                   You do not need to generate a new key or re-install the software. Your existing machine binding and license key will remain authorized through this new expiration timestamp.
                 </p>
+                <div style="text-align: center; margin-top: 20px;">
+                  <a href="${PORTAL_URL}/dashboard/licenses" style="display: inline-block; padding: 10px 20px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">View Active Licenses &rarr;</a>
+                </div>
               </div>
               <div class="footer">
                 &copy; ${new Date().getFullYear()} PhantomLead Security Platforms. support@phantomlead.com
@@ -652,12 +660,15 @@ export default async function handler(req, res) {
                 </p>
 
                 <p style="font-size: 14px; color: #94a3b8; line-height: 1.6;">
-                  From your student portal, you can select customized package bundles for automated LMS multiple-choice questions, oral viva explainer paragraph generators, and coding assistants (Java, Python 3, C).
+                  From your student portal, you can select customized package bundles for automated LMS multiple-choice questions, reasoning &amp; skill assessments, oral viva explainer paragraph generators, and coding assistants (Java, Python 3, C, DBMS/SQL).
                 </p>
 
                 <p style="font-size: 13px; color: #64748b;">
                   If you have already submitted proof of payment, your license key and installation manual PDF will be emailed to you immediately upon Admin verification.
                 </p>
+                <div style="text-align: center; margin-top: 22px;">
+                  <a href="${PORTAL_URL}/dashboard/packages" style="display: inline-block; padding: 11px 22px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">Open Student Dashboard &rarr;</a>
+                </div>
               </div>
               <div class="footer">
                 &copy; ${new Date().getFullYear()} PhantomLead Security Platforms. support@phantomlead.com
@@ -756,6 +767,9 @@ export default async function handler(req, res) {
                     2. 📘 <strong>PhantomLead-Installation-Manual.pdf</strong> &mdash; Step-by-step SEB Setup &amp; HWID Registration<br/>
                     3. ⚡ <strong>PhantomLead-Tool-Usage-Guide.pdf</strong> &mdash; Complete Shortcut Keys &amp; Operation Protocols for <strong>${packageName}</strong>
                   </p>
+                </div>
+                <div style="text-align: center; margin-top: 24px;">
+                  <a href="${PORTAL_URL}/dashboard/licenses" style="display: inline-block; padding: 12px 24px; background: #00ffff; color: #000; font-weight: 800; text-decoration: none; border-radius: 6px; font-size: 13px;">Open Licenses &amp; Download Installer &rarr;</a>
                 </div>
               </div>
               <div class="footer">
