@@ -124,7 +124,7 @@ const server = http.createServer((req, res) => {
                   </div>
 
                   <div style="text-align: center; margin: 28px 0 16px;">
-                    <a href="${downloadUrl || 'https://myopphantom.vercel.app/dashboard/licenses'}" class="btn">
+                    <a href="${downloadUrl || 'https://opphantomsafe.vercel.app/dashboard/licenses'}" class="btn">
                       Access Dashboard &amp; Download Update &rarr;
                     </a>
                   </div>

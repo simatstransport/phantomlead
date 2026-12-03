@@ -82,7 +82,7 @@ serve(async (req) => {
       : 'https://api-preprod.phonepe.com/apis/pg-sandbox'
 
     const callbackUrl = `${supabaseUrl}/functions/v1/phonepe-webhook`
-    const returnUrl = redirect_url || 'https://phantomlead.vercel.app/dashboard/licenses'
+    const returnUrl = redirect_url || 'https://opphantomsafe.vercel.app/dashboard/licenses'
 
     // Amount in Paise (e.g. ₹2000 = 200000 paise)
     const amountInPaise = Math.round(Number(amount) * 100)

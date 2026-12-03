@@ -14,6 +14,8 @@ const transporter = nodemailer.createTransport({
 export default async function handler(req, res) {
   // Production CORS Hardening
   const allowedOrigins = [
+    'https://opphantomsafe.vercel.app',
+    'https://myopphantom.vercel.app',
     'https://myphantolead.vercel.app',
     'https://phantomlead.vercel.app',
     'http://localhost:5173',
@@ -168,7 +170,7 @@ export default async function handler(req, res) {
                 </div>
 
                 <div style="text-align: center;">
-                  <a href="https://myphantolead.vercel.app/admin/payments" class="btn">Open Admin Payments to Approve &rarr;</a>
+                  <a href="https://opphantomsafe.vercel.app/admin/payments" class="btn">Open Admin Payments to Approve &rarr;</a>
                 </div>
               </div>
               <div class="footer">
@@ -306,7 +308,7 @@ export default async function handler(req, res) {
                   To select a new package, log into your student workstation portal anytime:
                 </p>
                 <p style="text-align: center;">
-                  <a href="https://myphantolead.vercel.app/dashboard/packages" style="display: inline-block; padding: 10px 20px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">View Available Packages &rarr;</a>
+                  <a href="https://opphantomsafe.vercel.app/dashboard/packages" style="display: inline-block; padding: 10px 20px; background: #00ffff; color: #000; font-weight: bold; text-decoration: none; border-radius: 6px; font-size: 13px;">View Available Packages &rarr;</a>
                 </p>
               </div>
               <div class="footer">
@@ -400,7 +402,7 @@ export default async function handler(req, res) {
                 </div>
 
                 <div style="text-align: center; margin: 28px 0 16px;">
-                  <a href="${downloadUrl || 'https://myopphantom.vercel.app/dashboard/licenses'}" class="btn">
+                  <a href="${downloadUrl || 'https://opphantomsafe.vercel.app/dashboard/licenses'}" class="btn">
                     Access Dashboard &amp; Download Update &rarr;
                   </a>
                 </div>
