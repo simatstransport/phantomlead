@@ -18,6 +18,7 @@ import { CustomerPackages } from './pages/CustomerPackages';
 import { CustomerInstallation } from './pages/CustomerInstallation';
 import { CustomerLicenses } from './pages/CustomerLicenses';
 import { CustomerReviews } from './pages/CustomerReviews';
+import { BlockedPage } from './pages/BlockedPage';
 import { PackageToolsUsageCard } from './components/PackageToolsUsageCard';
 import { OnboardingModal } from './components/OnboardingModal';
 import { PageTransitionLoader } from './components/PageTransitionLoader';
@@ -1030,35 +1031,18 @@ function App() {
   const [session, setSession] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isBlocked, setIsBlocked] = useState(false);
   const [onboarded, setOnboarded] = useState(false);
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      checkAdmin(session?.user?.id);
-      if (session?.user) {
-        dispatchGreetingEmail(session.user);
-      }
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setSession(session);
-      checkAdmin(session?.user?.id);
-      // Only dispatch greeting on SIGNED_IN event for brand-new users, never on TOKEN_REFRESHED or tab focus
-      if (event === 'SIGNED_IN' && session?.user) {
-        dispatchGreetingEmail(session.user);
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const checkAdmin = async (userId: string | undefined) => {
+  const checkUserAccess = async (user: any, shouldGreet = false) => {
+    const userId = user?.id;
     if (!userId) {
       setIsAdmin(false);
+      setIsBlocked(false);
       setLoading(false);
       return;
     }
+
     const { data } = await supabase.from('profiles').select('role').eq('id', userId).single();
     let isUserAdmin = data?.role === 'admin' || data?.role === 'co_admin';
 
@@ -1071,8 +1055,7 @@ function App() {
           .eq('key', 'co_admins')
           .single();
         if (coSetting && Array.isArray(coSetting.value)) {
-          const userObj = (await supabase.auth.getUser()).data.user;
-          const userEmail = userObj?.email?.toLowerCase();
+          const userEmail = user?.email?.toLowerCase();
           const isCoAdmin = coSetting.value.some((c: any) => 
             (c.id && c.id === userId) || (c.email && c.email.toLowerCase() === userEmail)
           );
@@ -1085,9 +1068,69 @@ function App() {
       }
     }
 
+    let blocked = false;
+    if (!isUserAdmin) {
+      try {
+        const { data: custByUid } = await supabase
+          .from('customers')
+          .select('status')
+          .eq('user_id', userId)
+          .maybeSingle();
+
+        if (custByUid?.status === 'BLOCKED') {
+          blocked = true;
+        } else if (!custByUid && user?.email) {
+          const { data: custByEmail } = await supabase
+            .from('customers')
+            .select('status')
+            .eq('email', user.email)
+            .maybeSingle();
+          if (custByEmail?.status === 'BLOCKED') {
+            blocked = true;
+          }
+        }
+      } catch (err) {
+        console.warn('Error checking customer block status:', err);
+      }
+    }
+
     setIsAdmin(isUserAdmin);
+    setIsBlocked(blocked);
     setLoading(false);
+
+    if (shouldGreet && !blocked) {
+      dispatchGreetingEmail(user);
+    }
   };
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      checkUserAccess(session?.user, Boolean(session?.user));
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      setSession(session);
+      // Only dispatch greeting on SIGNED_IN event for brand-new users, never on TOKEN_REFRESHED or tab focus
+      checkUserAccess(session?.user, event === 'SIGNED_IN' && Boolean(session?.user));
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  // Re-check blocked status if tab regains focus or every 15s while customer session is active
+  useEffect(() => {
+    if (!session?.user || isAdmin) return;
+    const refreshStatus = () => {
+      checkUserAccess(session.user, false);
+    };
+    const interval = setInterval(refreshStatus, 15000);
+    window.addEventListener('focus', refreshStatus);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', refreshStatus);
+    };
+  }, [session?.user?.id, isAdmin]);
 
   if (loading) return (
     <div className="min-h-screen bg-[#060807] flex items-center justify-center">
@@ -1095,12 +1138,25 @@ function App() {
     </div>
   );
 
+  // Blocked users ONLY ever see the dedicated BlockedPage across all routes
+  if (session && isBlocked) {
+    return (
+      <ThemeProvider>
+        <Router>
+          <Routes>
+            <Route path="*" element={<BlockedPage email={session.user?.email} />} />
+          </Routes>
+        </Router>
+      </ThemeProvider>
+    );
+  }
+
   return (
     <ThemeProvider>
       <Router>
         <PageTransitionLoader />
 
-        {session && !isAdmin && !onboarded && <OnboardingModal session={session} onComplete={() => setOnboarded(true)} />}
+        {session && !isAdmin && !isBlocked && !onboarded && <OnboardingModal session={session} onComplete={() => setOnboarded(true)} />}
 
         <div className="min-h-screen bg-[#060807] dark:bg-[#060807] light:bg-[#f1f5f9] text-slate-100 dark:text-slate-100 light:text-slate-800 font-sans relative overflow-hidden transition-colors duration-200">
           <AnimatedGlow />
@@ -1110,6 +1166,7 @@ function App() {
             <Route path="/login" element={session ? (isAdmin ? <Navigate to="/admin" /> : <Navigate to="/dashboard" />) : <Login />} />
             <Route path="/admin/login" element={session ? (isAdmin ? <Navigate to="/admin" /> : <Navigate to="/dashboard" />) : <Login />} />
             <Route path="/signup" element={<Navigate to="/login" replace />} />
+            <Route path="/blocked" element={session && isBlocked ? <BlockedPage email={session.user?.email} /> : <Navigate to="/login" replace />} />
             <Route path="/dashboard" element={session ? <CustomerDashboard isActualAdmin={isAdmin} /> : <Navigate to="/login" />} />
             <Route path="/dashboard/licenses" element={session ? <DashboardLayout title="My Licenses" isAdmin={false} isActualAdmin={isAdmin}><CustomerLicenses /></DashboardLayout> : <Navigate to="/login" />} />
             <Route path="/dashboard/packages" element={session ? <DashboardLayout title="Buy Packages" isAdmin={false} isActualAdmin={isAdmin}><CustomerPackages /></DashboardLayout> : <Navigate to="/login" />} />
