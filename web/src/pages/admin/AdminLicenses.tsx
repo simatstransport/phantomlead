@@ -633,7 +633,7 @@ export const AdminLicenses = () => {
       subtext: `${formattedDate} • ${formattedTime}`,
       badgeColor: isUrgent 
         ? 'bg-amber-500/20 border-amber-500/40 text-amber-300 dark:text-amber-300 light:text-amber-800 animate-pulse'
-        : 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300 dark:text-cyan-300 light:text-cyan-800',
+        : 'bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border-[#D4AF5A]/30 text-[#E2C275] light:text-[#8E6514]',
       icon: isUrgent ? 'urgent' : 'active',
       isExpired: false
     };
@@ -700,7 +700,7 @@ export const AdminLicenses = () => {
   return (
     <div className="space-y-6 pb-16 max-w-7xl mx-auto">
       {/* Modern Tactical Admin Deck Header */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white backdrop-blur-2xl p-6 sm:p-8 shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 light:border-slate-200 bg-[#16241E] light:bg-white backdrop-blur-2xl p-6 sm:p-8 shadow-xl">
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
@@ -745,7 +745,7 @@ export const AdminLicenses = () => {
               <button
                 onClick={() => handleDownload('SecureInstaller_A.exe')}
                 disabled={downloadingFile === 'SecureInstaller_A.exe'}
-                className="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 dark:text-cyan-300 light:text-cyan-800 font-mono text-xs font-bold border border-cyan-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 hover:bg-[#D4AF5A]/25 text-[#E2C275] light:text-[#8E6514] font-mono text-xs font-bold border border-[#D4AF5A]/30 transition-all flex items-center gap-1 cursor-pointer"
                 title="Download Admin Managed Edition (.exe)"
               >
                 {downloadingFile === 'SecureInstaller_A.exe' ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
@@ -769,7 +769,7 @@ export const AdminLicenses = () => {
 
             <button 
               onClick={handleOpenModal} 
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-emerald-500/20 transition-all cursor-pointer whitespace-nowrap active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-[#D4AF5A]/20 transition-all cursor-pointer whitespace-nowrap active:scale-95"
             >
               <Plus className="w-4 h-4 text-slate-950" /> Issue Free License
             </button>
@@ -789,13 +789,13 @@ export const AdminLicenses = () => {
             <div className="text-[10px] font-mono text-emerald-400/80 dark:text-emerald-400/80 light:text-emerald-700 mt-1">Live running deployments</div>
           </div>
 
-          <div className="p-4 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-cyan-500/30 shadow-sm">
+          <div className="p-4 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-[#D4AF5A]/30 shadow-sm">
             <div className="flex items-center justify-between text-slate-400 mb-1">
               <span className="text-[11px] font-mono uppercase tracking-wider font-semibold">Bound PC Nodes</span>
-              <Laptop className="w-4 h-4 text-cyan-400" />
+              <Laptop className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" />
             </div>
-            <div className="text-2xl font-black text-cyan-400 font-mono">{boundNodesCount}</div>
-            <div className="text-[10px] font-mono text-cyan-400/80 dark:text-cyan-400/80 light:text-cyan-700 mt-1">Hardware fingerprint locked</div>
+            <div className="text-2xl font-black text-[#D4AF5A] light:text-[#8E6514] font-mono">{boundNodesCount}</div>
+            <div className="text-[10px] font-mono text-[#D4AF5A] light:text-[#8E6514] mt-1">Hardware fingerprint locked</div>
           </div>
 
           <div className="p-4 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-amber-500/30 shadow-sm">
@@ -825,7 +825,7 @@ export const AdminLicenses = () => {
             ? 'bg-emerald-950/60 dark:bg-emerald-950/60 light:bg-emerald-50 border-emerald-500/40 text-emerald-300 dark:text-emerald-300 light:text-emerald-800'
             : actionAlert.type === 'error'
             ? 'bg-rose-950/60 dark:bg-rose-950/60 light:bg-rose-50 border-rose-500/40 text-rose-300 dark:text-rose-300 light:text-rose-800'
-            : 'bg-cyan-950/60 dark:bg-cyan-950/60 light:bg-cyan-50 border-cyan-500/40 text-cyan-300 dark:text-cyan-300 light:text-cyan-800'
+            : 'bg-[#1E3028] light:bg-[#F5EDD4] border-[#D4AF5A]/40 text-[#E2C275] light:text-[#8E6514]'
         }`}>
           <div className="flex items-center gap-3">
             {actionAlert.type === 'success' ? (
@@ -833,7 +833,7 @@ export const AdminLicenses = () => {
             ) : actionAlert.type === 'error' ? (
               <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
             ) : (
-              <Shield className="w-5 h-5 text-cyan-400 shrink-0" />
+              <Shield className="w-5 h-5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
             )}
             <span className="text-xs sm:text-sm font-semibold">{actionAlert.message}</span>
           </div>
@@ -847,7 +847,7 @@ export const AdminLicenses = () => {
       )}
 
       {/* Main Table Card */}
-      <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white backdrop-blur-2xl p-6 shadow-xl space-y-4">
+      <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#16241E] light:bg-white backdrop-blur-2xl p-6 shadow-xl space-y-4">
         {/* Search & Filter Toolbar */}
         <div className="space-y-3 pb-4 border-b border-slate-800/80 dark:border-white/10 light:border-slate-200">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -976,7 +976,7 @@ export const AdminLicenses = () => {
                     <td className="py-4 px-4 space-y-1">
                       <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                         lic.payment_type === 'FREE' 
-                          ? 'bg-cyan-500/15 border border-cyan-500/40 text-cyan-400 dark:text-cyan-300 light:text-cyan-800' 
+                          ? 'bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border border-[#D4AF5A]/40 text-[#D4AF5A] light:text-[#8E6514]' 
                           : 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 dark:text-emerald-300 light:text-emerald-800'
                       }`}>
                         {lic.payment_type || 'PAID'}
@@ -985,7 +985,7 @@ export const AdminLicenses = () => {
                         <span>{isDemo ? '10-Min Trial' : lic.duration_months && lic.duration_months > 0 ? `${lic.duration_months} Mo` : '∞ Lifetime'}</span>
                         <span className={`px-1.5 py-0.2 rounded text-[9px] font-bold border ${
                           lic.duration_months === 0 
-                            ? 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300 dark:text-cyan-300 light:text-cyan-800' 
+                            ? 'bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border-[#D4AF5A]/30 text-[#E2C275] light:text-[#8E6514]' 
                             : lic.duration_months === -10 || (lic.duration_months && lic.duration_months > 0)
                             ? 'bg-amber-500/15 border-amber-500/30 text-amber-300 dark:text-amber-300 light:text-amber-800'
                             : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300 dark:text-emerald-300 light:text-emerald-800'
@@ -1009,7 +1009,7 @@ export const AdminLicenses = () => {
                               ) : countdown.icon === 'urgent' ? (
                                 <Timer className="w-3 h-3 text-amber-400 shrink-0" />
                               ) : (
-                                <Clock className="w-3 h-3 text-cyan-400 shrink-0" />
+                                <Clock className="w-3 h-3 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                               )}
                               <span>{countdown.label}</span>
                             </span>
@@ -1057,13 +1057,13 @@ export const AdminLicenses = () => {
                         <button
                           onClick={() => handleManualSendInvoice(lic)}
                           disabled={sendingEmailId === lic.id}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/25 transition-all cursor-pointer font-mono text-xs font-semibold shadow-sm shadow-cyan-500/20 active:scale-95 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border border-[#D4AF5A]/45 text-[#E2C275] light:text-[#9A7422] hover:bg-[#D4AF5A]/25 transition-all cursor-pointer font-mono text-xs font-semibold shadow-sm shadow-[#D4AF5A]/20 active:scale-95 disabled:opacity-50"
                           title="Dispatch Official PDF Invoice & Entitlement Email to candidate"
                         >
                           {sendingEmailId === lic.id ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
+                            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D4AF5A] light:text-[#8E6514]" />
                           ) : (
-                            <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                            <Mail className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                           )}
                           <span>Send Email</span>
                         </button>
@@ -1072,10 +1072,10 @@ export const AdminLicenses = () => {
                         {!isRevoked && (lic.expires_at || lic.duration_months) && (
                           <button
                             onClick={() => handleOpenExtendModal(lic)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/25 transition-all cursor-pointer font-mono text-xs font-semibold"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422] hover:bg-[#D4AF5A]/25 transition-all cursor-pointer font-mono text-xs font-semibold"
                             title="Add extension days (up to 5 days max)"
                           >
-                            <CalendarPlus className="w-3.5 h-3.5 text-cyan-400" />
+                            <CalendarPlus className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                             <span>+ Extend</span>
                           </button>
                         )}
@@ -1120,8 +1120,8 @@ export const AdminLicenses = () => {
 
       {/* Issue Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0F0D]/80 backdrop-blur-md overflow-y-auto">
-          <div className="bg-[#141C18] light:bg-white border border-white/10 light:border-slate-200 rounded-3xl p-6 sm:p-8 max-w-lg w-full max-h-[92vh] overflow-y-auto space-y-5 shadow-2xl relative my-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C1612]/80 backdrop-blur-md overflow-y-auto">
+          <div className="bg-[#16241E] light:bg-white border border-white/10 light:border-slate-200 rounded-3xl p-6 sm:p-8 max-w-lg w-full max-h-[92vh] overflow-y-auto space-y-5 shadow-2xl relative my-auto">
             <button 
               onClick={() => setIsModalOpen(false)}
               className="absolute right-5 top-5 text-slate-400 hover:text-white"
@@ -1159,18 +1159,18 @@ export const AdminLicenses = () => {
                   value={customerEmail}
                   onChange={e => setCustomerEmail(e.target.value)}
                   placeholder="student@gmail.com"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 text-[#E3F2EC] light:text-slate-900 text-xs focus:border-[#3DDC97] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 text-[#EAE6D8] light:text-slate-900 text-xs focus:border-[#D4AF5A] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-bold text-[#94B3A5] light:text-slate-600 mb-1.5 uppercase">
+                <label className="block text-xs font-mono font-bold text-[#B5BCAD] light:text-slate-600 mb-1.5 uppercase">
                   Package Module
                 </label>
                 <select
                   value={packageCode}
                   onChange={e => setPackageCode(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 text-[#E3F2EC] light:text-slate-900 text-xs focus:border-[#3DDC97] focus:outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 text-[#EAE6D8] light:text-slate-900 text-xs focus:border-[#D4AF5A] focus:outline-none"
                 >
                   {availablePackages.map(p => (
                     <option key={p.package_code} value={p.package_code}>
@@ -1192,7 +1192,7 @@ export const AdminLicenses = () => {
                     else if (val === 'custom_date') setDuration('custom_date');
                     else setDuration(parseInt(val));
                   }}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 text-[#E3F2EC] light:text-slate-900 text-xs focus:border-[#3DDC97] focus:outline-none font-mono"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 text-[#EAE6D8] light:text-slate-900 text-xs focus:border-[#D4AF5A] focus:outline-none font-mono"
                 >
                   <option value="null">∞ Lifetime Access (Select A or L EXE below)</option>
                   <option value="custom_date">📅 Custom Date-to-Date Expiry (Calendar Time-Bomb) → T.exe</option>
@@ -1259,7 +1259,7 @@ export const AdminLicenses = () => {
                                 setCustomToDate(nextFrom);
                               }
                             }}
-                            className="w-full px-3 py-2 pr-9 rounded-xl bg-[#0A0F0D] light:bg-white border border-white/15 light:border-slate-300 text-[#E3F2EC] light:text-slate-900 text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark] light:[color-scheme:light]"
+                            className="w-full px-3 py-2 pr-9 rounded-xl bg-[#0C1612] light:bg-white border border-white/15 light:border-slate-300 text-[#EAE6D8] light:text-slate-900 text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark] light:[color-scheme:light]"
                           />
                           <button
                             type="button"
@@ -1284,7 +1284,7 @@ export const AdminLicenses = () => {
                             min={customFromDate}
                             value={customToDate}
                             onChange={e => setCustomToDate(e.target.value)}
-                            className="w-full px-3 py-2 pr-9 rounded-xl bg-[#0A0F0D] light:bg-white border border-white/15 light:border-slate-300 text-[#E3F2EC] light:text-slate-900 text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark] light:[color-scheme:light]"
+                            className="w-full px-3 py-2 pr-9 rounded-xl bg-[#0C1612] light:bg-white border border-white/15 light:border-slate-300 text-[#EAE6D8] light:text-slate-900 text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark] light:[color-scheme:light]"
                           />
                           <button
                             type="button"
@@ -1309,7 +1309,7 @@ export const AdminLicenses = () => {
                           required
                           value={customExpiryTime}
                           onChange={e => setCustomExpiryTime(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl bg-[#0A0F0D] light:bg-white border border-white/15 light:border-slate-300 text-[#E3F2EC] light:text-slate-900 text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark] light:[color-scheme:light]"
+                          className="w-full px-3 py-2 rounded-xl bg-[#0C1612] light:bg-white border border-white/15 light:border-slate-300 text-[#EAE6D8] light:text-slate-900 text-xs font-mono focus:border-amber-400 focus:outline-none [color-scheme:dark] light:[color-scheme:light]"
                         />
                       </div>
 
@@ -1413,8 +1413,8 @@ export const AdminLicenses = () => {
         const projectedExp = new Date(base + selectedExtendDays * 24 * 60 * 60 * 1000);
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0F0D]/80 backdrop-blur-md">
-            <div className="bg-[#141C18] light:bg-white border border-white/10 light:border-slate-200 rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-5 shadow-2xl relative cinema-corner-mark">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C1612]/80 backdrop-blur-md">
+            <div className="bg-[#16241E] light:bg-white border border-white/10 light:border-slate-200 rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-5 shadow-2xl relative cinema-corner-mark">
               <button 
                 onClick={() => setExtendModalLicense(null)}
                 className="absolute right-5 top-5 text-slate-400 hover:text-white"
@@ -1424,13 +1424,13 @@ export const AdminLicenses = () => {
 
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-                  <span className="text-[10px] font-cinematic uppercase tracking-[0.2em] text-cyan-400 font-bold bg-cyan-500/10 border border-cyan-500/30 px-2.5 py-0.5 rounded-full">
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-ping" />
+                  <span className="text-[10px] font-cinematic uppercase tracking-[0.2em] text-[#D4AF5A] light:text-[#8E6514] font-bold bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border border-[#D4AF5A]/30 px-2.5 py-0.5 rounded-full">
                     ARMAMENT EXTENSION
                   </span>
                 </div>
                 <h3 className="text-xl font-display uppercase tracking-wider text-white flex items-center gap-2">
-                  <CalendarPlus className="w-5 h-5 text-cyan-400" /> Extend Expiry Window
+                  <CalendarPlus className="w-5 h-5 text-[#D4AF5A] light:text-[#8E6514]" /> Extend Expiry Window
                 </h3>
                 <p className="text-xs text-[#8a8a8a]">
                   Grant additional operating days (maximum 5 days) for candidate workstation runtime.
@@ -1449,7 +1449,7 @@ export const AdminLicenses = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[#8a8a8a]">Package:</span>
-                  <span className="text-cyan-300 font-bold">{extendModalLicense.packages?.package_code || 'STANDARD'}</span>
+                  <span className="text-[#E2C275] light:text-[#9A7422] font-bold">{extendModalLicense.packages?.package_code || 'STANDARD'}</span>
                 </div>
                 <div className="flex items-center justify-between pt-1 border-t border-white/5">
                   <span className="text-[#8a8a8a]">Current Expiry:</span>
@@ -1463,9 +1463,9 @@ export const AdminLicenses = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-cinematic uppercase tracking-wider">
                   <span className="text-slate-300 font-bold flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-cyan-400" /> Select Days to Add
+                    <Clock className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Select Days to Add
                   </span>
-                  <span className="text-[10px] text-cyan-400 font-mono">
+                  <span className="text-[10px] text-[#D4AF5A] light:text-[#8E6514] font-mono">
                     MAX 5 DAYS
                   </span>
                 </div>
@@ -1480,7 +1480,7 @@ export const AdminLicenses = () => {
                         onClick={() => setSelectedExtendDays(d)}
                         className={`py-3 rounded-xl font-cinematic uppercase tracking-wider font-bold text-xs transition-all cursor-pointer flex flex-col items-center justify-center ${
                           isSelected
-                            ? 'bg-cyan-500 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)] scale-105'
+                            ? 'bg-[#D4AF5A] text-[#111111] shadow-[0_0_15px_rgba(212,175,90,0.4)] scale-105'
                             : 'bg-black/60 text-slate-400 hover:text-white hover:bg-white/[0.05] border border-white/10'
                         }`}
                       >
@@ -1495,15 +1495,15 @@ export const AdminLicenses = () => {
               </div>
 
               {/* Projected Expiry Preview */}
-              <div className="p-3.5 rounded-xl bg-cyan-950/30 border border-cyan-500/40 text-xs flex items-center justify-between font-mono">
+              <div className="p-3.5 rounded-xl bg-[#1E3028] light:bg-[#F5EDD4]/30 border border-[#D4AF5A]/40 text-xs flex items-center justify-between font-mono">
                 <div>
                   <span className="text-slate-400 block text-[10px] uppercase">New Expiry Timestamp:</span>
-                  <span className="text-cyan-300 font-bold text-sm">
+                  <span className="text-[#E2C275] light:text-[#9A7422] font-bold text-sm">
                     {projectedExp.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}{' • '}
                     {projectedExp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
-                <div className="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300">
+                <div className="w-8 h-8 rounded-lg bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 border border-[#D4AF5A]/40 flex items-center justify-center text-[#E2C275] light:text-[#9A7422]">
                   <Check className="w-4 h-4" />
                 </div>
               </div>
@@ -1521,7 +1521,7 @@ export const AdminLicenses = () => {
                   type="button"
                   onClick={handleConfirmExtension}
                   disabled={isExtending}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cinematic uppercase tracking-wider text-xs font-bold shadow-[0_0_20px_rgba(6,182,212,0.35)] transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95 disabled:opacity-50"
+                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] to-blue-600 hover:from-[#E2C275] hover:to-blue-500 text-slate-950 font-cinematic uppercase tracking-wider text-xs font-bold shadow-[0_0_20px_rgba(212,175,90,0.35)] transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95 disabled:opacity-50"
                 >
                   {isExtending ? (
                     <>

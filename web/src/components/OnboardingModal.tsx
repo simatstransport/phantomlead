@@ -253,13 +253,13 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-cyan-400" /> Department
+                <Building2 className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Department
               </label>
               <select
                 required
                 value={formData.department}
                 onChange={e => setFormData({...formData, department: e.target.value})}
-                className="w-full px-4 py-2.5 bg-slate-950/70 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-400 text-white font-mono text-sm transition-all"
+                className="w-full px-4 py-2.5 bg-slate-950/70 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4AF5A]/50 focus:border-[#D4AF5A] text-white font-mono text-sm transition-all"
               >
                 <option value="" disabled className="bg-slate-950">Select your department</option>
                 {COMMON_DEPARTMENTS.map(dept => (
@@ -272,7 +272,7 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
                   required
                   value={formData.custom_department}
                   onChange={e => setFormData({...formData, custom_department: e.target.value})}
-                  className="mt-2 w-full px-4 py-2.5 bg-slate-950/70 border border-cyan-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-400 text-white font-mono text-sm transition-all"
+                  className="mt-2 w-full px-4 py-2.5 bg-slate-950/70 border border-[#D4AF5A]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4AF5A]/50 focus:border-[#D4AF5A] text-white font-mono text-sm transition-all"
                   placeholder="Enter your department (e.g. Biotechnology)"
                 />
               )}

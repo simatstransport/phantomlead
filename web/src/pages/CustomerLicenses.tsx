@@ -467,7 +467,7 @@ export const CustomerLicenses = () => {
       {/* CASE 1: FRESH ACCOUNT (No active license)                                  */}
       {/* ========================================================================= */}
       {!activeLicense ? (
-        <div className="relative overflow-hidden rounded-2xl bg-[#141C18] light:bg-white p-8 sm:p-12 shadow-xl border border-white/10 light:border-slate-200 text-center">
+        <div className="relative overflow-hidden rounded-2xl bg-[#16241E] light:bg-white p-8 sm:p-12 shadow-xl border border-white/10 light:border-slate-200 text-center">
           {/* Status Icon */}
           <div className="relative mx-auto mb-6 w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-sm">
             <ShieldCheck className="w-8 h-8 text-emerald-400" />
@@ -508,7 +508,7 @@ export const CustomerLicenses = () => {
             </div>
 
             <div className="bg-black/60 rounded-xl p-5 border border-white/10 flex flex-col justify-between">
-              <div className="flex items-center gap-2 mb-2 text-cyan-400">
+              <div className="flex items-center gap-2 mb-2 text-[#D4AF5A] light:text-[#8E6514]">
                 <Cpu className="w-4 h-4" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Exam Assistant</span>
               </div>
@@ -521,7 +521,7 @@ export const CustomerLicenses = () => {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/dashboard/packages"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 rounded-xl transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-[#D4AF5A]/20 rounded-xl transition-all cursor-pointer active:scale-95"
             >
               <span>Browse Packages</span>
               <ArrowRight className="w-4 h-4" />
@@ -551,17 +551,17 @@ export const CustomerLicenses = () => {
               {/* MAJOR SOFTWARE UPDATE AVAILABLE BANNER FOR ACTIVE LICENSE HOLDERS        */}
               {/* ========================================================================= */}
               {!isUpdateDismissed && (
-                <div className="relative overflow-hidden rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-cyan-950/50 via-slate-900/90 to-purple-950/40 p-5 sm:p-6 shadow-[0_0_35px_rgba(6,182,212,0.2)]">
-                  <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="relative overflow-hidden rounded-2xl border border-[#D4AF5A]/40 bg-gradient-to-r from-[#1E3028]/70 light:from-[#F5EDD4] via-slate-900/90 to-purple-950/40 p-5 sm:p-6 shadow-[0_0_35px_rgba(212,175,90,0.2)]">
+                  <div className="absolute top-0 right-0 w-80 h-80 bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 rounded-full blur-3xl pointer-events-none" />
                   <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
                     <div className="flex items-start gap-3.5">
-                      <div className="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0 shadow-[0_0_20px_rgba(6,182,212,0.35)]">
+                      <div className="w-11 h-11 rounded-xl bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 border border-[#D4AF5A]/40 flex items-center justify-center text-[#E2C275] light:text-[#9A7422] shrink-0 shadow-[0_0_20px_rgba(212,175,90,0.35)]">
                         <Sparkles className="w-5 h-5 animate-pulse" />
                       </div>
                       <div className="space-y-1.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422] flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF5A] animate-ping" />
                             UPDATE AVAILABLE &bull; v{pkgVersion}
                           </span>
                           <span className="text-xs font-mono text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 rounded-full font-bold">
@@ -581,7 +581,7 @@ export const CustomerLicenses = () => {
                       <button
                         onClick={() => handleDownload(installerName)}
                         disabled={downloadingFile !== null}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] font-bold text-xs shadow-[0_0_15px_rgba(212,175,90,0.3)] transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                       >
                         <Download className="w-4 h-4" />
                         <span>Download Update (v{pkgVersion})</span>
@@ -590,7 +590,7 @@ export const CustomerLicenses = () => {
                         to="/dashboard/install"
                         className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-xs border border-white/10 transition-all shadow-sm"
                       >
-                        <FileText className="w-3.5 h-3.5 text-cyan-400" />
+                        <FileText className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                         <span>Manual Guide</span>
                       </Link>
                       <button
@@ -857,9 +857,9 @@ export const CustomerLicenses = () => {
                         });
                         invoiceDoc.save(`PhantomLead-Invoice-${activeLicense.packages?.package_code || 'ENTITLEMENT'}.pdf`);
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 hover:text-cyan-200 border border-cyan-400/30 text-sm font-medium transition-all cursor-pointer shadow-sm shadow-cyan-500/10 active:scale-95"
+                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 hover:bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 text-[#E2C275] light:text-[#9A7422] hover:text-[#EAE6D8] light:text-[#785819] border border-[#D4AF5A]/35 text-sm font-medium transition-all cursor-pointer shadow-sm shadow-[#D4AF5A]/10 active:scale-95"
                     >
-                      <FileText className="w-4 h-4 text-cyan-400" />
+                      <FileText className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" />
                       <span>Download Invoice PDF</span>
                     </button>
                   </div>

@@ -145,9 +145,9 @@ export const AdminCustomers = () => {
   return (
     <div className="space-y-6 pb-16 max-w-7xl mx-auto">
       {/* Modern Cyber Glass Header Deck */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0e0720]/80 via-[#0a0c18]/90 to-[#04060d] backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#16241E]/80 via-[#0C1612]/90 to-[#0C1612] backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
         <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-purple-500/15 via-pink-500/10 to-transparent blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-60 h-60 bg-cyan-500/10 blur-2xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-60 h-60 bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -199,12 +199,12 @@ export const AdminCustomers = () => {
             <div className="text-2xl font-black text-rose-400 font-mono">{blockedCount}</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-black/60 border border-cyan-500/30 shadow-lg shadow-cyan-500/5 hover:border-cyan-400 transition-all">
-            <div className="flex items-center justify-between text-cyan-400/80 mb-1">
+          <div className="p-4 rounded-2xl bg-black/60 border border-[#D4AF5A]/30 shadow-lg shadow-[#D4AF5A]/5 hover:border-[#D4AF5A] transition-all">
+            <div className="flex items-center justify-between text-[#D4AF5A] light:text-[#8E6514]/80 mb-1">
               <span className="text-[11px] font-mono uppercase tracking-wider">Campuses</span>
-              <Building2 className="w-4 h-4 text-cyan-400" />
+              <Building2 className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" />
             </div>
-            <div className="text-2xl font-black text-cyan-300 font-mono">{collegesCount}</div>
+            <div className="text-2xl font-black text-[#E2C275] light:text-[#9A7422] font-mono">{collegesCount}</div>
           </div>
         </div>
       </div>
@@ -319,7 +319,7 @@ export const AdminCustomers = () => {
                         {customer.college_name ? (
                           <div className="space-y-1">
                             <div className="flex items-center gap-1.5 text-slate-200 font-semibold">
-                              <School className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                              <School className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                               <span>{customer.college_name}</span>
                             </div>
                             {(customer.department || customer.academic_year) && (

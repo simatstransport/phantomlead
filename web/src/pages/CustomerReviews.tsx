@@ -205,12 +205,12 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
     <div className="max-w-6xl mx-auto space-y-8 pb-16 px-3 sm:px-6">
       
       {/* Hero Header */}
-      <div className="relative rounded-2xl bg-[#141C18] light:bg-white border border-[#E3F2EC]/10 light:border-slate-200 p-6 sm:p-8 overflow-hidden backdrop-blur-xl">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative rounded-2xl bg-[#16241E] light:bg-white border border-[#EAE6D8]/10 light:border-slate-200 p-6 sm:p-8 overflow-hidden backdrop-blur-xl">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] text-xs font-mono font-bold">
+              <Sparkles className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
               <span>Verified Student Experiences</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
@@ -223,7 +223,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all cursor-pointer shrink-0"
+            className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] to-emerald-500 hover:from-[#E2C275] hover:to-emerald-400 text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#D4AF5A]/20 active:scale-95 transition-all cursor-pointer shrink-0"
           >
             <Star className="w-4 h-4 fill-black" />
             <span>Write a Review</span>
@@ -250,7 +250,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
               />
             ))}
           </div>
-          <span className="text-xs font-mono text-cyan-400">
+          <span className="text-xs font-mono text-[#D4AF5A] light:text-[#8E6514]">
             Based on {totalReviews} verified student ratings
           </span>
         </div>
@@ -268,7 +268,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
                 key={star} 
                 onClick={() => setSelectedRating(selectedRating === star ? null : star)}
                 className={`flex items-center gap-3 text-xs cursor-pointer p-1 rounded-lg transition-colors ${
-                  selectedRating === star ? 'bg-cyan-500/10 text-cyan-300 font-bold' : 'hover:bg-white/5 text-slate-300'
+                  selectedRating === star ? 'bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 text-[#E2C275] light:text-[#9A7422] font-bold' : 'hover:bg-white/5 text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-1 w-12 shrink-0 font-mono">
@@ -277,7 +277,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
                 </div>
                 <div className="flex-1 h-2 bg-slate-950 rounded-full overflow-hidden border border-white/5">
                   <div
-                    className="h-full bg-gradient-to-r from-amber-400 to-cyan-400 rounded-full transition-all"
+                    className="h-full bg-gradient-to-r from-amber-400 to-[#D4AF5A] rounded-full transition-all"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -298,7 +298,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
               <span><strong>99.8%</strong> SEB v3.10.2 Injection Success</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-slate-300">
-              <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
               <span><strong>100%</strong> 1-PC Lock Hardware Integrity</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-slate-300">
@@ -322,19 +322,19 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search reviews by keyword, package or name..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400 transition-all font-sans"
+            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950/80 border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF5A] transition-all font-sans"
           />
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto">
           <span className="text-xs font-mono text-slate-400 flex items-center gap-1 shrink-0">
-            <Filter className="w-3.5 h-3.5 text-cyan-400" /> Filter:
+            <Filter className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Filter:
           </span>
           <button
             onClick={() => setSelectedRating(null)}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer whitespace-nowrap ${
               selectedRating === null
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold'
+                ? 'bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/40 font-bold'
                 : 'bg-slate-950/80 text-slate-400 hover:text-white border border-white/5'
             }`}
           >
@@ -360,7 +360,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
       {/* Review Cards Grid */}
       {loading ? (
         <div className="py-16 text-center text-slate-400 space-y-3">
-          <div className="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-8 h-8 border-2 border-[#D4AF5A] border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="font-mono text-xs uppercase tracking-wider text-slate-500">Loading student reviews...</p>
         </div>
       ) : filteredReviews.length === 0 ? (
@@ -372,7 +372,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
           </p>
           <button
             onClick={() => { setSelectedRating(null); setSearchTerm(''); }}
-            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-mono font-medium transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[#E2C275] light:text-[#9A7422] text-xs font-mono font-medium transition-colors cursor-pointer"
           >
             Reset Filters
           </button>
@@ -389,13 +389,13 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
             return (
               <div
                 key={item.id || idx}
-                className="relative rounded-2xl bg-[#141C18] light:bg-white border border-white/10 light:border-slate-200 p-5 sm:p-6 shadow-lg hover:border-[#3DDC97]/40 transition-all flex flex-col justify-between space-y-4 group"
+                className="relative rounded-2xl bg-[#16241E] light:bg-white border border-white/10 light:border-slate-200 p-5 sm:p-6 shadow-lg hover:border-[#D4AF5A]/40 transition-all flex flex-col justify-between space-y-4 group"
               >
                 <div className="space-y-3">
                   {/* Top user row */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-bold font-mono text-sm">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF5A]/20 to-emerald-500/20 border border-[#D4AF5A]/30 flex items-center justify-center text-[#E2C275] light:text-[#9A7422] font-bold font-mono text-sm">
                         {item.customer_name ? item.customer_name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
                       </div>
                       <div>
@@ -429,7 +429,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
 
                   {/* Package Badge */}
                   {item.package_name && (
-                    <div className="inline-block px-2.5 py-0.5 rounded-full bg-cyan-950/40 text-cyan-300 border border-cyan-500/30 text-[10px] font-mono font-medium">
+                    <div className="inline-block px-2.5 py-0.5 rounded-full bg-[#1E3028]/80 light:bg-[#F5EDD4] text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30 text-[10px] font-mono font-medium">
                       {item.package_name}
                     </div>
                   )}

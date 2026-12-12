@@ -114,19 +114,19 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-2xl bg-[#141C18] light:bg-white border border-[#3DDC97]/30 p-6 shadow-2xl space-y-5 text-[#E3F2EC] light:text-[#0F2018] modal-enter">
+      <div className="relative w-full max-w-md rounded-2xl bg-[#16241E] light:bg-white border border-[#D4AF5A]/30 p-6 shadow-2xl space-y-5 text-[#EAE6D8] light:text-[#12211B] modal-enter">
         
         {/* Glow accent */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-1 bg-gradient-to-r from-transparent via-[#D4AF5A] to-transparent rounded-full" />
 
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514] shrink-0">
               <Sparkles className="w-5 h-5 animate-pulse" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF5A] light:text-[#8E6514] font-bold block">
                 Verified Experience
               </span>
               <h3 className="text-lg font-bold text-white tracking-tight">
@@ -158,7 +158,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
             {packageName && (
               <div className="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-white/10 text-xs flex items-center justify-between">
                 <span className="text-slate-400">Package:</span>
-                <span className="text-cyan-300 font-bold font-mono">{packageName}</span>
+                <span className="text-[#E2C275] light:text-[#9A7422] font-bold font-mono">{packageName}</span>
               </div>
             )}
 
@@ -190,7 +190,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                   );
                 })}
               </div>
-              <p className="text-xs font-medium text-cyan-400/90 font-mono min-h-[18px]">
+              <p className="text-xs font-medium text-[#D4AF5A] light:text-[#8E6514]/90 font-mono min-h-[18px]">
                 {ratingLabels[hoverRating || rating]}
               </p>
             </div>
@@ -198,7 +198,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
             {/* Optional Comment Box */}
             <div className="space-y-1.5">
               <label className="block text-xs font-mono text-slate-300 flex items-center gap-1.5">
-                <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                 <span>Share your thoughts (Optional):</span>
               </label>
               <textarea
@@ -207,7 +207,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
                 maxLength={500}
                 rows={3}
                 placeholder="What did you like about the installation and assistants? Any suggestions?"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF5A] focus:ring-1 focus:ring-[#D4AF5A] transition-all resize-none"
               />
             </div>
 
@@ -225,7 +225,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] to-emerald-500 hover:from-[#E2C275] hover:to-emerald-400 text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#D4AF5A]/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
               >
                 {submitting ? (
                   <span>Submitting...</span>

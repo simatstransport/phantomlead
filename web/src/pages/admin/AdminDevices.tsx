@@ -209,12 +209,12 @@ export const AdminDevices = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner / Telemetry Header */}
-      <div className="glass-panel p-6 rounded-2xl relative overflow-hidden border border-cyan-500/30">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="glass-panel p-6 rounded-2xl relative overflow-hidden border border-[#D4AF5A]/30">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5 mb-1.5">
-              <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400">
+              <div className="p-2 rounded-xl bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border border-[#D4AF5A]/35 text-[#D4AF5A] light:text-[#8E6514]">
                 <Radio className="w-5 h-5 animate-pulse" />
               </div>
               <h1 className="text-xl font-bold tracking-wider uppercase text-white font-mono flex items-center gap-2">
@@ -230,16 +230,16 @@ export const AdminDevices = () => {
             onClick={() => { setLoading(true); fetchDevices(); }}
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-black/60 hover:bg-slate-900 border border-white/10 text-slate-300 text-xs font-mono transition-all cursor-pointer self-start md:self-auto"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-cyan-400 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] ${loading ? 'animate-spin' : ''}`} />
             <span>Poll Telemetry</span>
           </button>
         </div>
 
         {/* Live Threat Counter Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-          <div className="p-4 rounded-xl bg-black/40 border border-cyan-500/20">
+          <div className="p-4 rounded-xl bg-black/40 border border-[#D4AF5A]/25">
             <span className="text-[10px] font-mono uppercase text-slate-400 tracking-wider flex items-center gap-1.5">
-              <Laptop className="w-3.5 h-3.5 text-cyan-400" /> Total Monitored Rigs
+              <Laptop className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Total Monitored Rigs
             </span>
             <div className="text-2xl font-bold font-mono text-white mt-1">
               {metrics.total}
@@ -287,7 +287,7 @@ export const AdminDevices = () => {
             placeholder="Search by Hostname, Fingerprint, Customer..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/60 transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/60 border border-white/10 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-[#D4AF5A]/60 transition-colors"
           />
         </div>
 
@@ -298,7 +298,7 @@ export const AdminDevices = () => {
               onClick={() => setFilter(mode)}
               className={`px-3 py-2 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
                 filter === mode
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 shadow-sm shadow-cyan-500/20'
+                  ? 'bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/45 shadow-sm shadow-[#D4AF5A]/20'
                   : 'bg-black/40 text-slate-400 border border-white/5 hover:bg-slate-900 hover:text-white'
               }`}
             >
@@ -326,7 +326,7 @@ export const AdminDevices = () => {
               {loading ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-500">
-                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-cyan-400 mb-2" />
+                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-[#D4AF5A] light:text-[#8E6514] mb-2" />
                     <span>Scanning telemetry frequencies...</span>
                   </td>
                 </tr>
@@ -354,7 +354,7 @@ export const AdminDevices = () => {
                           <div className={`p-2 rounded-xl border ${
                             isBanned 
                               ? 'bg-rose-500/10 border-rose-500/30 text-rose-400' 
-                              : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400'
+                              : 'bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border-[#D4AF5A]/30 text-[#D4AF5A] light:text-[#8E6514]'
                           }`}>
                             <Cpu className="w-4 h-4" />
                           </div>
@@ -372,8 +372,8 @@ export const AdminDevices = () => {
                       {/* Fingerprint HWID */}
                       <td className="py-4 px-4">
                         <div className="inline-flex items-center gap-2 p-1.5 rounded-lg bg-black/60 border border-white/10">
-                          <Fingerprint className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                          <span className="font-mono text-xs font-semibold text-cyan-300 tracking-wider">
+                          <Fingerprint className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
+                          <span className="font-mono text-xs font-semibold text-[#E2C275] light:text-[#9A7422] tracking-wider">
                             {d.fingerprint ? `${d.fingerprint.substring(0, 16)}...` : 'N/A'}
                           </span>
                           {d.fingerprint && (
@@ -383,7 +383,7 @@ export const AdminDevices = () => {
                               title="Copy Full HWID"
                             >
                               {copiedFp === d.fingerprint ? (
-                                <Check className="w-3.5 h-3.5 text-cyan-400" />
+                                <Check className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -471,7 +471,7 @@ export const AdminDevices = () => {
                             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-slate-900 border border-white/10 text-slate-400 hover:text-white text-xs transition-all cursor-pointer disabled:opacity-50"
                             title="Unbind machine from license without revoking payment"
                           >
-                            <RotateCcw className="w-3 h-3 text-cyan-400" />
+                            <RotateCcw className="w-3 h-3 text-[#D4AF5A] light:text-[#8E6514]" />
                             <span>Unbind</span>
                           </button>
                         </div>

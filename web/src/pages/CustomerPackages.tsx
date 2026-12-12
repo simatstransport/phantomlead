@@ -658,7 +658,7 @@ export const CustomerPackages = () => {
                                 onClick={() => setPackageDurations({ ...packageDurations, [pkg.id]: opt.value })}
                                 className={`py-2 px-1 rounded-md text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
                                   isSelected 
-                                    ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/20' 
+                                    ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-[#D4AF5A]/20' 
                                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                                 }`}
                               >
@@ -852,7 +852,7 @@ export const CustomerPackages = () => {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Confirm 10-Digit Mobile Number
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Confirm 10-Digit Mobile Number
                 </label>
                 {phonesMatch ? (
                   <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
@@ -867,7 +867,7 @@ export const CustomerPackages = () => {
               <div className={`relative flex rounded-xl overflow-hidden border transition-all ${
                 confirmPhoneTouched && !phonesMatch
                   ? 'border-rose-500'
-                  : 'border-white/10 focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/30'
+                  : 'border-white/10 focus-within:border-[#D4AF5A] focus-within:ring-2 focus-within:ring-[#D4AF5A]/30'
               }`}>
                 <div className="inline-flex items-center px-3.5 bg-slate-900 border-r border-white/10 text-slate-300 text-xs font-mono font-bold select-none gap-1.5">
                   <span>🇮🇳</span>
@@ -918,13 +918,13 @@ export const CustomerPackages = () => {
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5 flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-cyan-400" /> Department
+                <Building2 className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Department
               </label>
               <select
                 required
                 value={formData.department}
                 onChange={e => setFormData({...formData, department: e.target.value})}
-                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 text-white text-sm font-mono transition-all"
+                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4AF5A]/40 focus:border-[#D4AF5A] text-white text-sm font-mono transition-all"
               >
                 <option value="" disabled className="bg-slate-950">Select your department</option>
                 {COMMON_DEPARTMENTS.map(dept => (
@@ -938,7 +938,7 @@ export const CustomerPackages = () => {
                   value={formData.customDepartment}
                   onChange={e => setFormData({...formData, customDepartment: e.target.value})}
                   placeholder="Enter your department (e.g. Biotechnology)"
-                  className="mt-2 w-full px-4 py-2.5 bg-slate-950/80 border border-cyan-500/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 text-white text-sm font-mono transition-all"
+                  className="mt-2 w-full px-4 py-2.5 bg-slate-950/80 border border-[#D4AF5A]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4AF5A]/40 focus:border-[#D4AF5A] text-white text-sm font-mono transition-all"
                 />
               )}
             </div>
@@ -968,7 +968,7 @@ export const CustomerPackages = () => {
               <button 
                 type="submit" 
                 disabled={verifyingDetails}
-                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-[#D4AF5A]/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
               >
                 <span>{verifyingDetails ? 'Verifying Details...' : 'Continue to Payment'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1057,7 +1057,7 @@ export const CustomerPackages = () => {
                     <span>📱 In UPI Application:</span>
                   </div>
                   <div className="text-slate-200">
-                    In <strong className="text-white">GPay</strong> &rarr; Select <span className="text-cyan-300 font-bold">"Pay to anyone"</span> &rarr; Enter the UPI ID above and pay the exact amount.
+                    In <strong className="text-white">GPay</strong> &rarr; Select <span className="text-[#E2C275] light:text-[#9A7422] font-bold">"Pay to anyone"</span> &rarr; Enter the UPI ID above and pay the exact amount.
                   </div>
                   <div className="text-rose-300 text-[10.5px] font-semibold pt-1 border-t border-amber-500/20">
                     ⚠️ <strong>Notice:</strong> If the transferred amount is less than the selected plan price, the payment will be rejected, refunded, and your license will not be issued.
@@ -1126,7 +1126,7 @@ export const CustomerPackages = () => {
               <button 
                 type="submit" 
                 disabled={submittingPayment}
-                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-[#D4AF5A]/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
               >
                 {submittingPayment ? (
                   <span>Recording UTR...</span>

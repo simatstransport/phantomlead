@@ -522,12 +522,12 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
   if (loading) return <div className="text-gray-400">Loading package manager...</div>;
 
   return (
-    <div className="bg-[#070b14] border border-gray-800 rounded-xl p-4 sm:p-6 shadow-2xl">
+    <div className="bg-[#16241E] border border-gray-800 rounded-xl p-4 sm:p-6 shadow-2xl">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-gray-800">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+            <span className="p-2 rounded-lg bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border border-[#D4AF5A]/25 text-[#D4AF5A] light:text-[#8E6514]">
               <Package className="w-5 h-5" />
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Full Package Management</h2>
@@ -542,13 +542,13 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
             to="/dashboard/packages"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 sm:px-4 py-2 bg-gray-900 hover:bg-gray-800 text-gray-200 border border-gray-700 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all hover:border-cyan-500/50 shadow-sm"
+            className="px-3 sm:px-4 py-2 bg-gray-900 hover:bg-gray-800 text-gray-200 border border-gray-700 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all hover:border-[#D4AF5A]/50 shadow-sm"
           >
-            <ExternalLink className="w-4 h-4 text-cyan-400" /> Preview Store
+            <ExternalLink className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" /> Preview Store
           </Link>
           <button
             onClick={handleOpenCreate}
-            className="px-3 sm:px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-black rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer"
+            className="px-3 sm:px-4 py-2 bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 shadow-[0_0_15px_rgba(212,175,90,0.3)] transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Create Package
           </button>
@@ -579,7 +579,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
 
               return (
                 <tr key={p.id} className="hover:bg-white/[0.02] transition-colors group">
-                  <td className="py-4 font-mono text-cyan-400 font-bold">
+                  <td className="py-4 font-mono text-[#D4AF5A] light:text-[#8E6514] font-bold">
                     {p.package_code}
                   </td>
                   <td className="py-4 font-semibold text-white">
@@ -601,7 +601,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                       <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 text-[11px] font-mono text-gray-200">
                         3M: <strong className="text-emerald-400">₹{r3}</strong>
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-cyan-950/40 border border-cyan-800/50 text-[11px] font-mono text-cyan-300 font-bold">
+                      <span className="px-2 py-0.5 rounded bg-[#1E3028]/80 light:bg-[#F5EDD4] border border-[#D4AF5A]/35 text-[11px] font-mono text-[#E2C275] light:text-[#9A7422] font-bold">
                         ∞: ₹{rLife}
                       </span>
                     </div>
@@ -610,7 +610,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     v{p.version || '1.0.0'}
                   </td>
                   <td className="py-4">
-                    <span className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 w-max ${p.active ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 w-max ${p.active ? 'bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 text-[#D4AF5A] light:text-[#8E6514] border border-[#D4AF5A]/30' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
                       {p.active ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
                       {p.active ? 'Active in Store' : 'Disabled'}
                     </span>
@@ -626,14 +626,14 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                       </button>
                       <button
                         onClick={() => handleOpenEdit(p)}
-                        className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 hover:border-cyan-500 text-gray-200 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+                        className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-700 hover:border-[#D4AF5A] text-gray-200 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
                         title="Full access edit of all package properties and month rates"
                       >
-                        <Edit3 className="w-3.5 h-3.5 text-cyan-400" /> Edit Rates
+                        <Edit3 className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Edit Rates
                       </button>
                       <button
                         onClick={() => togglePackageStatus(p.id, p.active)}
-                        className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${p.active ? 'bg-yellow-950/30 text-yellow-400 border-yellow-800/50 hover:bg-yellow-900/40' : 'bg-cyan-950/30 text-cyan-400 border-cyan-800/50 hover:bg-cyan-900/40'}`}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${p.active ? 'bg-yellow-950/30 text-yellow-400 border-yellow-800/50 hover:bg-yellow-900/40' : 'bg-[#1E3028] light:bg-[#F5EDD4]/30 text-[#D4AF5A] light:text-[#8E6514] border-[#D4AF5A]/35 hover:bg-[#D4AF5A]/20'}`}
                         title={p.active ? 'Hide from student store' : 'Publish to student store'}
                       >
                         {p.active ? 'Disable' : 'Enable'}
@@ -663,12 +663,12 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
 
       {/* FULL ACCESS EDIT & CREATE MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0A0F0D]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#141C18] light:bg-white border border-white/10 light:border-slate-200 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative my-8">
+        <div className="fixed inset-0 z-50 bg-[#0C1612]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#16241E] light:bg-white border border-white/10 light:border-slate-200 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative my-8">
             <div className="flex justify-between items-start mb-6 pb-4 border-b border-gray-800">
               <div>
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-cyan-400" />
+                  <Layers className="w-5 h-5 text-[#D4AF5A] light:text-[#8E6514]" />
                   {editingPackageId ? 'Full Edit: Package Properties' : 'Create New Package'}
                 </h3>
                 <p className="text-xs text-gray-400 mt-1">
@@ -690,7 +690,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
             )}
 
             {successMsg && (
-              <div className="p-3 mb-4 rounded-lg bg-cyan-950/60 border border-cyan-800 text-cyan-300 text-xs font-medium">
+              <div className="p-3 mb-4 rounded-lg bg-[#1E3028] light:bg-[#F5EDD4] border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422] text-xs font-medium">
                 {successMsg}
               </div>
             )}
@@ -706,7 +706,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     type="text"
                     value={modalForm.package_code}
                     onChange={e => setModalForm({...modalForm, package_code: e.target.value.toUpperCase()})}
-                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 font-mono text-sm focus:outline-none focus:border-[#3DDC97] font-bold"
+                    className="w-full px-3.5 py-2.5 bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#EAE6D8] light:text-slate-900 font-mono text-sm focus:outline-none focus:border-[#D4AF5A] font-bold"
                     placeholder="e.g. FULL_ACCESS"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -723,7 +723,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     type="text"
                     value={modalForm.package_name}
                     onChange={e => setModalForm({...modalForm, package_name: e.target.value})}
-                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 text-sm focus:outline-none focus:border-[#3DDC97] font-semibold"
+                    className="w-full px-3.5 py-2.5 bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#EAE6D8] light:text-slate-900 text-sm focus:outline-none focus:border-[#D4AF5A] font-semibold"
                     placeholder="e.g. Full Access Suite"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -740,7 +740,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                   rows={2}
                   value={modalForm.description}
                   onChange={e => setModalForm({...modalForm, description: e.target.value})}
-                  className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 text-sm focus:outline-none focus:border-[#3DDC97] leading-relaxed"
+                  className="w-full px-3.5 py-2.5 bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#EAE6D8] light:text-slate-900 text-sm focus:outline-none focus:border-[#D4AF5A] leading-relaxed"
                   placeholder="e.g. Java coding, Viva paragraph, LMS MCQ"
                 />
                 <span className="text-[11px] text-gray-500 mt-1 block">
@@ -760,7 +760,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     step="50"
                     value={modalForm.price}
                     onChange={e => setModalForm({...modalForm, price: e.target.value})}
-                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 font-mono text-base font-bold focus:outline-none focus:border-[#3DDC97]"
+                    className="w-full px-3.5 py-2.5 bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#EAE6D8] light:text-slate-900 font-mono text-base font-bold focus:outline-none focus:border-[#D4AF5A]"
                     placeholder="e.g. 3000"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -776,7 +776,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     type="text"
                     value={modalForm.version}
                     onChange={e => setModalForm({...modalForm, version: e.target.value})}
-                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 font-mono text-sm focus:outline-none focus:border-[#3DDC97]"
+                    className="w-full px-3.5 py-2.5 bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#EAE6D8] light:text-slate-900 font-mono text-sm focus:outline-none focus:border-[#D4AF5A]"
                     placeholder="e.g. 3.10.2"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -786,25 +786,25 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
               </div>
 
               {/* Status Switch */}
-              <div className="pt-2 flex items-center justify-between p-3 rounded-lg bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-200">
+              <div className="pt-2 flex items-center justify-between p-3 rounded-lg bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-200">
                 <div>
-                  <span className="text-sm font-semibold text-[#E3F2EC] light:text-slate-900 block">Publish to Student Store</span>
-                  <span className="text-xs text-[#94B3A5] light:text-slate-600">Control if students can buy this package on `/dashboard/packages`</span>
+                  <span className="text-sm font-semibold text-[#EAE6D8] light:text-slate-900 block">Publish to Student Store</span>
+                  <span className="text-xs text-[#B5BCAD] light:text-slate-600">Control if students can buy this package on `/dashboard/packages`</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setModalForm({...modalForm, active: !modalForm.active})}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${modalForm.active ? 'bg-[#3DDC97] text-[#111111]' : 'bg-white/10 text-[#94B3A5]'}`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${modalForm.active ? 'bg-[#D4AF5A] text-[#111111]' : 'bg-white/10 text-[#B5BCAD]'}`}
                 >
                   {modalForm.active ? 'Active (Live)' : 'Disabled'}
                 </button>
               </div>
 
               {/* MONTH-WISE PRICING CONTROLS */}
-              <div className="mt-4 p-4 rounded-xl bg-black border border-cyan-500/30 space-y-3">
+              <div className="mt-4 p-4 rounded-xl bg-black border border-[#D4AF5A]/30 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-cyan-400 flex items-center gap-1.5 uppercase tracking-wider">
-                    <Calculator className="w-3.5 h-3.5 text-cyan-400" /> Month-Wise Price Customization
+                  <span className="text-xs font-bold text-[#D4AF5A] light:text-[#8E6514] flex items-center gap-1.5 uppercase tracking-wider">
+                    <Calculator className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Month-Wise Price Customization
                   </span>
                   <span className="text-[11px] text-gray-400">Directly syncs to Student Store</span>
                 </div>
@@ -822,7 +822,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                         const val = e.target.value;
                         setModalForm({ ...modalForm, price_1m: val, price: val });
                       }}
-                      className="w-full px-3 py-2 bg-[#111] border border-gray-800 rounded-lg text-white font-mono text-sm font-bold focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 bg-[#111] border border-gray-800 rounded-lg text-white font-mono text-sm font-bold focus:outline-none focus:border-[#D4AF5A]"
                     />
                   </div>
 
@@ -835,7 +835,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                       step="50"
                       value={modalForm.price_2m}
                       onChange={e => setModalForm({ ...modalForm, price_2m: e.target.value })}
-                      className="w-full px-3 py-2 bg-[#111] border border-gray-800 rounded-lg text-white font-mono text-sm font-bold focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 bg-[#111] border border-gray-800 rounded-lg text-white font-mono text-sm font-bold focus:outline-none focus:border-[#D4AF5A]"
                     />
                   </div>
 
@@ -848,12 +848,12 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                       step="50"
                       value={modalForm.price_3m}
                       onChange={e => setModalForm({ ...modalForm, price_3m: e.target.value })}
-                      className="w-full px-3 py-2 bg-[#111] border border-gray-800 rounded-lg text-white font-mono text-sm font-bold focus:outline-none focus:border-cyan-500"
+                      className="w-full px-3 py-2 bg-[#111] border border-gray-800 rounded-lg text-white font-mono text-sm font-bold focus:outline-none focus:border-[#D4AF5A]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono text-cyan-400 mb-1">
+                    <label className="block text-[11px] font-mono text-[#D4AF5A] light:text-[#8E6514] mb-1">
                       Lifetime (₹)
                     </label>
                     <input
@@ -861,7 +861,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                       step="50"
                       value={modalForm.price_lifetime}
                       onChange={e => setModalForm({ ...modalForm, price_lifetime: e.target.value })}
-                      className="w-full px-3 py-2 bg-[#111] border border-cyan-800/60 rounded-lg text-cyan-300 font-mono text-sm font-extrabold focus:outline-none focus:border-cyan-400"
+                      className="w-full px-3 py-2 bg-[#111] border border-[#D4AF5A]/40 rounded-lg text-[#E2C275] light:text-[#9A7422] font-mono text-sm font-extrabold focus:outline-none focus:border-[#D4AF5A]"
                     />
                   </div>
                 </div>
@@ -899,7 +899,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-3 bg-[#3DDC97] hover:bg-[#5CE5AA] disabled:opacity-50 text-[#111111] rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(61,220,151,0.3)] transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="flex-1 py-3 bg-[#D4AF5A] hover:bg-[#E2C275] disabled:opacity-50 text-[#111111] rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(212,175,90,0.3)] transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   {isSubmitting ? 'Saving...' : editingPackageId ? 'Save Package Changes' : 'Create Package'}
@@ -914,8 +914,8 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
       {/* MANUAL TRIGGER: BROADCAST PACKAGE UPDATE EMAIL MODAL                      */}
       {/* ========================================================================= */}
       {isBroadcastModalOpen && broadcastPkg && (
-        <div className="fixed inset-0 z-50 bg-[#0A0F0D]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#141C18] light:bg-white border border-amber-500/40 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative my-8">
+        <div className="fixed inset-0 z-50 bg-[#0C1612]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#16241E] light:bg-white border border-amber-500/40 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative my-8">
             {/* Header */}
             <div className="flex justify-between items-start mb-5 pb-4 border-b border-gray-800">
               <div>
@@ -962,16 +962,16 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
             )}
 
             {/* Package Specs Card */}
-            <div className="p-4 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-white/10 light:border-slate-200 mb-4 space-y-2.5">
+            <div className="p-4 rounded-xl bg-[#0C1612]/70 light:bg-slate-50 border border-white/10 light:border-slate-200 mb-4 space-y-2.5">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-400">Target Package:</span>
                 <span className="text-white font-bold">
-                  {broadcastPkg.package_name} (<span className="text-cyan-400 font-mono">{broadcastPkg.package_code}</span>)
+                  {broadcastPkg.package_name} (<span className="text-[#D4AF5A] light:text-[#8E6514] font-mono">{broadcastPkg.package_code}</span>)
                 </span>
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-400">Release Version:</span>
-                <span className="px-2 py-0.5 rounded bg-cyan-950/40 border border-cyan-800/50 text-cyan-300 font-mono font-bold">
+                <span className="px-2 py-0.5 rounded bg-[#1E3028]/80 light:bg-[#F5EDD4] border border-[#D4AF5A]/35 text-[#E2C275] light:text-[#9A7422] font-mono font-bold">
                   v{broadcastPkg.version || '1.0.0'}
                 </span>
               </div>
@@ -988,14 +988,14 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
 
             {/* Live Progress Bar during sending */}
             {broadcastProgress && (
-              <div className="p-4 mb-4 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-xs space-y-2">
-                <div className="flex justify-between text-cyan-300 font-mono">
+              <div className="p-4 mb-4 rounded-xl bg-[#1E3028]/80 light:bg-[#F5EDD4] border border-[#D4AF5A]/40 text-xs space-y-2">
+                <div className="flex justify-between text-[#E2C275] light:text-[#9A7422] font-mono">
                   <span>Dispatching Update Emails...</span>
                   <span>{broadcastProgress.current} / {broadcastProgress.total}</span>
                 </div>
-                <div className="w-full bg-black/60 rounded-full h-2 overflow-hidden border border-cyan-500/30">
+                <div className="w-full bg-black/60 rounded-full h-2 overflow-hidden border border-[#D4AF5A]/30">
                   <div 
-                    className="bg-cyan-400 h-full transition-all duration-300"
+                    className="bg-[#D4AF5A] h-full transition-all duration-300"
                     style={{ width: `${(broadcastProgress.current / broadcastProgress.total) * 100}%` }}
                   />
                 </div>
@@ -1016,7 +1016,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                   value={broadcastNotes}
                   onChange={e => setBroadcastNotes(e.target.value)}
                   disabled={isBroadcasting}
-                  className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 text-xs focus:outline-none focus:border-amber-500 leading-relaxed font-sans"
+                  className="w-full px-3.5 py-2.5 bg-[#0C1612] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#EAE6D8] light:text-slate-900 text-xs focus:outline-none focus:border-amber-500 leading-relaxed font-sans"
                   placeholder="Describe what's new (e.g. New Skill Assess tool, shortcuts, SEB whitelist)..."
                 />
               </div>
@@ -1033,7 +1033,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                 />
                 <label htmlFor="test_mode" className="text-xs text-gray-300 cursor-pointer select-none">
                   <span className="text-white font-semibold block">Safety Guard (Test Mode)</span>
-                  Send preview email only to Admin (<span className="text-cyan-400 font-mono">brokenvidplay0@gmail.com</span>)
+                  Send preview email only to Admin (<span className="text-[#D4AF5A] light:text-[#8E6514] font-mono">brokenvidplay0@gmail.com</span>)
                 </label>
               </div>
 

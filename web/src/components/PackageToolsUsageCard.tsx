@@ -24,8 +24,8 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
   if (!tools || tools.length === 0) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-[#141C18] light:bg-white border border-[#3DDC97]/30 p-6 sm:p-8 backdrop-blur-xl space-y-6">
-      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-emerald-500/10 via-cyan-500/10 to-transparent blur-3xl pointer-events-none" />
+    <div className="relative overflow-hidden rounded-3xl bg-[#16241E] light:bg-white border border-[#D4AF5A]/30 p-6 sm:p-8 backdrop-blur-xl space-y-6">
+      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-emerald-500/10 via-[#D4AF5A]/10 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header Deck */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10 relative z-10">
@@ -58,10 +58,10 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
               );
               pdf.save(`PhantomLead-Tool-Manual-${packageCode || 'PACKAGE'}.pdf`);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-xs font-mono font-bold transition-all cursor-pointer shadow-sm active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 hover:bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/35 text-xs font-mono font-bold transition-all cursor-pointer shadow-sm active:scale-95"
             title="Download printable PDF operational guide"
           >
-            <FileText className="w-3.5 h-3.5 text-cyan-400" />
+            <FileText className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
             <span>Download Tool Guide PDF</span>
           </button>
 
@@ -82,7 +82,7 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
               onClick={() => setActiveToolId(tool.id)}
               className={`px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer border ${
                 isActive
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-md shadow-emerald-500/20'
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-md shadow-[#D4AF5A]/20'
                   : 'bg-black/60 text-slate-400 border-white/10 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -163,10 +163,10 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
       {/* Global SEB v3.10.2 Workflow Reminder */}
       <div className="p-4 rounded-xl bg-slate-900/40 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400 font-sans">
         <div className="flex items-center gap-2.5">
-          <Laptop className="w-4 h-4 text-cyan-400 shrink-0" />
+          <Laptop className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
           <span>Launch <strong>Safe Exam Browser</strong> first. All hotkeys inject HUD overlays directly onto the exam screen.</span>
         </div>
-        <span className="font-mono text-cyan-400 font-semibold shrink-0">
+        <span className="font-mono text-[#D4AF5A] light:text-[#8E6514] font-semibold shrink-0">
           SEB v3.10.2 Fully Supported
         </span>
       </div>

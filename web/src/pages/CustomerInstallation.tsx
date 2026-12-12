@@ -42,28 +42,28 @@ export const CustomerInstallation = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-16 px-2 sm:px-4">
       {/* Page Header Deck — Obsidian & Mint */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#141C18] light:bg-white border border-[#E3F2EC]/10 light:border-slate-200 p-6 sm:p-8 cinema-corner-mark">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle_at_top_right,rgba(61,220,151,0.14),transparent_68%)] pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl bg-[#16241E] light:bg-white border border-[#EAE6D8]/10 light:border-slate-200 p-6 sm:p-8 cinema-corner-mark">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle_at_top_right,rgba(212,175,90,0.14),transparent_68%)] pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase bg-[#3DDC97]/15 border border-[#3DDC97]/40 text-[#3DDC97] light:text-[#18A86B]">
-                <span className="w-2 h-2 rounded-full bg-[#3DDC97]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase bg-[#D4AF5A]/15 border border-[#D4AF5A]/40 text-[#D4AF5A] light:text-[#9A7422]">
+                <span className="w-2 h-2 rounded-full bg-[#D4AF5A]" />
                 SETUP GUIDE
               </span>
-              <span className="text-xs font-mono text-[#9BB5A9] light:text-slate-600 border border-[#E3F2EC]/15 light:border-slate-200 bg-[#1B2621] light:bg-slate-100 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-mono text-[#B5BCAD] light:text-slate-600 border border-[#EAE6D8]/15 light:border-slate-200 bg-[#1E3028] light:bg-slate-100 px-2.5 py-0.5 rounded-full">
                 SEB v3.10.2 VERIFIED
               </span>
-              <span className="text-xs font-mono text-[#3DDC97] light:text-[#18A86B] border border-[#3DDC97]/30 bg-[#3DDC97]/10 px-2.5 py-0.5 rounded-full font-bold">
+              <span className="text-xs font-mono text-[#D4AF5A] light:text-[#9A7422] border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-2.5 py-0.5 rounded-full font-bold">
                 AUTO-WHITELIST ACTIVE
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#E3F2EC] light:text-[#0F2018] flex items-center gap-3">
-              <BookOpen className="w-7 h-7 text-[#3DDC97] light:text-[#18A86B] shrink-0" />
-              Installation Manual &amp; <span className="text-[#3DDC97] light:text-[#18A86B]">Shortcuts</span>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#EAE6D8] light:text-[#12211B] flex items-center gap-3">
+              <BookOpen className="w-7 h-7 text-[#D4AF5A] light:text-[#9A7422] shrink-0" />
+              Installation Manual &amp; <span className="text-[#D4AF5A] light:text-[#9A7422]">Shortcuts</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#9BB5A9] light:text-slate-600 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#B5BCAD] light:text-slate-600 max-w-2xl leading-relaxed">
               Step-by-step setup guide for Safe Exam Browser integration, license activation, and keyboard shortcuts.
             </p>
           </div>
@@ -71,7 +71,7 @@ export const CustomerInstallation = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <Link
               to="/dashboard/licenses"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#3DDC97] hover:bg-[#5CE5AA] text-[#111111] font-bold text-xs shadow-[0_6px_20px_rgba(61,220,151,0.25)] transition-all active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] font-bold text-xs shadow-[0_6px_20px_rgba(212,175,90,0.25)] transition-all active:scale-95"
             >
               <Key className="w-4 h-4" />
               My License
@@ -80,7 +80,7 @@ export const CustomerInstallation = () => {
         </div>
 
         {/* Language Mode Toggle Banner (Default English vs Tanglish) */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#1B2621] light:bg-emerald-50/70 border border-[#3DDC97]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 p-4 rounded-2xl bg-[#1E3028] light:bg-emerald-50/70 border border-[#D4AF5A]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500/20 to-purple-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
               <Languages className="w-5 h-5" />
@@ -107,10 +107,10 @@ export const CustomerInstallation = () => {
                 const pdf = generateManualInstallationPDF();
                 pdf.save('PhantomLead-Setup-Manual.pdf');
               }}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-xs font-mono font-bold transition-all cursor-pointer shadow-sm active:scale-95"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 hover:bg-[#D4AF5A]/20 light:bg-[#9A7422]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/35 text-xs font-mono font-bold transition-all cursor-pointer shadow-sm active:scale-95"
               title="Download PDF Installation & Protocol Manual"
             >
-              <FileText className="w-3.5 h-3.5 text-cyan-400" />
+              <FileText className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
               <span>Download Manual (PDF)</span>
             </button>
 
@@ -645,20 +645,20 @@ export const CustomerInstallation = () => {
             </div>
 
             {/* Reasoning MCQ */}
-            <div className="p-4 rounded-2xl bg-black/60 border border-cyan-500/30 hover:border-cyan-400/60 transition-all space-y-3 group">
+            <div className="p-4 rounded-2xl bg-black/60 border border-[#D4AF5A]/30 hover:border-[#D4AF5A]/60 transition-all space-y-3 group">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-base">
+                  <div className="w-9 h-9 rounded-xl bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514] text-base">
                     🧩
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">
+                    <h4 className="text-sm font-bold text-white group-hover:text-[#E2C275] light:text-[#9A7422] transition-colors">
                       LMS Reasoning MCQ Helper
                     </h4>
                     <span className="text-[10px] font-mono text-slate-400">module: reasoning_mcq</span>
                   </div>
                 </div>
-                <kbd className="px-3 py-1 rounded-xl bg-cyan-950/80 border border-cyan-500/60 text-cyan-300 font-mono text-xs font-bold shadow-[0_0_15px_rgba(6,182,212,0.35)]">
+                <kbd className="px-3 py-1 rounded-xl bg-[#1E3028] light:bg-[#F5EDD4]/80 border border-[#D4AF5A]/60 text-[#E2C275] light:text-[#9A7422] font-mono text-xs font-bold shadow-[0_0_15px_rgba(212,175,90,0.35)]">
                   Ctrl + I
                 </kbd>
               </div>

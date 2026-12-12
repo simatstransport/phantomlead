@@ -234,7 +234,7 @@ export const AdminSettings = () => {
   if (loading) return <div className="text-slate-400 font-mono text-xs">Loading settings...</div>;
 
   return (
-    <div className="max-w-4xl glass-panel border border-slate-800/80 dark:border-white/10 light:border-slate-200 rounded-3xl p-5 sm:p-8 shadow-2xl bg-[#0d1117] dark:bg-[#0d1117] light:bg-white space-y-8">
+    <div className="max-w-4xl glass-panel border border-slate-800/80 dark:border-white/10 light:border-slate-200 rounded-3xl p-5 sm:p-8 shadow-2xl bg-[#16241E] dark:bg-[#16241E] light:bg-white space-y-8">
       {/* Top Header */}
       <div className="flex items-center justify-between pb-6 border-b border-slate-800/80 dark:border-white/10 light:border-slate-200">
         <div>
@@ -342,7 +342,7 @@ export const AdminSettings = () => {
               type="button"
               disabled={saving || !newCoAdminEmail.trim()}
               onClick={() => handlePromoteCoAdmin(newCoAdminEmail, newCoAdminName)}
-              className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-lg shadow-emerald-500/20 active:scale-95 flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-lg shadow-[#D4AF5A]/20 active:scale-95 flex items-center justify-center gap-1.5"
             >
               <UserPlus className="w-4 h-4" />
               <span>Promote</span>
@@ -523,7 +523,7 @@ export const AdminSettings = () => {
           <button 
             type="submit" 
             disabled={saving} 
-            className="flex items-center px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-emerald-500/20 active:scale-95"
+            className="flex items-center px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-[#D4AF5A]/20 active:scale-95"
           >
             <Save className="w-4 h-4 mr-2" />
             {saving ? 'Saving...' : 'Save Settings'}

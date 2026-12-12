@@ -183,7 +183,7 @@ export const AdminPayments = () => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-slate-400 space-y-3">
-        <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-[#D4AF5A] border-t-transparent rounded-full animate-spin" />
         <p className="font-mono text-xs tracking-wider uppercase">Loading payment records...</p>
       </div>
     );
@@ -206,17 +206,17 @@ export const AdminPayments = () => {
       )}
 
       {/* Header Deck */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white backdrop-blur-xl p-6 sm:p-8 shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 light:border-slate-200 bg-[#16241E] light:bg-white backdrop-blur-xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 dark:text-cyan-400 light:text-cyan-700 font-bold">
+              <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-pulse" />
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#D4AF5A] light:text-[#8E6514] font-bold">
                 TREASURY &amp; CLEARANCE DESK
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white dark:text-white light:text-slate-900 tracking-tight flex items-center gap-3">
-              <CreditCard className="w-7 h-7 text-cyan-400" />
+              <CreditCard className="w-7 h-7 text-[#D4AF5A] light:text-[#8E6514]" />
               Payment Verification &amp; Approvals
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600">
@@ -225,7 +225,7 @@ export const AdminPayments = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-[#94B3A5] light:text-slate-600 border border-white/10 light:border-slate-200 bg-[#0A0F0D]/70 light:bg-slate-50 px-3 py-1.5 rounded-xl">
+            <span className="text-xs font-mono text-[#B5BCAD] light:text-slate-600 border border-white/10 light:border-slate-200 bg-[#0C1612]/70 light:bg-slate-50 px-3 py-1.5 rounded-xl">
               Total Audited: <strong className="text-white dark:text-white light:text-slate-900 mr-2">{totalCount}</strong>
               Pending: <strong className="text-amber-400 font-bold">{pendingCount}</strong>
             </span>
@@ -234,22 +234,22 @@ export const AdminPayments = () => {
 
         {/* Financial KPI Mini-Deck */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-6 pt-6 border-t border-white/10 light:border-slate-200">
-          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-amber-500/30">
+          <div className="p-3.5 rounded-xl bg-[#0C1612]/70 light:bg-slate-50 border border-amber-500/30">
             <span className="text-[10px] font-mono uppercase text-amber-400/90 light:text-amber-700 block mb-1 font-semibold">Pending Approval</span>
             <div className="text-2xl font-black text-amber-400 font-mono flex items-center gap-1.5">
               <span>{pendingCount}</span>
               {pendingCount > 0 && <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />}
             </div>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-[#3DDC97]/25">
-            <span className="text-[10px] font-mono uppercase text-[#3DDC97] light:text-emerald-700 block mb-1 font-semibold">Cleared Revenue</span>
-            <div className="text-2xl font-black text-[#3DDC97] light:text-emerald-600 font-mono">₹{approvedRevenue.toLocaleString('en-IN')}</div>
+          <div className="p-3.5 rounded-xl bg-[#0C1612]/70 light:bg-slate-50 border border-[#D4AF5A]/25">
+            <span className="text-[10px] font-mono uppercase text-[#D4AF5A] light:text-emerald-700 block mb-1 font-semibold">Cleared Revenue</span>
+            <div className="text-2xl font-black text-[#D4AF5A] light:text-emerald-600 font-mono">₹{approvedRevenue.toLocaleString('en-IN')}</div>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-white/10 light:border-slate-200">
-            <span className="text-[10px] font-mono uppercase text-[#94B3A5] light:text-slate-500 block mb-1 font-semibold">Approved Orders</span>
-            <div className="text-2xl font-black text-[#E3F2EC] light:text-slate-900 font-mono">{approvedCount}</div>
+          <div className="p-3.5 rounded-xl bg-[#0C1612]/70 light:bg-slate-50 border border-white/10 light:border-slate-200">
+            <span className="text-[10px] font-mono uppercase text-[#B5BCAD] light:text-slate-500 block mb-1 font-semibold">Approved Orders</span>
+            <div className="text-2xl font-black text-[#EAE6D8] light:text-slate-900 font-mono">{approvedCount}</div>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-rose-500/20">
+          <div className="p-3.5 rounded-xl bg-[#0C1612]/70 light:bg-slate-50 border border-rose-500/20">
             <span className="text-[10px] font-mono uppercase text-rose-400/80 light:text-rose-700 block mb-1 font-semibold">Rejected / Flagged</span>
             <div className="text-2xl font-black text-rose-400 font-mono">{rejectedCount}</div>
           </div>
@@ -265,25 +265,25 @@ export const AdminPayments = () => {
             placeholder="Search by student, email, package, or UPI UTR reference..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#141C18] light:bg-white border border-white/10 light:border-slate-300 text-xs text-[#E3F2EC] light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#3DDC97]/60 font-mono transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#16241E] light:bg-white border border-white/10 light:border-slate-300 text-xs text-[#EAE6D8] light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#D4AF5A]/60 font-mono transition-colors"
           />
         </div>
 
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#141C18] light:bg-slate-100 border border-white/10 light:border-slate-200 shrink-0">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#16241E] light:bg-slate-100 border border-white/10 light:border-slate-200 shrink-0">
           {(['PENDING', 'ALL', 'APPROVED', 'REJECTED'] as const).map(tab => (
             <button
               key={tab}
               onClick={() => setStatusFilter(tab)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 statusFilter === tab
-                  ? 'bg-[#3DDC97] text-[#111111] shadow-sm'
-                  : 'text-[#94B3A5] light:text-slate-600 hover:text-[#E3F2EC] light:hover:text-slate-900'
+                  ? 'bg-[#D4AF5A] text-[#111111] shadow-sm'
+                  : 'text-[#B5BCAD] light:text-slate-600 hover:text-[#EAE6D8] light:hover:text-slate-900'
               }`}
             >
               <span>{tab === 'PENDING' ? 'Pending' : tab === 'ALL' ? 'All' : tab === 'APPROVED' ? 'Approved' : 'Rejected'}</span>
               {tab === 'PENDING' && pendingCount > 0 && (
                 <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                  statusFilter === 'PENDING' ? 'bg-[#0A0F0D] text-[#3DDC97]' : 'bg-amber-500/20 text-amber-300'
+                  statusFilter === 'PENDING' ? 'bg-[#0C1612] text-[#D4AF5A]' : 'bg-amber-500/20 text-amber-300'
                 }`}>
                   {pendingCount}
                 </span>
@@ -295,12 +295,12 @@ export const AdminPayments = () => {
 
       {/* Payments Table */}
       {filteredPayments.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white p-12 text-center space-y-3">
-          <CreditCard className="w-10 h-10 text-[#94B3A5] light:text-slate-400 mx-auto" />
-          <p className="text-[#94B3A5] light:text-slate-600 text-sm font-medium">No payments found in this view.</p>
+        <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#16241E] light:bg-white p-12 text-center space-y-3">
+          <CreditCard className="w-10 h-10 text-[#B5BCAD] light:text-slate-400 mx-auto" />
+          <p className="text-[#B5BCAD] light:text-slate-600 text-sm font-medium">No payments found in this view.</p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white backdrop-blur-xl overflow-hidden shadow-xl">
+        <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#16241E] light:bg-white backdrop-blur-xl overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
@@ -351,7 +351,7 @@ export const AdminPayments = () => {
                         <span className="font-bold text-slate-200 dark:text-slate-200 light:text-slate-800 block text-xs">
                           {p.packages?.package_name || 'Security Package'}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-black/40 dark:bg-black/40 light:bg-slate-100 border border-slate-800 dark:border-white/10 light:border-slate-200 text-cyan-400 dark:text-cyan-400 light:text-cyan-700 font-semibold">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-black/40 dark:bg-black/40 light:bg-slate-100 border border-slate-800 dark:border-white/10 light:border-slate-200 text-[#D4AF5A] light:text-[#8E6514] font-semibold">
                           <Clock className="w-3 h-3" />
                           {durationLabel}
                         </span>
@@ -380,7 +380,7 @@ export const AdminPayments = () => {
                               title="Copy UTR ID"
                             >
                               {copiedTxnId === p.id ? (
-                                <Check className="w-3.5 h-3.5 text-cyan-400" />
+                                <Check className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
@@ -395,11 +395,11 @@ export const AdminPayments = () => {
                           isPending 
                             ? 'bg-amber-500/10 border border-amber-500/30 text-amber-400' 
                             : isApproved
-                              ? 'bg-cyan-500/10 border border-cyan-500/30 text-cyan-400'
+                              ? 'bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border border-[#D4AF5A]/30 text-[#D4AF5A] light:text-[#8E6514]'
                               : 'bg-red-500/10 border border-red-500/30 text-red-400'
                         }`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${
-                            isPending ? 'bg-amber-400 animate-pulse' : isApproved ? 'bg-cyan-400' : 'bg-red-400'
+                            isPending ? 'bg-amber-400 animate-pulse' : isApproved ? 'bg-[#D4AF5A]' : 'bg-red-400'
                           }`} />
                           {p.status}
                         </span>
@@ -413,13 +413,13 @@ export const AdminPayments = () => {
                             <button
                               onClick={() => handleGenerateInvoice(p, false)}
                               disabled={isProcessing}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/30 hover:text-white transition-all cursor-pointer font-mono text-xs font-semibold shadow-sm shadow-cyan-500/20 active:scale-95"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border border-[#D4AF5A]/45 text-[#E2C275] light:text-[#9A7422] hover:bg-[#D4AF5A]/30 hover:text-white transition-all cursor-pointer font-mono text-xs font-semibold shadow-sm shadow-[#D4AF5A]/20 active:scale-95"
                               title="Send & Download PDF Invoice"
                             >
                               {isProcessing ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                               ) : (
-                                <FileText className="w-3.5 h-3.5 text-cyan-400" />
+                                <FileText className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                               )}
                               <span>Invoice</span>
                             </button>
@@ -430,7 +430,7 @@ export const AdminPayments = () => {
                               <button 
                                 onClick={() => handleApproval(p.id, 'APPROVED')} 
                                 disabled={isProcessing}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-xs font-mono font-bold tracking-wider uppercase transition-all shadow-md shadow-emerald-500/20 active:scale-95 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-xs font-mono font-bold tracking-wider uppercase transition-all shadow-md shadow-[#D4AF5A]/20 active:scale-95 cursor-pointer"
                                 title="Approve payment and issue license"
                               >
                                 {isProcessing ? (

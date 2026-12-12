@@ -3,23 +3,30 @@
 @tailwind utilities;
 
 /* ============================================================================
-   Obsidian & Mint Design System (Palette 03: Fresh • Secure • Futuristic)
-   60% Background : #0A0F0D (Obsidian — never pure #000000)
-   25% Text       : #E3F2EC (Frost Mint — soft off-white, never pure #FFFFFF)
-   10% Accent/Btn : #3DDC97 (Mint — button ink #111111 for AAA contrast)
-    5% Surfaces   : #141C18 (Deep Moss — lighter surface depth instead of shadow)
+   Forest Night & Gold Design System (Palette 08: Premium • Heritage • Exclusive)
+   Dark Mode:
+     60% Background : #0C1612 (Forest Night — deep green-black, never pure #000)
+     25% Text       : #EAE6D8 (Parchment — warm cream off-white, never glare white)
+     10% Accent/Btn : #D4AF5A (Gold — hover #E2C275, button text #111111 AAA)
+      5% Surfaces   : #16241E (Pine — elevated #1E3028 for depth instead of shadow)
+   Light Mode (html.light — Daylight Parchment & Forest Gold):
+     60% Background : #F6F4EC (Warm Alabaster Parchment)
+     25% Text       : #12211B (Deep Forest Ink — AAA contrast)
+     10% Accent     : #D4AF5A (Gold buttons w/ #111111 ink) & #9A7422 (Antique Gold text)
+      5% Surfaces   : #FFFFFF (Elevated cream card w/ crisp stone borders)
    ============================================================================ */
 :root {
-  --bg-obsidian: #0A0F0D;
-  --surface-moss: #141C18;
-  --surface-moss-elevated: #1B2621;
-  --surface-border: rgba(227, 242, 236, 0.09);
-  --surface-border-hover: rgba(61, 220, 151, 0.42);
-  --text-frost: #E3F2EC;
-  --text-secondary: #9BB5A9;
-  --text-muted: #6F8B7E;
-  --accent-mint: #3DDC97;
-  --accent-mint-soft: #5CE5AA;
+  --bg-forest: #0C1612;
+  --surface-pine: #16241E;
+  --surface-pine-elevated: #1E3028;
+  --surface-border: rgba(234, 230, 216, 0.11);
+  --surface-border-hover: rgba(212, 175, 90, 0.45);
+  --text-parchment: #EAE6D8;
+  --text-secondary: #B5BCAD;
+  --text-muted: #879688;
+  --accent-gold: #D4AF5A;
+  --accent-gold-soft: #E2C275;
+  --accent-gold-text: #D4AF5A;
   --button-ink: #111111;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -32,17 +39,18 @@
 }
 
 html.light {
-  --bg-obsidian: #F4F9F6;
-  --surface-moss: #FFFFFF;
-  --surface-moss-elevated: #E9F3EE;
-  --surface-border: rgba(15, 36, 26, 0.12);
-  --surface-border-hover: rgba(24, 168, 107, 0.48);
-  --text-frost: #0F2018;
-  --text-secondary: #3B5548;
-  --text-muted: #5A7467;
-  --accent-mint: #18A86B;
-  --accent-mint-soft: #22C47F;
-  --button-ink: #07120C;
+  --bg-forest: #F6F4EC;
+  --surface-pine: #FFFFFF;
+  --surface-pine-elevated: #EFECE0;
+  --surface-border: rgba(18, 33, 27, 0.13);
+  --surface-border-hover: rgba(154, 116, 34, 0.50);
+  --text-parchment: #12211B;
+  --text-secondary: #3E4F46;
+  --text-muted: #5A6B61;
+  --accent-gold: #D4AF5A;
+  --accent-gold-soft: #C49D45;
+  --accent-gold-text: #946D1B;
+  --button-ink: #111111;
 
   color-scheme: light;
 }
@@ -55,81 +63,169 @@ html.light {
   }
 
   body {
-    background-color: var(--bg-obsidian);
-    color: var(--text-frost);
+    background-color: var(--bg-forest);
+    color: var(--text-parchment);
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
   }
 
   ::selection {
-    background: var(--accent-mint);
+    background: var(--accent-gold);
     color: var(--button-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-mint);
+    outline: 2px solid var(--accent-gold);
     outline-offset: 2px;
   }
 }
 
-/* Light-mode text softening overrides for dark-first utility classes */
-html.light .text-white {
-  color: #0F2018;
-}
-html.light .bg-black,
-html.light .bg-black\/60,
-html.light .bg-black\/70,
-html.light .bg-black\/80 {
-  background-color: rgba(233, 243, 238, 0.85);
+/* ============================================================================
+   Comprehensive Dark & Light Mode Font Color Adaptation
+   Ensures all typography meets WCAG AA/AAA contrast across both modes without
+   hard pure-white glare on dark or unreadable washed-out text on light.
+   ============================================================================ */
+html.dark .text-white,
+html:not(.light) .text-white {
+  color: #EAE6D8;
 }
 
-/* Primary Deep Moss Surface Cards (depth via lighter #141C18 surface, crisp border) */
+html.light .text-white {
+  color: #12211B;
+}
+
+/* Keep button ink high-contrast when a light mode button uses solid dark/colored fills */
+html.light button.bg-emerald-600.text-white,
+html.light button.bg-rose-600.text-white,
+html.light button.bg-amber-600.text-white,
+html.light button.bg-indigo-600.text-white,
+html.light button.bg-purple-600.text-white,
+html.light button.bg-blue-600.text-white,
+html.light button.bg-red-600.text-white,
+html.light a.bg-emerald-600.text-white,
+html.light a.bg-rose-600.text-white {
+  color: #FFFFFF;
+}
+
+/* Secondary / muted text tuned per mode */
+html.light .text-slate-200,
+html.light .text-slate-300,
+html.light .text-gray-200,
+html.light .text-gray-300 {
+  color: #2B3B33;
+}
+
+html.light .text-slate-400,
+html.light .text-gray-400 {
+  color: #4D5E55;
+}
+
+html.light .text-slate-500,
+html.light .text-gray-500 {
+  color: #5D6E64;
+}
+
+/* Accent font colors customized for Light Mode legibility */
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #8E6514;
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #0F6E4C;
+}
+
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #8E6514;
+}
+
+html.light .text-purple-300,
+html.light .text-purple-400 {
+  color: #6B21A8;
+}
+
+html.light .text-rose-300,
+html.light .text-rose-400 {
+  color: #BE123C;
+}
+
+/* Dark surface / border graceful fallbacks in Light Mode */
+html.light .bg-black,
+html.light .bg-black\/40,
+html.light .bg-black\/50,
+html.light .bg-black\/60,
+html.light .bg-black\/70,
+html.light .bg-black\/80,
+html.light .bg-slate-900,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-950,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/80,
+html.light .bg-gray-900,
+html.light .bg-gray-900\/80,
+html.light .bg-gray-800 {
+  background-color: #EFECE0;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/5,
+html.light .border-white\/15,
+html.light .border-gray-800,
+html.light .border-slate-800 {
+  border-color: rgba(18, 33, 27, 0.13);
+}
+
+/* Primary Pine Surface Cards (depth via lighter #16241E surface + gold hairline hover) */
 .motionsites-glass,
 .glass-panel {
   position: relative;
-  background: rgba(20, 28, 24, 0.9);
+  background: rgba(22, 36, 30, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--surface-border);
   box-shadow:
-    inset 0 1px 0 rgba(227, 242, 236, 0.06),
-    0 12px 32px -12px rgba(4, 8, 6, 0.45);
+    inset 0 1px 0 rgba(234, 230, 216, 0.06),
+    0 12px 32px -12px rgba(6, 11, 9, 0.45);
   transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .motionsites-glass:hover {
-  border-color: rgba(61, 220, 151, 0.28);
+  border-color: rgba(212, 175, 90, 0.34);
 }
 
 html.light .motionsites-glass,
 html.light .glass-panel {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--surface-border);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 10px 28px -10px rgba(15, 32, 24, 0.08);
+    0 10px 28px -10px rgba(18, 33, 27, 0.08);
 }
 
 .glass-panel-interactive {
-  background: rgba(20, 28, 24, 0.88);
+  background: rgba(22, 36, 30, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--surface-border);
-  box-shadow: inset 0 1px 0 rgba(227, 242, 236, 0.05);
+  box-shadow: inset 0 1px 0 rgba(234, 230, 216, 0.05);
   transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .glass-panel-interactive:hover {
-    background: #1B2621;
+    background: #1E3028;
     border-color: var(--surface-border-hover);
     transform: translateY(-2px);
   }
 }
 
 html.light .glass-panel-interactive {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--surface-border);
 }
 
@@ -141,28 +237,31 @@ html.light .glass-panel-interactive {
   }
 }
 
-/* Mint Pill & Primary CTA Helpers */
+/* Gold Pill & Architectural Framing */
 .motionsites-pill {
   position: relative;
-  background: rgba(61, 220, 151, 0.08);
-  border: 1px solid rgba(61, 220, 151, 0.24);
+  background: rgba(212, 175, 90, 0.10);
+  border: 1px solid rgba(212, 175, 90, 0.28);
   border-radius: 9999px;
-  color: var(--accent-mint);
+  color: var(--accent-gold-text);
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .motionsites-pill:hover {
-    background: rgba(61, 220, 151, 0.14);
-    border-color: rgba(61, 220, 151, 0.45);
+    background: rgba(212, 175, 90, 0.16);
+    border-color: rgba(212, 175, 90, 0.50);
     transform: translateY(-1px);
   }
 }
 
-/* Subtle Architectural Surface Framing (Mint-Tinted Corners & Dividers) */
 .cinema-film-rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(61, 220, 151, 0.45) 25%, rgba(227, 242, 236, 0.18) 50%, rgba(61, 220, 151, 0.45) 75%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 90, 0.45) 25%, rgba(234, 230, 216, 0.20) 50%, rgba(212, 175, 90, 0.45) 75%, transparent 100%);
+}
+
+html.light .cinema-film-rule {
+  background: linear-gradient(90deg, transparent 0%, rgba(154, 116, 34, 0.42) 25%, rgba(18, 33, 27, 0.12) 50%, rgba(154, 116, 34, 0.42) 75%, transparent 100%);
 }
 
 .cinema-corner-mark {
@@ -174,7 +273,7 @@ html.light .glass-panel-interactive {
   position: absolute;
   width: 8px;
   height: 8px;
-  border-color: rgba(61, 220, 151, 0.48);
+  border-color: rgba(212, 175, 90, 0.55);
   pointer-events: none;
 }
 .cinema-corner-mark::before {
@@ -190,100 +289,82 @@ html.light .glass-panel-interactive {
   border-right: 1.5px solid;
 }
 
-/* Precision Obsidian & Mint Scrollbar */
+/* Precision Forest Night & Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-obsidian);
+  background: var(--bg-forest);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(61, 220, 151, 0.28);
+  background: rgba(212, 175, 90, 0.30);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-mint);
+  background: var(--accent-gold);
 }
 
-/* Display Typography Gradients (Soft Frost Mint -> Mint, WCAG friendly) */
+/* Display Typography Gradients (Parchment -> Brushed Gold in Dark, Forest Ink -> Antique Gold in Light) */
+.text-gradient-gold,
 .text-gradient-emerald,
-.text-gradient-mint {
-  background: linear-gradient(135deg, #E3F2EC 10%, #3DDC97 70%, #27C483 100%);
+.text-gradient-mint,
+.text-gradient-cyan,
+.text-gradient-rainbow {
+  background: linear-gradient(135deg, #EAE6D8 10%, #E2C275 55%, #D4AF5A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+html.light .text-gradient-gold,
 html.light .text-gradient-emerald,
-html.light .text-gradient-mint {
-  background: linear-gradient(135deg, #0F2018 10%, #18A86B 75%, #047857 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-cyan {
-  background: linear-gradient(135deg, #E3F2EC 10%, #6ee7b7 55%, #3DDC97 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-html.light .text-gradient-cyan {
-  background: linear-gradient(135deg, #0F2018 10%, #0d9488 75%, #047857 100%);
+html.light .text-gradient-mint,
+html.light .text-gradient-cyan,
+html.light .text-gradient-rainbow {
+  background: linear-gradient(135deg, #12211B 10%, #7C5C15 65%, #9A7422 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-violet {
-  background: linear-gradient(135deg, #E3F2EC 10%, #c084fc 75%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #EAE6D8 10%, #D4AF5A 65%, #B8903D 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .text-gradient-violet {
-  background: linear-gradient(135deg, #0F2018 10%, #7e22ce 75%, #6b21a8 100%);
+  background: linear-gradient(135deg, #12211B 10%, #6b21a8 75%, #581c87 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-amber {
-  background: linear-gradient(135deg, #E3F2EC 10%, #fbbf24 75%, #d97706 100%);
+  background: linear-gradient(135deg, #EAE6D8 10%, #E2C275 65%, #D4AF5A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .text-gradient-amber {
-  background: linear-gradient(135deg, #0F2018 10%, #d97706 75%, #b45309 100%);
+  background: linear-gradient(135deg, #12211B 10%, #9A7422 70%, #785819 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-rainbow {
-  background: linear-gradient(135deg, #E3F2EC 15%, #3DDC97 65%, #5CE5AA 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-html.light .text-gradient-rainbow {
-  background: linear-gradient(135deg, #0F2018 15%, #18A86B 65%, #059669 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Precision Grid Background */
+/* Heritage Grid Background */
 .cyber-grid {
   background-size: 32px 32px;
   background-image:
-    linear-gradient(to right, rgba(61, 220, 151, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(61, 220, 151, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(212, 175, 90, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 90, 0.035) 1px, transparent 1px);
 }
 
 html.light .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 32, 24, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 32, 24, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 33, 27, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 33, 27, 0.04) 1px, transparent 1px);
 }
 
 /* Animations & Motion Utilities */

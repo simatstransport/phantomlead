@@ -105,7 +105,7 @@ const Login = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden bg-[#0A0F0D] light:bg-[#F4F9F6]">
+    <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden bg-[#0C1612] light:bg-[#F6F4EC]">
       {/* Full-bleed Ambient Video Background */}
       <video
         autoPlay
@@ -117,8 +117,8 @@ const Login = () => {
       />
       
       {/* Soft Obsidian Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F0D] via-[#0A0F0D]/60 to-[#0A0F0D]/85 light:from-[#F4F9F6] light:via-[#F4F9F6]/70 light:to-[#F4F9F6]/90 pointer-events-none z-[1]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(61,220,151,0.08)_0%,rgba(10,15,13,0.9)_100%)] light:bg-[radial-gradient(circle_at_center,rgba(24,168,107,0.06)_0%,rgba(244,249,246,0.92)_100%)] pointer-events-none z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0C1612] via-[#0C1612]/60 to-[#0C1612]/85 light:from-[#F6F4EC] light:via-[#F6F4EC]/70 light:to-[#F6F4EC]/90 pointer-events-none z-[1]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,90,0.08)_0%,rgba(12,22,18,0.9)_100%)] light:bg-[radial-gradient(circle_at_center,rgba(154,116,34,0.06)_0%,rgba(246,244,236,0.92)_100%)] pointer-events-none z-[1]" />
 
       <div className="absolute top-6 right-6 z-20">
         <ThemeToggle />
@@ -131,23 +131,23 @@ const Login = () => {
               <img 
                 src="/logo.jpg" 
                 alt="Logo" 
-                className="w-full h-full rounded-2xl border border-[#E3F2EC]/20 light:border-slate-900/15 object-cover relative z-10" 
+                className="w-full h-full rounded-2xl border border-[#EAE6D8]/20 light:border-slate-900/15 object-cover relative z-10" 
               />
-              <div className="absolute inset-[-4px] rounded-2xl border border-[#3DDC97]/45 light:border-[#18A86B]/45 z-0 animate-pulse" />
+              <div className="absolute inset-[-4px] rounded-2xl border border-[#D4AF5A]/45 light:border-[#9A7422]/45 z-0 animate-pulse" />
             </div>
           </div>
 
           <div className="text-center mb-7">
             <div className="flex items-center justify-center mb-2.5">
-              <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#3DDC97] light:text-[#128051] bg-[#3DDC97]/10 light:bg-[#18A86B]/10 border border-[#3DDC97]/30 light:border-[#18A86B]/30 px-3 py-1 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3DDC97] light:bg-[#18A86B] animate-pulse" />
+              <span className="inline-flex items-center gap-2 text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#D4AF5A] light:text-[#8E6514] bg-[#D4AF5A]/10 light:bg-[#9A7422]/10 border border-[#D4AF5A]/30 light:border-[#9A7422]/30 px-3 py-1 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF5A] light:bg-[#9A7422] animate-pulse" />
                 <span>SENTINEL SECURE RUNTIME</span>
               </span>
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#E3F2EC] light:text-[#0F2018]">
-              Phantom<span className="text-[#3DDC97] light:text-[#18A86B]">Lead</span>
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#EAE6D8] light:text-[#12211B]">
+              Phantom<span className="text-[#D4AF5A] light:text-[#9A7422]">Lead</span>
             </h2>
-            <p className="text-[#9BB5A9] light:text-slate-600 mt-1.5 text-xs font-sans leading-relaxed">
+            <p className="text-[#B5BCAD] light:text-slate-600 mt-1.5 text-xs font-sans leading-relaxed">
               Safe Exam Browser Assistant • Hardware Verified Licensing
             </p>
           </div>
@@ -157,7 +157,7 @@ const Login = () => {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={googleLoading}
-            className="w-full py-3.5 px-5 bg-[#3DDC97] hover:bg-[#5CE5AA] text-[#111111] rounded-2xl font-extrabold text-sm flex items-center justify-center gap-3.5 transition-all cursor-pointer active:scale-[0.98] shadow-[0_6px_24px_rgba(61,220,151,0.28)] disabled:opacity-60 group"
+            className="w-full py-3.5 px-5 bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] rounded-2xl font-extrabold text-sm flex items-center justify-center gap-3.5 transition-all cursor-pointer active:scale-[0.98] shadow-[0_6px_24px_rgba(212,175,90,0.28)] disabled:opacity-60 group"
           >
             <svg className="w-5 h-5 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 24 24">
               <path
@@ -191,7 +191,7 @@ const Login = () => {
           {/* Security Trust Badges */}
           <div className="mt-8 pt-6 border-t border-white/10 light:border-slate-200 flex flex-col items-center gap-2 text-slate-400 light:text-slate-600 text-xs text-center font-sans">
             <div className="flex items-center gap-2 text-slate-300 light:text-slate-700 font-medium">
-              <Shield className="w-4 h-4 text-[#3DDC97] light:text-[#18A86B]" />
+              <Shield className="w-4 h-4 text-[#D4AF5A] light:text-[#9A7422]" />
               <span>Safe Exam Browser 3.10.2 • 1 PC Device Lock</span>
             </div>
             <p className="text-[11px] text-slate-400 light:text-slate-500">
@@ -298,34 +298,34 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
   }, []);
   
   return (
-    <div className="min-h-screen bg-transparent text-[#E3F2EC] light:text-[#0F2018] flex relative overflow-x-hidden">
+    <div className="min-h-screen bg-transparent text-[#EAE6D8] light:text-[#12211B] flex relative overflow-x-hidden">
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-[#0A0F0D]/80 z-40 md:hidden backdrop-blur-md transition-opacity"
+          className="fixed inset-0 bg-[#0C1612]/80 z-40 md:hidden backdrop-blur-md transition-opacity"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Obsidian & Deep Moss Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 z-50 w-64 bg-[#141C18] light:bg-white border-r border-[#E3F2EC]/10 light:border-slate-200 flex flex-col transition-transform duration-200 ease-out`}>
+      <aside className={`fixed inset-y-0 left-0 transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 z-50 w-64 bg-[#16241E] light:bg-white border-r border-[#EAE6D8]/10 light:border-slate-200 flex flex-col transition-transform duration-200 ease-out`}>
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-6 border-b border-[#E3F2EC]/10 light:border-slate-200 bg-[#0E1512] light:bg-emerald-50/50">
+        <div className="h-16 flex items-center justify-between px-6 border-b border-[#EAE6D8]/10 light:border-slate-200 bg-[#0F1C17] light:bg-emerald-50/50">
           <div className="flex items-center gap-3">
             <div className="relative w-8 h-8 shrink-0">
-              <img src="/logo.jpg" alt="Logo" className="w-full h-full rounded-lg border border-[#3DDC97]/60 object-cover relative z-10" />
+              <img src="/logo.jpg" alt="Logo" className="w-full h-full rounded-lg border border-[#D4AF5A]/60 object-cover relative z-10" />
             </div>
             <div className="flex flex-col">
-              <span className="font-sans font-extrabold uppercase text-lg tracking-wider text-[#E3F2EC] light:text-[#0F2018] leading-none">
-                Phantom<span className="text-[#3DDC97] light:text-[#18A86B]">Lead</span>
+              <span className="font-sans font-extrabold uppercase text-lg tracking-wider text-[#EAE6D8] light:text-[#12211B] leading-none">
+                Phantom<span className="text-[#D4AF5A] light:text-[#9A7422]">Lead</span>
               </span>
-              <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-[#3DDC97] light:text-[#18A86B] font-bold mt-0.5">
+              <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-[#D4AF5A] light:text-[#9A7422] font-bold mt-0.5">
                 OBSIDIAN // SENTINEL
               </span>
             </div>
           </div>
 
-          <button onClick={() => setSidebarOpen(false)} className="md:hidden text-[#9BB5A9] hover:text-[#E3F2EC] light:text-slate-600 p-1">
+          <button onClick={() => setSidebarOpen(false)} className="md:hidden text-[#B5BCAD] hover:text-[#EAE6D8] light:text-slate-600 p-1">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -402,11 +402,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/admin/devices') 
-                    ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 shadow-sm shadow-cyan-500/10' 
+                    ? 'bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/35 shadow-sm shadow-[#D4AF5A]/10' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Radio className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/devices') ? 'text-cyan-400 animate-pulse' : 'text-slate-400 group-hover:text-cyan-400'}`} />
+                <Radio className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/devices') ? 'text-[#D4AF5A] light:text-[#8E6514] animate-pulse' : 'text-slate-400 group-hover:text-[#D4AF5A] light:text-[#8E6514]'}`} />
                 Telemetry Radar
               </Link>
               <Link 
@@ -439,7 +439,7 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                   onClick={() => setSidebarOpen(false)}
                   className="flex items-center px-3.5 py-2.5 text-slate-300 hover:bg-white/[0.06] rounded-xl transition-all border border-white/10 font-sans text-xs sm:text-sm font-semibold"
                 >
-                  <User className="w-4 h-4 mr-3 text-cyan-400" /> Switch to User View
+                  <User className="w-4 h-4 mr-3 text-[#D4AF5A] light:text-[#8E6514]" /> Switch to User View
                 </Link>
               </div>
             </>
@@ -526,7 +526,7 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
         </nav>
 
         {/* User Footer / Logout */}
-        <div className="p-3.5 border-t border-[#E3F2EC]/10 light:border-slate-200 bg-[#0E1512] light:bg-slate-50">
+        <div className="p-3.5 border-t border-[#EAE6D8]/10 light:border-slate-200 bg-[#0F1C17] light:bg-slate-50">
           <button 
             onClick={() => supabase.auth.signOut()}
             className="flex items-center justify-center w-full px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 light:text-rose-700 hover:text-rose-200 border border-rose-500/30 rounded-xl text-xs sm:text-sm font-semibold transition-all group cursor-pointer shadow-sm active:scale-95"
@@ -540,30 +540,30 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative z-10">
         {/* Top Navbar */}
-        <header className="h-16 bg-[#141C18]/90 light:bg-white/90 backdrop-blur-xl border-b border-[#E3F2EC]/10 light:border-slate-200 flex items-center justify-between px-4 sm:px-6 relative z-10">
+        <header className="h-16 bg-[#16241E]/90 light:bg-white/90 backdrop-blur-xl border-b border-[#EAE6D8]/10 light:border-slate-200 flex items-center justify-between px-4 sm:px-6 relative z-10">
           <div className="flex items-center gap-3 min-w-0">
-            <button onClick={() => setSidebarOpen(true)} className="md:hidden text-[#9BB5A9] hover:text-[#E3F2EC] light:text-slate-600 p-1">
+            <button onClick={() => setSidebarOpen(true)} className="md:hidden text-[#B5BCAD] hover:text-[#EAE6D8] light:text-slate-600 p-1">
               <Menu className="w-6 h-6" />
             </button>
-            <h1 className="text-base sm:text-lg font-sans font-bold text-[#E3F2EC] light:text-[#0F2018] truncate flex items-center gap-2">
+            <h1 className="text-base sm:text-lg font-sans font-bold text-[#EAE6D8] light:text-[#12211B] truncate flex items-center gap-2">
               <span>{title}</span>
             </h1>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#1B2621] light:bg-emerald-50 border border-[#3DDC97]/30 text-xs font-sans">
-              <span className="w-2 h-2 rounded-full bg-[#3DDC97] animate-pulse" />
-              <span className="text-[#3DDC97] light:text-[#18A86B] font-semibold">SEB 3.10.2 Ready</span>
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E3028] light:bg-emerald-50 border border-[#D4AF5A]/30 text-xs font-sans">
+              <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-pulse" />
+              <span className="text-[#D4AF5A] light:text-[#9A7422] font-semibold">SEB 3.10.2 Ready</span>
             </div>
 
             <ThemeToggle />
 
-            <div className="flex items-center gap-2.5 pl-2 border-l border-[#E3F2EC]/10 light:border-slate-200">
-              <span className="text-xs font-sans text-[#9BB5A9] light:text-slate-600 hidden sm:block max-w-[140px] truncate">
+            <div className="flex items-center gap-2.5 pl-2 border-l border-[#EAE6D8]/10 light:border-slate-200">
+              <span className="text-xs font-sans text-[#B5BCAD] light:text-slate-600 hidden sm:block max-w-[140px] truncate">
                 {userName}
               </span>
-              <div className="w-8 h-8 rounded-full bg-[#3DDC97]/15 border border-[#3DDC97]/40 flex items-center justify-center">
-                <User className="w-4 h-4 text-[#3DDC97] light:text-[#18A86B]" />
+              <div className="w-8 h-8 rounded-full bg-[#D4AF5A]/15 border border-[#D4AF5A]/40 flex items-center justify-center">
+                <User className="w-4 h-4 text-[#D4AF5A] light:text-[#9A7422]" />
               </div>
 
               {/* 1-Click Top Navbar Sign Out Button */}
@@ -596,7 +596,7 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
     <DashboardLayout title="Dashboard" isAdmin={false} isActualAdmin={isActualAdmin}>
       <div className="space-y-6 max-w-6xl mx-auto pb-8 ms-animate-in">
         {/* Obsidian & Mint Hero Banner */}
-        <div className="relative overflow-hidden rounded-3xl motionsites-glass p-6 sm:p-8 border border-[#3DDC97]/20">
+        <div className="relative overflow-hidden rounded-3xl motionsites-glass p-6 sm:p-8 border border-[#D4AF5A]/20">
           {/* Subtle Ambient Video Overlay */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-25 light:opacity-5">
             <video
@@ -608,25 +608,25 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
               src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_063509_7d167302-4fd4-480b-8260-18ab572333d4.mp4"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#141C18] via-[#141C18]/92 to-transparent light:from-white light:via-white/95 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#16241E] via-[#16241E]/92 to-transparent light:from-white light:via-white/95 pointer-events-none" />
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
             <div className="space-y-2 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#3DDC97] light:text-[#18A86B] bg-[#3DDC97]/10 border border-[#3DDC97]/30 px-3 py-1 rounded-full flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3DDC97] animate-pulse" />
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#D4AF5A] light:text-[#9A7422] bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 px-3 py-1 rounded-full flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF5A] animate-pulse" />
                   SEB v3.10.2 VERIFIED
                 </span>
-                <span className="text-[11px] font-mono text-[#E3F2EC] light:text-[#0F2018] bg-[#1B2621] light:bg-emerald-50 border border-[#E3F2EC]/15 light:border-emerald-200 px-3 py-1 rounded-full">
+                <span className="text-[11px] font-mono text-[#EAE6D8] light:text-[#12211B] bg-[#1E3028] light:bg-emerald-50 border border-[#EAE6D8]/15 light:border-emerald-200 px-3 py-1 rounded-full">
                   1-PC HWID LOCKED
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#E3F2EC] light:text-[#0F2018] tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#EAE6D8] light:text-[#12211B] tracking-tight leading-tight">
                 Candidate <span className="text-gradient-mint">Exam Workstation</span>
               </h1>
 
-              <p className="text-xs sm:text-sm text-[#9BB5A9] light:text-slate-600 leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-[#B5BCAD] light:text-slate-600 leading-relaxed font-sans">
                 Next-generation automated examination assistance with active memory safeguards, zero-trace execution, and live cryptographic authorization.
               </p>
             </div>
@@ -634,16 +634,16 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link 
                 to="/dashboard/packages" 
-                className="px-5 py-3 bg-[#3DDC97] hover:bg-[#5CE5AA] text-[#111111] rounded-xl text-xs sm:text-sm font-extrabold shadow-[0_6px_20px_rgba(61,220,151,0.28)] transition-all cursor-pointer active:scale-95 flex items-center gap-2"
+                className="px-5 py-3 bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] rounded-xl text-xs sm:text-sm font-extrabold shadow-[0_6px_20px_rgba(212,175,90,0.28)] transition-all cursor-pointer active:scale-95 flex items-center gap-2"
               >
                 <Package className="w-4 h-4" />
                 <span>Browse Packages</span>
               </Link>
               <Link 
                 to="/dashboard/licenses" 
-                className="px-5 py-3 bg-[#1B2621] hover:bg-[#23322B] text-[#E3F2EC] light:bg-emerald-50 light:hover:bg-emerald-100 light:text-[#0F2018] rounded-xl text-xs sm:text-sm font-semibold border border-[#E3F2EC]/15 light:border-emerald-200 transition-all flex items-center gap-2"
+                className="px-5 py-3 bg-[#1E3028] hover:bg-[#24382F] text-[#EAE6D8] light:bg-emerald-50 light:hover:bg-emerald-100 light:text-[#12211B] rounded-xl text-xs sm:text-sm font-semibold border border-[#EAE6D8]/15 light:border-emerald-200 transition-all flex items-center gap-2"
               >
-                <Key className="w-4 h-4 text-[#3DDC97] light:text-[#18A86B]" />
+                <Key className="w-4 h-4 text-[#D4AF5A] light:text-[#9A7422]" />
                 <span>My License</span>
               </Link>
             </div>
@@ -672,7 +672,7 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
                 ) : 'Select a package to activate'}
               </div>
             </div>
-            <Link to="/dashboard/licenses" className="text-xs text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1 pt-3 border-t border-white/10">
+            <Link to="/dashboard/licenses" className="text-xs text-[#D4AF5A] light:text-[#8E6514] hover:text-[#E2C275] light:text-[#9A7422] font-medium flex items-center gap-1 pt-3 border-t border-white/10">
               <span>View license details</span>
               <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -682,7 +682,7 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
           <div className="rounded-2xl motionsites-glass p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">Device Lock</span>
-              <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <div className="w-8 h-8 rounded-lg bg-[#D4AF5A]/12 light:bg-[#9A7422]/10 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514]">
                 <Laptop className="w-4 h-4" />
               </div>
             </div>
@@ -784,22 +784,22 @@ const AdminDashboard = () => {
     <DashboardLayout title="Administrator Fleet Command" isAdmin={true}>
       <div className="space-y-6 max-w-7xl mx-auto pb-12 ms-animate-in">
         {/* Obsidian & Mint Executive Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#141C18] light:bg-white border border-[#E3F2EC]/10 light:border-slate-200 p-6 sm:p-8 cinema-corner-mark">
-          <div className="absolute top-0 right-0 w-96 h-full bg-[radial-gradient(circle_at_top_right,rgba(61,220,151,0.14),transparent_68%)] pointer-events-none" />
+        <div className="relative overflow-hidden rounded-2xl bg-[#16241E] light:bg-white border border-[#EAE6D8]/10 light:border-slate-200 p-6 sm:p-8 cinema-corner-mark">
+          <div className="absolute top-0 right-0 w-96 h-full bg-[radial-gradient(circle_at_top_right,rgba(212,175,90,0.14),transparent_68%)] pointer-events-none" />
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative z-10">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-[0.15em] uppercase bg-[#3DDC97]/15 text-[#3DDC97] light:text-[#18A86B] border border-[#3DDC97]/40 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#3DDC97] animate-ping" />
+                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-[0.15em] uppercase bg-[#D4AF5A]/15 text-[#D4AF5A] light:text-[#9A7422] border border-[#D4AF5A]/40 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-ping" />
                   DIRECTOR&apos;S COMMAND DECK
                 </span>
-                <span className="text-[#6F8B7E]">•</span>
-                <span className="text-xs text-[#9BB5A9] light:text-slate-600 font-mono">PLATFORM v2.0 ARMED</span>
+                <span className="text-[#879688]">•</span>
+                <span className="text-xs text-[#B5BCAD] light:text-slate-600 font-mono">PLATFORM v2.0 ARMED</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#E3F2EC] light:text-[#0F2018]">
-                Fleet <span className="text-[#3DDC97] light:text-[#18A86B]">Overview &amp; Telemetry</span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#EAE6D8] light:text-[#12211B]">
+                Fleet <span className="text-[#D4AF5A] light:text-[#9A7422]">Overview &amp; Telemetry</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#9BB5A9] light:text-slate-600 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#B5BCAD] light:text-slate-600 max-w-2xl leading-relaxed">
                 Global management of candidate node bindings, cryptographic license issuance, manual UPI settlements, and zero-day remote wipes.
               </p>
             </div>
@@ -807,13 +807,13 @@ const AdminDashboard = () => {
             <div className="flex items-center gap-3 shrink-0">
               <Link 
                 to="/admin/licenses" 
-                className="px-6 py-3.5 bg-[#3DDC97] hover:bg-[#5CE5AA] text-[#111111] rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider font-extrabold shadow-[0_6px_22px_rgba(61,220,151,0.3)] transition-all whitespace-nowrap cursor-pointer active:scale-95"
+                className="px-6 py-3.5 bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider font-extrabold shadow-[0_6px_22px_rgba(212,175,90,0.3)] transition-all whitespace-nowrap cursor-pointer active:scale-95"
               >
                 + Issue License Key
               </Link>
               <Link 
                 to="/admin/settings" 
-                className="px-5 py-3.5 bg-[#1B2621] hover:bg-[#23322B] text-[#E3F2EC] light:bg-slate-100 light:hover:bg-slate-200 light:text-[#0F2018] rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider font-semibold transition-all whitespace-nowrap border border-[#E3F2EC]/15 light:border-slate-300"
+                className="px-5 py-3.5 bg-[#1E3028] hover:bg-[#24382F] text-[#EAE6D8] light:bg-slate-100 light:hover:bg-slate-200 light:text-[#12211B] rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider font-semibold transition-all whitespace-nowrap border border-[#EAE6D8]/15 light:border-slate-300"
               >
                 Settings
               </Link>
@@ -824,76 +824,76 @@ const AdminDashboard = () => {
         {/* 4 Obsidian & Mint KPI Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Card 1: Registered Customers */}
-          <div className="bg-[#141C18] light:bg-white rounded-2xl p-5 border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/50 transition-all flex flex-col justify-between cinema-corner-mark">
+          <div className="bg-[#16241E] light:bg-white rounded-2xl p-5 border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/50 transition-all flex flex-col justify-between cinema-corner-mark">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#9BB5A9] light:text-slate-600 font-bold uppercase tracking-wider">Registered Candidates</span>
-              <div className="w-8 h-8 rounded-lg bg-[#1B2621] light:bg-emerald-50 border border-[#E3F2EC]/10 light:border-emerald-200 flex items-center justify-center text-[#3DDC97] light:text-[#18A86B]">
+              <span className="text-[#B5BCAD] light:text-slate-600 font-bold uppercase tracking-wider">Registered Candidates</span>
+              <div className="w-8 h-8 rounded-lg bg-[#1E3028] light:bg-emerald-50 border border-[#EAE6D8]/10 light:border-emerald-200 flex items-center justify-center text-[#D4AF5A] light:text-[#9A7422]">
                 <Users className="w-4 h-4" />
               </div>
             </div>
             <div className="my-3">
-              <div className="text-3xl font-black tracking-tight text-[#E3F2EC] light:text-[#0F2018] tabular-nums">{loading ? '...' : stats.customers}</div>
-              <div className="text-xs text-[#6F8B7E] light:text-slate-500 font-mono mt-1">Verified Node Accounts</div>
+              <div className="text-3xl font-black tracking-tight text-[#EAE6D8] light:text-[#12211B] tabular-nums">{loading ? '...' : stats.customers}</div>
+              <div className="text-xs text-[#879688] light:text-slate-500 font-mono mt-1">Verified Node Accounts</div>
             </div>
-            <Link to="/admin/customers" className="text-xs text-[#9BB5A9] hover:text-[#3DDC97] light:text-slate-600 light:hover:text-[#18A86B] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#E3F2EC]/10 light:border-slate-200">
+            <Link to="/admin/customers" className="text-xs text-[#B5BCAD] hover:text-[#D4AF5A] light:text-slate-600 light:hover:text-[#9A7422] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#EAE6D8]/10 light:border-slate-200">
               <span>Candidate Directory</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* Card 2: Pending Payments */}
-          <div className="bg-[#141C18] light:bg-white rounded-2xl p-5 border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/50 transition-all flex flex-col justify-between cinema-corner-mark">
+          <div className="bg-[#16241E] light:bg-white rounded-2xl p-5 border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/50 transition-all flex flex-col justify-between cinema-corner-mark">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#9BB5A9] light:text-slate-600 font-bold uppercase tracking-wider">Pending UPI Slips</span>
+              <span className="text-[#B5BCAD] light:text-slate-600 font-bold uppercase tracking-wider">Pending UPI Slips</span>
               <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
                 <CreditCard className="w-4 h-4" />
               </div>
             </div>
             <div className="my-3">
               <div className="text-3xl font-black tracking-tight text-amber-400 tabular-nums">{loading ? '...' : stats.pending}</div>
-              <div className="text-xs text-[#6F8B7E] light:text-slate-500 font-mono mt-1">
+              <div className="text-xs text-[#879688] light:text-slate-500 font-mono mt-1">
                 {stats.pending > 0 ? 'Requires manual clearance' : 'All transactions cleared'}
               </div>
             </div>
-            <Link to="/admin/payments" className="text-xs text-[#9BB5A9] hover:text-[#3DDC97] light:text-slate-600 light:hover:text-[#18A86B] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#E3F2EC]/10 light:border-slate-200">
+            <Link to="/admin/payments" className="text-xs text-[#B5BCAD] hover:text-[#D4AF5A] light:text-slate-600 light:hover:text-[#9A7422] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#EAE6D8]/10 light:border-slate-200">
               <span>Review UPI Queue</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* Card 3: Active Licenses */}
-          <div className="bg-[#141C18] light:bg-white rounded-2xl p-5 border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/50 transition-all flex flex-col justify-between cinema-corner-mark">
+          <div className="bg-[#16241E] light:bg-white rounded-2xl p-5 border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/50 transition-all flex flex-col justify-between cinema-corner-mark">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#9BB5A9] light:text-slate-600 font-bold uppercase tracking-wider">Active Licenses</span>
-              <div className="w-8 h-8 rounded-lg bg-[#3DDC97]/15 border border-[#3DDC97]/30 flex items-center justify-center text-[#3DDC97] light:text-[#18A86B]">
+              <span className="text-[#B5BCAD] light:text-slate-600 font-bold uppercase tracking-wider">Active Licenses</span>
+              <div className="w-8 h-8 rounded-lg bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#9A7422]">
                 <Key className="w-4 h-4" />
               </div>
             </div>
             <div className="my-3">
-              <div className="text-3xl font-black tracking-tight text-[#3DDC97] light:text-[#18A86B] tabular-nums">{loading ? '...' : stats.activeLicenses}</div>
-              <div className="text-xs text-[#6F8B7E] light:text-slate-500 font-mono mt-1">Live running deployments</div>
+              <div className="text-3xl font-black tracking-tight text-[#D4AF5A] light:text-[#9A7422] tabular-nums">{loading ? '...' : stats.activeLicenses}</div>
+              <div className="text-xs text-[#879688] light:text-slate-500 font-mono mt-1">Live running deployments</div>
             </div>
-            <Link to="/admin/licenses" className="text-xs text-[#9BB5A9] hover:text-[#3DDC97] light:text-slate-600 light:hover:text-[#18A86B] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#E3F2EC]/10 light:border-slate-200">
+            <Link to="/admin/licenses" className="text-xs text-[#B5BCAD] hover:text-[#D4AF5A] light:text-slate-600 light:hover:text-[#9A7422] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#EAE6D8]/10 light:border-slate-200">
               <span>Inspect Global Fleet</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* Card 4: Platform Revenue */}
-          <div className="bg-[#141C18] light:bg-white rounded-2xl p-5 border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/50 transition-all flex flex-col justify-between cinema-corner-mark">
+          <div className="bg-[#16241E] light:bg-white rounded-2xl p-5 border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/50 transition-all flex flex-col justify-between cinema-corner-mark">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#9BB5A9] light:text-slate-600 font-bold uppercase tracking-wider">Settled Revenue</span>
-              <div className="w-8 h-8 rounded-lg bg-[#3DDC97]/15 border border-[#3DDC97]/30 flex items-center justify-center text-[#3DDC97] light:text-[#18A86B]">
+              <span className="text-[#B5BCAD] light:text-slate-600 font-bold uppercase tracking-wider">Settled Revenue</span>
+              <div className="w-8 h-8 rounded-lg bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#9A7422]">
                 <Zap className="w-4 h-4" />
               </div>
             </div>
             <div className="my-3">
-              <div className="text-3xl font-black tracking-tight text-[#E3F2EC] light:text-[#0F2018] tabular-nums">
+              <div className="text-3xl font-black tracking-tight text-[#EAE6D8] light:text-[#12211B] tabular-nums">
                 {loading ? '...' : `₹${stats.revenue.toLocaleString('en-IN')}`}
               </div>
-              <div className="text-xs text-[#6F8B7E] light:text-slate-500 font-mono mt-1">Cleared UPI Settlements</div>
+              <div className="text-xs text-[#879688] light:text-slate-500 font-mono mt-1">Cleared UPI Settlements</div>
             </div>
-            <Link to="/admin/payments" className="text-xs text-[#9BB5A9] hover:text-[#3DDC97] light:text-slate-600 light:hover:text-[#18A86B] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#E3F2EC]/10 light:border-slate-200">
+            <Link to="/admin/payments" className="text-xs text-[#B5BCAD] hover:text-[#D4AF5A] light:text-slate-600 light:hover:text-[#9A7422] flex items-center gap-1.5 font-mono uppercase tracking-wider transition-colors pt-2.5 border-t border-[#EAE6D8]/10 light:border-slate-200">
               <span>Settlement Audit</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -903,122 +903,122 @@ const AdminDashboard = () => {
         {/* Action Decks & Infrastructure Radar */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Deck 1: Core Operations */}
-          <div className="bg-[#141C18] light:bg-white rounded-2xl p-6 sm:p-7 border border-[#E3F2EC]/10 light:border-slate-200 space-y-4 cinema-corner-mark">
-            <div className="flex items-center justify-between pb-4 border-b border-[#E3F2EC]/10 light:border-slate-200">
-              <h3 className="text-lg font-mono font-bold uppercase tracking-wider text-[#E3F2EC] light:text-[#0F2018] flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#3DDC97] light:text-[#18A86B]" /> Operational Hub
+          <div className="bg-[#16241E] light:bg-white rounded-2xl p-6 sm:p-7 border border-[#EAE6D8]/10 light:border-slate-200 space-y-4 cinema-corner-mark">
+            <div className="flex items-center justify-between pb-4 border-b border-[#EAE6D8]/10 light:border-slate-200">
+              <h3 className="text-lg font-mono font-bold uppercase tracking-wider text-[#EAE6D8] light:text-[#12211B] flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[#D4AF5A] light:text-[#9A7422]" /> Operational Hub
               </h3>
-              <span className="text-xs text-[#6F8B7E] font-mono uppercase tracking-widest">TACTICAL</span>
+              <span className="text-xs text-[#879688] font-mono uppercase tracking-widest">TACTICAL</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link 
                 to="/admin/payments" 
-                className="p-4 bg-[#1B2621] light:bg-slate-50 rounded-xl border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/60 transition-all group"
+                className="p-4 bg-[#1E3028] light:bg-slate-50 rounded-xl border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/60 transition-all group"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <CreditCard className="w-5 h-5 text-[#3DDC97] light:text-[#18A86B] group-hover:scale-110 transition-transform" />
+                  <CreditCard className="w-5 h-5 text-[#D4AF5A] light:text-[#9A7422] group-hover:scale-110 transition-transform" />
                   {stats.pending > 0 && (
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 light:text-amber-700 border border-amber-500/40 animate-pulse font-mono">
                       {stats.pending} PENDING
                     </span>
                   )}
                 </div>
-                <div className="font-mono uppercase tracking-wider font-bold text-[#E3F2EC] light:text-[#0F2018] text-sm mb-0.5">Review Payments</div>
-                <div className="text-[11px] text-[#9BB5A9] light:text-slate-600">Approve or reject incoming manual UPI slips</div>
+                <div className="font-mono uppercase tracking-wider font-bold text-[#EAE6D8] light:text-[#12211B] text-sm mb-0.5">Review Payments</div>
+                <div className="text-[11px] text-[#B5BCAD] light:text-slate-600">Approve or reject incoming manual UPI slips</div>
               </Link>
 
               <Link 
                 to="/admin/licenses" 
-                className="p-4 bg-[#1B2621] light:bg-slate-50 rounded-xl border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/60 transition-all group"
+                className="p-4 bg-[#1E3028] light:bg-slate-50 rounded-xl border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/60 transition-all group"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Key className="w-5 h-5 text-[#3DDC97] light:text-[#18A86B] group-hover:scale-110 transition-transform" />
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#3DDC97]/15 text-[#3DDC97] light:text-[#18A86B] border border-[#3DDC97]/30 font-mono">
+                  <Key className="w-5 h-5 text-[#D4AF5A] light:text-[#9A7422] group-hover:scale-110 transition-transform" />
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D4AF5A]/15 text-[#D4AF5A] light:text-[#9A7422] border border-[#D4AF5A]/30 font-mono">
                     LIVE
                   </span>
                 </div>
-                <div className="font-mono uppercase tracking-wider font-bold text-[#E3F2EC] light:text-[#0F2018] text-sm mb-0.5">Fleet Licenses</div>
-                <div className="text-[11px] text-[#9BB5A9] light:text-slate-600">Issue keys &amp; execute remote host wipes</div>
+                <div className="font-mono uppercase tracking-wider font-bold text-[#EAE6D8] light:text-[#12211B] text-sm mb-0.5">Fleet Licenses</div>
+                <div className="text-[11px] text-[#B5BCAD] light:text-slate-600">Issue keys &amp; execute remote host wipes</div>
               </Link>
 
               <Link 
                 to="/admin/packages" 
-                className="p-4 bg-[#1B2621] light:bg-slate-50 rounded-xl border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/60 transition-all group"
+                className="p-4 bg-[#1E3028] light:bg-slate-50 rounded-xl border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/60 transition-all group"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Package className="w-5 h-5 text-[#3DDC97] light:text-[#18A86B] group-hover:scale-110 transition-transform" />
+                  <Package className="w-5 h-5 text-[#D4AF5A] light:text-[#9A7422] group-hover:scale-110 transition-transform" />
                 </div>
-                <div className="font-mono uppercase tracking-wider font-bold text-[#E3F2EC] light:text-[#0F2018] text-sm mb-0.5">Software Bundles</div>
-                <div className="text-[11px] text-[#9BB5A9] light:text-slate-600">Configure pricing &amp; exam pass tiers</div>
+                <div className="font-mono uppercase tracking-wider font-bold text-[#EAE6D8] light:text-[#12211B] text-sm mb-0.5">Software Bundles</div>
+                <div className="text-[11px] text-[#B5BCAD] light:text-slate-600">Configure pricing &amp; exam pass tiers</div>
               </Link>
 
               <Link 
                 to="/admin/customers" 
-                className="p-4 bg-[#1B2621] light:bg-slate-50 rounded-xl border border-[#E3F2EC]/10 light:border-slate-200 hover:border-[#3DDC97]/60 transition-all group"
+                className="p-4 bg-[#1E3028] light:bg-slate-50 rounded-xl border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/60 transition-all group"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <Users className="w-5 h-5 text-[#3DDC97] light:text-[#18A86B] group-hover:scale-110 transition-transform" />
+                  <Users className="w-5 h-5 text-[#D4AF5A] light:text-[#9A7422] group-hover:scale-110 transition-transform" />
                 </div>
-                <div className="font-mono uppercase tracking-wider font-bold text-[#E3F2EC] light:text-[#0F2018] text-sm mb-0.5">Candidate Directory</div>
-                <div className="text-[11px] text-[#9BB5A9] light:text-slate-600">Inspect device fingerprints &amp; node records</div>
+                <div className="font-mono uppercase tracking-wider font-bold text-[#EAE6D8] light:text-[#12211B] text-sm mb-0.5">Candidate Directory</div>
+                <div className="text-[11px] text-[#B5BCAD] light:text-slate-600">Inspect device fingerprints &amp; node records</div>
               </Link>
             </div>
           </div>
 
           {/* Deck 2: Infrastructure & Sentinel Radar */}
-          <div className="bg-[#141C18] light:bg-white rounded-2xl p-6 sm:p-7 border border-[#E3F2EC]/10 light:border-slate-200 flex flex-col justify-between space-y-4 cinema-corner-mark">
+          <div className="bg-[#16241E] light:bg-white rounded-2xl p-6 sm:p-7 border border-[#EAE6D8]/10 light:border-slate-200 flex flex-col justify-between space-y-4 cinema-corner-mark">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#E3F2EC]/10 light:border-slate-200">
-                <h3 className="text-lg font-mono font-bold uppercase tracking-wider text-[#E3F2EC] light:text-[#0F2018] flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#3DDC97] light:text-[#18A86B]" /> Telemetry Radar
+              <div className="flex items-center justify-between pb-4 border-b border-[#EAE6D8]/10 light:border-slate-200">
+                <h3 className="text-lg font-mono font-bold uppercase tracking-wider text-[#EAE6D8] light:text-[#12211B] flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#D4AF5A] light:text-[#9A7422]" /> Telemetry Radar
                 </h3>
-                <span className="text-[10px] font-mono text-[#111111] bg-[#3DDC97] px-2.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] font-mono text-[#111111] bg-[#D4AF5A] px-2.5 py-0.5 rounded-full font-bold">
                   HEALTH OK
                 </span>
               </div>
 
-              <div className="divide-y divide-[#E3F2EC]/10 light:divide-slate-200 text-xs">
+              <div className="divide-y divide-[#EAE6D8]/10 light:divide-slate-200 text-xs">
                 <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[#9BB5A9] light:text-slate-600">Database Engine (PostgreSQL)</span>
-                  <span className="px-2 py-0.5 bg-[#1B2621] light:bg-slate-100 text-[#E3F2EC] light:text-[#0F2018] border border-[#E3F2EC]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
+                  <span className="text-[#B5BCAD] light:text-slate-600">Database Engine (PostgreSQL)</span>
+                  <span className="px-2 py-0.5 bg-[#1E3028] light:bg-slate-100 text-[#EAE6D8] light:text-[#12211B] border border-[#EAE6D8]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
                     Sub-50ms Nominal
                   </span>
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[#9BB5A9] light:text-slate-600">Serverless Edge Functions</span>
-                  <span className="px-2 py-0.5 bg-[#1B2621] light:bg-slate-100 text-[#E3F2EC] light:text-[#0F2018] border border-[#E3F2EC]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
+                  <span className="text-[#B5BCAD] light:text-slate-600">Serverless Edge Functions</span>
+                  <span className="px-2 py-0.5 bg-[#1E3028] light:bg-slate-100 text-[#EAE6D8] light:text-[#12211B] border border-[#EAE6D8]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
                     Deployed &amp; Active
                   </span>
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[#9BB5A9] light:text-slate-600">Auto-Wipe &amp; Sentinel Protocol</span>
-                  <span className="px-2 py-0.5 bg-[#3DDC97]/15 text-[#3DDC97] light:text-[#18A86B] border border-[#3DDC97]/35 rounded-lg font-mono font-bold">
+                  <span className="text-[#B5BCAD] light:text-slate-600">Auto-Wipe &amp; Sentinel Protocol</span>
+                  <span className="px-2 py-0.5 bg-[#D4AF5A]/15 text-[#D4AF5A] light:text-[#9A7422] border border-[#D4AF5A]/35 rounded-lg font-mono font-bold">
                     Armed (Zero-Day Wipe)
                   </span>
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[#9BB5A9] light:text-slate-600">License Cryptographic Vault</span>
-                  <span className="px-2 py-0.5 bg-[#1B2621] light:bg-slate-100 text-[#E3F2EC] light:text-[#0F2018] border border-[#E3F2EC]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
+                  <span className="text-[#B5BCAD] light:text-slate-600">License Cryptographic Vault</span>
+                  <span className="px-2 py-0.5 bg-[#1E3028] light:bg-slate-100 text-[#EAE6D8] light:text-[#12211B] border border-[#EAE6D8]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
                     SHA-256 / AES-GCM
                   </span>
                 </div>
 
                 <div className="py-2.5 flex items-center justify-between">
-                  <span className="text-[#9BB5A9] light:text-slate-600">Payment Reconciliation (UPI)</span>
-                  <span className="px-2 py-0.5 bg-[#1B2621] light:bg-slate-100 text-[#E3F2EC] light:text-[#0F2018] border border-[#E3F2EC]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
+                  <span className="text-[#B5BCAD] light:text-slate-600">Payment Reconciliation (UPI)</span>
+                  <span className="px-2 py-0.5 bg-[#1E3028] light:bg-slate-100 text-[#EAE6D8] light:text-[#12211B] border border-[#EAE6D8]/15 light:border-slate-200 rounded-lg font-mono font-semibold">
                     Manual UTR Approval
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E3F2EC]/10 light:border-slate-200 flex items-center justify-between text-[11px] text-[#6F8B7E] font-mono">
+            <div className="pt-3 border-t border-[#EAE6D8]/10 light:border-slate-200 flex items-center justify-between text-[11px] text-[#879688] font-mono">
               <span>PhantomLead DRM Engine v2.0</span>
-              <span className="text-[#3DDC97] light:text-[#18A86B] font-bold">All Systems Armed</span>
+              <span className="text-[#D4AF5A] light:text-[#9A7422] font-bold">All Systems Armed</span>
             </div>
           </div>
         </div>
@@ -1133,8 +1133,8 @@ function App() {
   }, [session?.user?.id, isAdmin]);
 
   if (loading) return (
-    <div className="min-h-screen bg-[#0A0F0D] light:bg-[#F4F9F6] flex items-center justify-center">
-      <div className="animate-spin w-10 h-10 border-4 border-[#3DDC97] border-t-transparent rounded-full shadow-[0_0_20px_rgba(61,220,151,0.35)]" />
+    <div className="min-h-screen bg-[#0C1612] light:bg-[#F6F4EC] flex items-center justify-center">
+      <div className="animate-spin w-10 h-10 border-4 border-[#D4AF5A] border-t-transparent rounded-full shadow-[0_0_20px_rgba(212,175,90,0.35)]" />
     </div>
   );
 
@@ -1158,7 +1158,7 @@ function App() {
 
         {session && !isAdmin && !isBlocked && !onboarded && <OnboardingModal session={session} onComplete={() => setOnboarded(true)} />}
 
-        <div className="min-h-screen bg-[#0A0F0D] light:bg-[#F4F9F6] text-[#E3F2EC] light:text-[#0F2018] font-sans relative overflow-x-hidden transition-colors duration-200">
+        <div className="min-h-screen bg-[#0C1612] light:bg-[#F6F4EC] text-[#EAE6D8] light:text-[#12211B] font-sans relative overflow-x-hidden transition-colors duration-200">
           <AnimatedGlow />
           <MatrixBackground />
 
