@@ -2,108 +2,167 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================================
+   Obsidian & Mint Design System (Palette 03: Fresh • Secure • Futuristic)
+   60% Background : #0A0F0D (Obsidian — never pure #000000)
+   25% Text       : #E3F2EC (Frost Mint — soft off-white, never pure #FFFFFF)
+   10% Accent/Btn : #3DDC97 (Mint — button ink #111111 for AAA contrast)
+    5% Surfaces   : #141C18 (Deep Moss — lighter surface depth instead of shadow)
+   ============================================================================ */
 :root {
-  --ink: #de1b1c;
-  --ink-hot: #ff2a2b;
-  --paper: #ededed;
-  --black: #000000;
-  --dim: #8a8a8a;
-  --dimmer: #4e4e4e;
-  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
-  --ease-out-quint: cubic-bezier(.22, 1, .36, 1);
-  /* Emil Kowalski Animation Tokens */
+  --bg-obsidian: #0A0F0D;
+  --surface-moss: #141C18;
+  --surface-moss-elevated: #1B2621;
+  --surface-border: rgba(227, 242, 236, 0.09);
+  --surface-border-hover: rgba(61, 220, 151, 0.42);
+  --text-frost: #E3F2EC;
+  --text-secondary: #9BB5A9;
+  --text-muted: #6F8B7E;
+  --accent-mint: #3DDC97;
+  --accent-mint-soft: #5CE5AA;
+  --button-ink: #111111;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color-scheme: dark;
 }
 
-/* Motionsites Liquid Glass & Spec Finishes */
-.motionsites-glass {
+html.light {
+  --bg-obsidian: #F4F9F6;
+  --surface-moss: #FFFFFF;
+  --surface-moss-elevated: #E9F3EE;
+  --surface-border: rgba(15, 36, 26, 0.12);
+  --surface-border-hover: rgba(24, 168, 107, 0.48);
+  --text-frost: #0F2018;
+  --text-secondary: #3B5548;
+  --text-muted: #5A7467;
+  --accent-mint: #18A86B;
+  --accent-mint-soft: #22C47F;
+  --button-ink: #07120C;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-frost);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  }
+
+  ::selection {
+    background: var(--accent-mint);
+    color: var(--button-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-mint);
+    outline-offset: 2px;
+  }
+}
+
+/* Light-mode text softening overrides for dark-first utility classes */
+html.light .text-white {
+  color: #0F2018;
+}
+html.light .bg-black,
+html.light .bg-black\/60,
+html.light .bg-black\/70,
+html.light .bg-black\/80 {
+  background-color: rgba(233, 243, 238, 0.85);
+}
+
+/* Primary Deep Moss Surface Cards (depth via lighter #141C18 surface, crisp border) */
+.motionsites-glass,
+.glass-panel {
   position: relative;
-  background: rgba(12, 16, 26, 0.72);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.6);
-  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  background: rgba(20, 28, 24, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--surface-border);
+  box-shadow:
+    inset 0 1px 0 rgba(227, 242, 236, 0.06),
+    0 12px 32px -12px rgba(4, 8, 6, 0.45);
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .motionsites-glass:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 25px 50px rgba(0, 0, 0, 0.7);
+  border-color: rgba(61, 220, 151, 0.28);
 }
 
+html.light .motionsites-glass,
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--surface-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 28px -10px rgba(15, 32, 24, 0.08);
+}
+
+.glass-panel-interactive {
+  background: rgba(20, 28, 24, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--surface-border);
+  box-shadow: inset 0 1px 0 rgba(227, 242, 236, 0.05);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-panel-interactive:hover {
+    background: #1B2621;
+    border-color: var(--surface-border-hover);
+    transform: translateY(-2px);
+  }
+}
+
+html.light .glass-panel-interactive {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--surface-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.light .glass-panel-interactive:hover {
+    background: #FFFFFF;
+    border-color: var(--surface-border-hover);
+    transform: translateY(-2px);
+  }
+}
+
+/* Mint Pill & Primary CTA Helpers */
 .motionsites-pill {
   position: relative;
-  background: rgba(255, 255, 255, 0.04);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(61, 220, 151, 0.08);
+  border: 1px solid rgba(61, 220, 151, 0.24);
   border-radius: 9999px;
+  color: var(--accent-mint);
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
+
 @media (hover: hover) and (pointer: fine) {
   .motionsites-pill:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(61, 220, 151, 0.14);
+    border-color: rgba(61, 220, 151, 0.45);
     transform: translateY(-1px);
   }
 }
 
-/* Staggered entrance animations */
-@keyframes msFadeRise {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-.ms-animate-in {
-  animation: msFadeRise 250ms var(--ease-out) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ms-animate-in {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@layer base {
-  body {
-    @apply bg-[#030303] text-[#ededed] font-sans antialiased selection:bg-[#de1b1c] selection:text-white;
-    background-image: 
-      radial-gradient(circle at 50% 0%, rgba(222, 27, 28, 0.08) 0px, transparent 65%),
-      radial-gradient(circle at 100% 50%, rgba(222, 27, 28, 0.03) 0px, transparent 50%),
-      radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.95) 0%, #000000 100%);
-    background-attachment: fixed;
-  }
-
-  ::selection {
-    background: #de1b1c;
-    color: #ffffff;
-  }
-}
-
-/* Atmospheric Film Grain & Vignette Overlay */
-.cinema-vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  background: radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.65) 90%, rgba(0, 0, 0, 0.92) 100%);
-}
-
+/* Subtle Architectural Surface Framing (Mint-Tinted Corners & Dividers) */
 .cinema-film-rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(222, 27, 28, 0.6) 20%, rgba(255, 255, 255, 0.2) 50%, rgba(222, 27, 28, 0.6) 80%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(61, 220, 151, 0.45) 25%, rgba(227, 242, 236, 0.18) 50%, rgba(61, 220, 151, 0.45) 75%, transparent 100%);
 }
 
 .cinema-corner-mark {
@@ -115,7 +174,7 @@
   position: absolute;
   width: 8px;
   height: 8px;
-  border-color: rgba(222, 27, 28, 0.6);
+  border-color: rgba(61, 220, 151, 0.48);
   pointer-events: none;
 }
 .cinema-corner-mark::before {
@@ -131,166 +190,127 @@
   border-right: 1.5px solid;
 }
 
-/* Precision Tactical Scrollbar */
+/* Precision Obsidian & Mint Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #020202;
+  background: var(--bg-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(222, 27, 28, 0.3);
+  background: rgba(61, 220, 151, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #de1b1c;
+  background: var(--accent-mint);
 }
 
-/* Cinematic UI Fincher-Grade Glass Panels */
-.glass-panel {
-  background: rgba(8, 8, 10, 0.88);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 
-    0 1px 0 0 rgba(222, 27, 28, 0.15) inset,
-    0 24px 50px -15px rgba(0, 0, 0, 0.95);
-}
-
-.glass-panel-interactive {
-  background: rgba(10, 10, 12, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset;
-  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .glass-panel-interactive:hover {
-    background: rgba(22, 27, 34, 0.95);
-    border-color: rgba(16, 185, 129, 0.4);
-    transform: translateY(-2px);
-    box-shadow: 
-      0 1px 0 0 rgba(16, 185, 129, 0.2) inset,
-      0 16px 36px -10px rgba(0, 0, 0, 0.9);
-  }
-}
-
-html.light .glass-panel-interactive {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 1) inset;
-  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html.light .glass-panel-interactive:hover {
-    background: #ffffff;
-    border-color: rgba(16, 185, 129, 0.6);
-    transform: translateY(-2px);
-    box-shadow: 
-      0 1px 0 0 rgba(16, 185, 129, 0.2) inset,
-      0 14px 28px -8px rgba(15, 23, 42, 0.1);
-  }
-}
-
-/* Restrained Architectural Display Typography */
-.text-gradient-emerald {
-  background: linear-gradient(135deg, #ffffff 10%, #34d399 75%, #059669 100%);
+/* Display Typography Gradients (Soft Frost Mint -> Mint, WCAG friendly) */
+.text-gradient-emerald,
+.text-gradient-mint {
+  background: linear-gradient(135deg, #E3F2EC 10%, #3DDC97 70%, #27C483 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-html.light .text-gradient-emerald {
-  background: linear-gradient(135deg, #0f172a 10%, #059669 75%, #047857 100%);
+html.light .text-gradient-emerald,
+html.light .text-gradient-mint {
+  background: linear-gradient(135deg, #0F2018 10%, #18A86B 75%, #047857 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-cyan {
-  background: linear-gradient(135deg, #ffffff 10%, #38bdf8 75%, #0284c7 100%);
+  background: linear-gradient(135deg, #E3F2EC 10%, #6ee7b7 55%, #3DDC97 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .text-gradient-cyan {
-  background: linear-gradient(135deg, #0f172a 10%, #0284c7 75%, #0369a1 100%);
+  background: linear-gradient(135deg, #0F2018 10%, #0d9488 75%, #047857 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-violet {
-  background: linear-gradient(135deg, #ffffff 10%, #c084fc 75%, #7e22ce 100%);
+  background: linear-gradient(135deg, #E3F2EC 10%, #c084fc 75%, #8b5cf6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .text-gradient-violet {
-  background: linear-gradient(135deg, #0f172a 10%, #7e22ce 75%, #6b21a8 100%);
+  background: linear-gradient(135deg, #0F2018 10%, #7e22ce 75%, #6b21a8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-amber {
-  background: linear-gradient(135deg, #ffffff 10%, #fbbf24 75%, #d97706 100%);
+  background: linear-gradient(135deg, #E3F2EC 10%, #fbbf24 75%, #d97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .text-gradient-amber {
-  background: linear-gradient(135deg, #0f172a 10%, #d97706 75%, #b45309 100%);
+  background: linear-gradient(135deg, #0F2018 10%, #d97706 75%, #b45309 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-rainbow {
-  background: linear-gradient(135deg, #ffffff 15%, #34d399 65%, #0284c7 100%);
+  background: linear-gradient(135deg, #E3F2EC 15%, #3DDC97 65%, #5CE5AA 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 html.light .text-gradient-rainbow {
-  background: linear-gradient(135deg, #0f172a 20%, #059669 65%, #0284c7 100%);
+  background: linear-gradient(135deg, #0F2018 15%, #18A86B 65%, #059669 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Tactical Precision Grid Background */
+/* Precision Grid Background */
 .cyber-grid {
   background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(61, 220, 151, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(61, 220, 151, 0.03) 1px, transparent 1px);
 }
 
 html.light .cyber-grid {
-  background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(15, 32, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 32, 24, 0.04) 1px, transparent 1px);
 }
 
-/* Emil Kowalski UI Polish Utilities */
-/* 1. Numerical tabular jitter protection */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+/* Animations & Motion Utilities */
+@keyframes pageProgress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
 }
 
-/* 2. Responsive Physical Button Touch & Active Feedback */
-button:not(:disabled):active,
-[role="button"]:not([aria-disabled="true"]):active,
-.btn-active-feedback:active {
-  transform: scale(0.97);
-  transition: transform 120ms var(--ease-out);
+@keyframes msFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-/* 3. Modal / Popover Scale-In From 0.96 (never scale 0) */
+.ms-animate-in {
+  animation: msFadeRise 220ms var(--ease-out) both;
+}
+
 @keyframes emilScaleIn {
   from {
     opacity: 0;
@@ -303,11 +323,21 @@ button:not(:disabled):active,
 }
 
 .modal-enter {
-  animation: emilScaleIn 200ms var(--ease-out) forwards;
+  animation: emilScaleIn 180ms var(--ease-out) forwards;
   transform-origin: center;
 }
 
-/* 4. Reduced Motion Global Guard */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,
+.btn-active-feedback:active {
+  transform: scale(0.97);
+  transition: transform 120ms var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

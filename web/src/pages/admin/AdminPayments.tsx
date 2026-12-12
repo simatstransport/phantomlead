@@ -206,7 +206,7 @@ export const AdminPayments = () => {
       )}
 
       {/* Header Deck */}
-      <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 dark:border-white/10 light:border-slate-200 bg-[#0d1117] dark:bg-[#0d1117] light:bg-white backdrop-blur-xl p-6 sm:p-8 shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white backdrop-blur-xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -225,7 +225,7 @@ export const AdminPayments = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-slate-400 dark:text-slate-400 light:text-slate-600 border border-slate-800 dark:border-white/10 light:border-slate-200 bg-black/40 dark:bg-black/40 light:bg-slate-50 px-3 py-1.5 rounded-xl">
+            <span className="text-xs font-mono text-[#94B3A5] light:text-slate-600 border border-white/10 light:border-slate-200 bg-[#0A0F0D]/70 light:bg-slate-50 px-3 py-1.5 rounded-xl">
               Total Audited: <strong className="text-white dark:text-white light:text-slate-900 mr-2">{totalCount}</strong>
               Pending: <strong className="text-amber-400 font-bold">{pendingCount}</strong>
             </span>
@@ -233,24 +233,24 @@ export const AdminPayments = () => {
         </div>
 
         {/* Financial KPI Mini-Deck */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-6 pt-6 border-t border-slate-800/80 dark:border-white/10 light:border-slate-200">
-          <div className="p-3.5 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-amber-500/30">
-            <span className="text-[10px] font-mono uppercase text-amber-400/90 dark:text-amber-400 light:text-amber-700 block mb-1 font-semibold">Pending Approval</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-6 pt-6 border-t border-white/10 light:border-slate-200">
+          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-amber-500/30">
+            <span className="text-[10px] font-mono uppercase text-amber-400/90 light:text-amber-700 block mb-1 font-semibold">Pending Approval</span>
             <div className="text-2xl font-black text-amber-400 font-mono flex items-center gap-1.5">
               <span>{pendingCount}</span>
               {pendingCount > 0 && <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />}
             </div>
           </div>
-          <div className="p-3.5 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-cyan-500/20">
-            <span className="text-[10px] font-mono uppercase text-cyan-400/80 dark:text-cyan-400 light:text-cyan-700 block mb-1 font-semibold">Cleared Revenue</span>
-            <div className="text-2xl font-black text-cyan-400 font-mono">₹{approvedRevenue.toLocaleString('en-IN')}</div>
+          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-[#3DDC97]/25">
+            <span className="text-[10px] font-mono uppercase text-[#3DDC97] light:text-emerald-700 block mb-1 font-semibold">Cleared Revenue</span>
+            <div className="text-2xl font-black text-[#3DDC97] light:text-emerald-600 font-mono">₹{approvedRevenue.toLocaleString('en-IN')}</div>
           </div>
-          <div className="p-3.5 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800 dark:border-white/10 light:border-slate-200">
-            <span className="text-[10px] font-mono uppercase text-slate-500 block mb-1 font-semibold">Approved Orders</span>
-            <div className="text-2xl font-black text-white dark:text-white light:text-slate-900 font-mono">{approvedCount}</div>
+          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-white/10 light:border-slate-200">
+            <span className="text-[10px] font-mono uppercase text-[#94B3A5] light:text-slate-500 block mb-1 font-semibold">Approved Orders</span>
+            <div className="text-2xl font-black text-[#E3F2EC] light:text-slate-900 font-mono">{approvedCount}</div>
           </div>
-          <div className="p-3.5 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-rose-500/20">
-            <span className="text-[10px] font-mono uppercase text-rose-400/80 dark:text-rose-400 light:text-rose-700 block mb-1 font-semibold">Rejected / Flagged</span>
+          <div className="p-3.5 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-rose-500/20">
+            <span className="text-[10px] font-mono uppercase text-rose-400/80 light:text-rose-700 block mb-1 font-semibold">Rejected / Flagged</span>
             <div className="text-2xl font-black text-rose-400 font-mono">{rejectedCount}</div>
           </div>
         </div>
@@ -265,25 +265,25 @@ export const AdminPayments = () => {
             placeholder="Search by student, email, package, or UPI UTR reference..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0d1117] dark:bg-[#0d1117] light:bg-white border border-slate-800/80 dark:border-white/10 light:border-slate-300 text-xs text-white dark:text-white light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 font-mono transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#141C18] light:bg-white border border-white/10 light:border-slate-300 text-xs text-[#E3F2EC] light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#3DDC97]/60 font-mono transition-colors"
           />
         </div>
 
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#0d1117] dark:bg-[#0d1117] light:bg-slate-100 border border-slate-800/80 dark:border-white/10 light:border-slate-200 shrink-0">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#141C18] light:bg-slate-100 border border-white/10 light:border-slate-200 shrink-0">
           {(['PENDING', 'ALL', 'APPROVED', 'REJECTED'] as const).map(tab => (
             <button
               key={tab}
               onClick={() => setStatusFilter(tab)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                 statusFilter === tab
-                  ? 'bg-cyan-500 text-slate-950 shadow-sm'
-                  : 'text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900'
+                  ? 'bg-[#3DDC97] text-[#111111] shadow-sm'
+                  : 'text-[#94B3A5] light:text-slate-600 hover:text-[#E3F2EC] light:hover:text-slate-900'
               }`}
             >
               <span>{tab === 'PENDING' ? 'Pending' : tab === 'ALL' ? 'All' : tab === 'APPROVED' ? 'Approved' : 'Rejected'}</span>
               {tab === 'PENDING' && pendingCount > 0 && (
                 <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                  statusFilter === 'PENDING' ? 'bg-black text-cyan-400' : 'bg-amber-500/20 text-amber-300'
+                  statusFilter === 'PENDING' ? 'bg-[#0A0F0D] text-[#3DDC97]' : 'bg-amber-500/20 text-amber-300'
                 }`}>
                   {pendingCount}
                 </span>
@@ -295,12 +295,12 @@ export const AdminPayments = () => {
 
       {/* Payments Table */}
       {filteredPayments.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800/80 dark:border-white/10 light:border-slate-200 bg-[#0d1117]/80 dark:bg-[#0d1117]/80 light:bg-white p-12 text-center space-y-3">
-          <CreditCard className="w-10 h-10 text-slate-600 dark:text-slate-600 light:text-slate-400 mx-auto" />
-          <p className="text-slate-400 dark:text-slate-400 light:text-slate-600 text-sm font-medium">No payments found in this view.</p>
+        <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white p-12 text-center space-y-3">
+          <CreditCard className="w-10 h-10 text-[#94B3A5] light:text-slate-400 mx-auto" />
+          <p className="text-[#94B3A5] light:text-slate-600 text-sm font-medium">No payments found in this view.</p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-800/80 dark:border-white/10 light:border-slate-200 bg-[#0d1117] dark:bg-[#0d1117] light:bg-white backdrop-blur-xl overflow-hidden shadow-xl">
+        <div className="rounded-2xl border border-white/10 light:border-slate-200 bg-[#141C18] light:bg-white backdrop-blur-xl overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>

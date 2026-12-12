@@ -74,9 +74,9 @@ export const BlockedPage = ({ email }: { email?: string | null }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] min-h-screen w-full overflow-hidden bg-[#06060b] flex items-center justify-center p-4 select-none">
-      {/* Ambient red/amber glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.22)_0%,rgba(6,6,11,0.96)_65%)] pointer-events-none" />
+    <div className="fixed inset-0 z-[100] min-h-screen w-full overflow-hidden bg-[#0A0F0D] flex items-center justify-center p-4 select-none">
+      {/* Ambient red/mint glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(239,68,68,0.22)_0%,rgba(10,15,13,0.96)_65%)] pointer-events-none" />
 
       {/* All-sides funny emoji field */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

@@ -663,8 +663,8 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
 
       {/* FULL ACCESS EDIT & CREATE MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#111612] border border-gray-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative my-8">
+        <div className="fixed inset-0 z-50 bg-[#0A0F0D]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#141C18] light:bg-white border border-white/10 light:border-slate-200 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative my-8">
             <div className="flex justify-between items-start mb-6 pb-4 border-b border-gray-800">
               <div>
                 <h3 className="text-xl font-bold text-white flex items-center gap-2">
@@ -706,7 +706,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     type="text"
                     value={modalForm.package_code}
                     onChange={e => setModalForm({...modalForm, package_code: e.target.value.toUpperCase()})}
-                    className="w-full px-3.5 py-2.5 bg-black border border-gray-800 rounded-lg text-white font-mono text-sm focus:outline-none focus:border-cyan-500 font-bold"
+                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 font-mono text-sm focus:outline-none focus:border-[#3DDC97] font-bold"
                     placeholder="e.g. FULL_ACCESS"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -723,7 +723,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     type="text"
                     value={modalForm.package_name}
                     onChange={e => setModalForm({...modalForm, package_name: e.target.value})}
-                    className="w-full px-3.5 py-2.5 bg-black border border-gray-800 rounded-lg text-white text-sm focus:outline-none focus:border-cyan-500 font-semibold"
+                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 text-sm focus:outline-none focus:border-[#3DDC97] font-semibold"
                     placeholder="e.g. Full Access Suite"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -740,7 +740,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                   rows={2}
                   value={modalForm.description}
                   onChange={e => setModalForm({...modalForm, description: e.target.value})}
-                  className="w-full px-3.5 py-2.5 bg-black border border-gray-800 rounded-lg text-white text-sm focus:outline-none focus:border-cyan-500 leading-relaxed"
+                  className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 text-sm focus:outline-none focus:border-[#3DDC97] leading-relaxed"
                   placeholder="e.g. Java coding, Viva paragraph, LMS MCQ"
                 />
                 <span className="text-[11px] text-gray-500 mt-1 block">
@@ -760,7 +760,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     step="50"
                     value={modalForm.price}
                     onChange={e => setModalForm({...modalForm, price: e.target.value})}
-                    className="w-full px-3.5 py-2.5 bg-black border border-gray-800 rounded-lg text-white font-mono text-base font-bold focus:outline-none focus:border-cyan-500"
+                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 font-mono text-base font-bold focus:outline-none focus:border-[#3DDC97]"
                     placeholder="e.g. 3000"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -776,7 +776,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                     type="text"
                     value={modalForm.version}
                     onChange={e => setModalForm({...modalForm, version: e.target.value})}
-                    className="w-full px-3.5 py-2.5 bg-black border border-gray-800 rounded-lg text-white font-mono text-sm focus:outline-none focus:border-cyan-500"
+                    className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 font-mono text-sm focus:outline-none focus:border-[#3DDC97]"
                     placeholder="e.g. 3.10.2"
                   />
                   <span className="text-[11px] text-gray-500 mt-1 block">
@@ -786,15 +786,15 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
               </div>
 
               {/* Status Switch */}
-              <div className="pt-2 flex items-center justify-between p-3 rounded-lg bg-black border border-gray-800">
+              <div className="pt-2 flex items-center justify-between p-3 rounded-lg bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-200">
                 <div>
-                  <span className="text-sm font-semibold text-white block">Publish to Student Store</span>
-                  <span className="text-xs text-gray-400">Control if students can buy this package on `/dashboard/packages`</span>
+                  <span className="text-sm font-semibold text-[#E3F2EC] light:text-slate-900 block">Publish to Student Store</span>
+                  <span className="text-xs text-[#94B3A5] light:text-slate-600">Control if students can buy this package on `/dashboard/packages`</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setModalForm({...modalForm, active: !modalForm.active})}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${modalForm.active ? 'bg-cyan-500 text-black' : 'bg-gray-800 text-gray-400'}`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${modalForm.active ? 'bg-[#3DDC97] text-[#111111]' : 'bg-white/10 text-[#94B3A5]'}`}
                 >
                   {modalForm.active ? 'Active (Live)' : 'Disabled'}
                 </button>
@@ -899,7 +899,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-3 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="flex-1 py-3 bg-[#3DDC97] hover:bg-[#5CE5AA] disabled:opacity-50 text-[#111111] rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(61,220,151,0.3)] transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   {isSubmitting ? 'Saving...' : editingPackageId ? 'Save Package Changes' : 'Create Package'}
@@ -914,8 +914,8 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
       {/* MANUAL TRIGGER: BROADCAST PACKAGE UPDATE EMAIL MODAL                      */}
       {/* ========================================================================= */}
       {isBroadcastModalOpen && broadcastPkg && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[#0e131d] border border-amber-500/40 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative my-8">
+        <div className="fixed inset-0 z-50 bg-[#0A0F0D]/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-[#141C18] light:bg-white border border-amber-500/40 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative my-8">
             {/* Header */}
             <div className="flex justify-between items-start mb-5 pb-4 border-b border-gray-800">
               <div>
@@ -962,7 +962,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
             )}
 
             {/* Package Specs Card */}
-            <div className="p-4 rounded-xl bg-black/60 border border-white/10 mb-4 space-y-2.5">
+            <div className="p-4 rounded-xl bg-[#0A0F0D]/70 light:bg-slate-50 border border-white/10 light:border-slate-200 mb-4 space-y-2.5">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-400">Target Package:</span>
                 <span className="text-white font-bold">
@@ -1016,7 +1016,7 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                   value={broadcastNotes}
                   onChange={e => setBroadcastNotes(e.target.value)}
                   disabled={isBroadcasting}
-                  className="w-full px-3.5 py-2.5 bg-black border border-gray-800 rounded-lg text-white text-xs focus:outline-none focus:border-amber-500 leading-relaxed font-sans"
+                  className="w-full px-3.5 py-2.5 bg-[#0A0F0D] light:bg-slate-50 border border-white/10 light:border-slate-300 rounded-lg text-[#E3F2EC] light:text-slate-900 text-xs focus:outline-none focus:border-amber-500 leading-relaxed font-sans"
                   placeholder="Describe what's new (e.g. New Skill Assess tool, shortcuts, SEB whitelist)..."
                 />
               </div>

@@ -205,7 +205,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
     <div className="max-w-6xl mx-auto space-y-8 pb-16 px-3 sm:px-6">
       
       {/* Hero Header */}
-      <div className="relative rounded-2xl bg-[#09090b]/90 border border-white/10 p-6 sm:p-8 shadow-xl overflow-hidden backdrop-blur-xl">
+      <div className="relative rounded-2xl bg-[#141C18] light:bg-white border border-[#E3F2EC]/10 light:border-slate-200 p-6 sm:p-8 overflow-hidden backdrop-blur-xl">
         <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -389,7 +389,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
             return (
               <div
                 key={item.id || idx}
-                className="relative rounded-2xl bg-[#09090b]/80 border border-white/10 p-5 sm:p-6 shadow-lg hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4 group"
+                className="relative rounded-2xl bg-[#141C18] light:bg-white border border-white/10 light:border-slate-200 p-5 sm:p-6 shadow-lg hover:border-[#3DDC97]/40 transition-all flex flex-col justify-between space-y-4 group"
               >
                 <div className="space-y-3">
                   {/* Top user row */}

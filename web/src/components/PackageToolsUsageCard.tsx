@@ -24,7 +24,7 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
   if (!tools || tools.length === 0) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-[#09090b]/90 border border-emerald-500/30 p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-6">
+    <div className="relative overflow-hidden rounded-3xl bg-[#141C18] light:bg-white border border-[#3DDC97]/30 p-6 sm:p-8 backdrop-blur-xl space-y-6">
       <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-emerald-500/10 via-cyan-500/10 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header Deck */}

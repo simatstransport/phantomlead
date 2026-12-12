@@ -12,20 +12,20 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       className={`relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all cursor-pointer select-none text-xs font-mono font-medium ${
         theme === 'dark'
-          ? 'bg-slate-900/90 border-slate-700/80 text-amber-300 hover:border-amber-500/50 hover:bg-slate-800'
-          : 'bg-white/90 border-slate-300 text-slate-800 shadow-sm hover:bg-slate-50 hover:border-slate-400'
+          ? 'bg-[#141C18] border-[#E3F2EC]/15 text-[#E3F2EC] hover:border-[#3DDC97]/50 hover:bg-[#1B2621]'
+          : 'bg-white border-slate-300 text-[#0F2018] shadow-sm hover:bg-emerald-50 hover:border-emerald-400'
       } ${className}`}
       title={`Toggle Light/Dark Mode (Current: ${theme.toUpperCase()})`}
     >
       {theme === 'dark' ? (
         <>
-          <Sun className="w-3.5 h-3.5 text-amber-400 transition-transform hover:rotate-45" />
-          <span className="hidden sm:inline text-[11px] text-slate-300">Light</span>
+          <Sun className="w-3.5 h-3.5 text-[#3DDC97] transition-transform hover:rotate-45" />
+          <span className="hidden sm:inline text-[11px] text-[#E3F2EC]">Light</span>
         </>
       ) : (
         <>
-          <Moon className="w-3.5 h-3.5 text-indigo-600 transition-transform hover:-rotate-12" />
-          <span className="hidden sm:inline text-[11px] text-slate-700 font-semibold">Dark</span>
+          <Moon className="w-3.5 h-3.5 text-[#18A86B] transition-transform hover:-rotate-12" />
+          <span className="hidden sm:inline text-[11px] text-[#0F2018] font-semibold">Dark</span>
         </>
       )}
     </button>

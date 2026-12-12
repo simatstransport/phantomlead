@@ -41,29 +41,29 @@ export const CustomerInstallation = () => {
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 pb-16 px-2 sm:px-4">
-      {/* Page Header Deck with Cinematic Noir Glow */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#09090b]/90 border border-white/10 p-6 sm:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.9)] cinema-corner-mark">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#de1b1c]/15 via-transparent to-transparent blur-3xl pointer-events-none" />
+      {/* Page Header Deck — Obsidian & Mint */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#141C18] light:bg-white border border-[#E3F2EC]/10 light:border-slate-200 p-6 sm:p-8 cinema-corner-mark">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle_at_top_right,rgba(61,220,151,0.14),transparent_68%)] pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase bg-[#de1b1c]/15 border border-[#de1b1c]/40 text-[#ededed]">
-                <span className="w-2 h-2 rounded-full bg-[#de1b1c]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold tracking-wider uppercase bg-[#3DDC97]/15 border border-[#3DDC97]/40 text-[#3DDC97] light:text-[#18A86B]">
+                <span className="w-2 h-2 rounded-full bg-[#3DDC97]" />
                 SETUP GUIDE
               </span>
-              <span className="text-xs font-mono text-[#8a8a8a] border border-white/10 bg-black/60 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-mono text-[#9BB5A9] light:text-slate-600 border border-[#E3F2EC]/15 light:border-slate-200 bg-[#1B2621] light:bg-slate-100 px-2.5 py-0.5 rounded-full">
                 SEB v3.10.2 VERIFIED
               </span>
-              <span className="text-xs font-mono text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 rounded-full font-bold">
+              <span className="text-xs font-mono text-[#3DDC97] light:text-[#18A86B] border border-[#3DDC97]/30 bg-[#3DDC97]/10 px-2.5 py-0.5 rounded-full font-bold">
                 AUTO-WHITELIST ACTIVE
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white flex items-center gap-3">
-              <BookOpen className="w-7 h-7 text-[#de1b1c] shrink-0" />
-              Installation Manual &amp; <span className="text-[#de1b1c]">Shortcuts</span>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#E3F2EC] light:text-[#0F2018] flex items-center gap-3">
+              <BookOpen className="w-7 h-7 text-[#3DDC97] light:text-[#18A86B] shrink-0" />
+              Installation Manual &amp; <span className="text-[#3DDC97] light:text-[#18A86B]">Shortcuts</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#8a8a8a] max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#9BB5A9] light:text-slate-600 max-w-2xl leading-relaxed">
               Step-by-step setup guide for Safe Exam Browser integration, license activation, and keyboard shortcuts.
             </p>
           </div>
@@ -71,7 +71,7 @@ export const CustomerInstallation = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <Link
               to="/dashboard/licenses"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#de1b1c] hover:bg-[#ff2a2b] text-white font-medium text-xs shadow-md transition-all active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#3DDC97] hover:bg-[#5CE5AA] text-[#111111] font-bold text-xs shadow-[0_6px_20px_rgba(61,220,151,0.25)] transition-all active:scale-95"
             >
               <Key className="w-4 h-4" />
               My License
@@ -80,7 +80,7 @@ export const CustomerInstallation = () => {
         </div>
 
         {/* Language Mode Toggle Banner (Default English vs Tanglish) */}
-        <div className="mt-6 p-4 rounded-2xl bg-black/70 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="mt-6 p-4 rounded-2xl bg-[#1B2621] light:bg-emerald-50/70 border border-[#3DDC97]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500/20 to-purple-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
               <Languages className="w-5 h-5" />

@@ -467,7 +467,7 @@ export const CustomerLicenses = () => {
       {/* CASE 1: FRESH ACCOUNT (No active license)                                  */}
       {/* ========================================================================= */}
       {!activeLicense ? (
-        <div className="relative overflow-hidden rounded-2xl bg-[#09090b]/90 p-8 sm:p-12 shadow-xl border border-white/10 text-center">
+        <div className="relative overflow-hidden rounded-2xl bg-[#141C18] light:bg-white p-8 sm:p-12 shadow-xl border border-white/10 light:border-slate-200 text-center">
           {/* Status Icon */}
           <div className="relative mx-auto mb-6 w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-sm">
             <ShieldCheck className="w-8 h-8 text-emerald-400" />
