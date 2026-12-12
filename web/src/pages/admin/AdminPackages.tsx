@@ -593,13 +593,13 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
                   <td className="py-4">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 text-[11px] font-mono text-gray-200">
-                        1M: <strong className="text-emerald-400">₹{r1}</strong>
+                        1M: <strong className="text-[#D4AF5A] light:text-[#8E6514]">₹{r1}</strong>
                       </span>
                       <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 text-[11px] font-mono text-gray-200">
-                        2M: <strong className="text-emerald-400">₹{r2}</strong>
+                        2M: <strong className="text-[#D4AF5A] light:text-[#8E6514]">₹{r2}</strong>
                       </span>
                       <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10 text-[11px] font-mono text-gray-200">
-                        3M: <strong className="text-emerald-400">₹{r3}</strong>
+                        3M: <strong className="text-[#D4AF5A] light:text-[#8E6514]">₹{r3}</strong>
                       </span>
                       <span className="px-2 py-0.5 rounded bg-[#1E3028]/80 light:bg-[#F5EDD4] border border-[#D4AF5A]/35 text-[11px] font-mono text-[#E2C275] light:text-[#9A7422] font-bold">
                         ∞: ₹{rLife}
@@ -949,11 +949,11 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
             {broadcastResult && (
               <div className={`p-4 mb-4 rounded-xl text-xs font-semibold flex items-center gap-2.5 ${
                 broadcastResult.type === 'success' 
-                  ? 'bg-emerald-950/60 border border-emerald-500/40 text-emerald-300' 
+                  ? 'bg-[#1E3028] light:bg-[#F5EDD4] border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422]' 
                   : 'bg-rose-950/60 border border-rose-500/40 text-rose-300'
               }`}>
                 {broadcastResult.type === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                 ) : (
                   <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                 )}
@@ -977,10 +977,10 @@ Dashboard poyi "Download Updated Installer" click panni 60 seconds-la update pan
               </div>
               <div className="flex justify-between items-center text-xs pt-2 border-t border-gray-800">
                 <span className="text-gray-400 flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-emerald-400" />
+                  <Users className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                   Audience (Active &amp; Valid Licenses):
                 </span>
-                <span className="text-emerald-400 font-bold font-mono">
+                <span className="text-[#D4AF5A] light:text-[#8E6514] font-bold font-mono">
                   {activeUsersLoading ? 'Scanning fleet...' : `${activeUsers.length} Active Customer${activeUsers.length !== 1 ? 's' : ''}`}
                 </span>
               </div>

@@ -80,15 +80,15 @@ export const CustomerInstallation = () => {
         </div>
 
         {/* Language Mode Toggle Banner (Default English vs Tanglish) */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#1E3028] light:bg-emerald-50/70 border border-[#D4AF5A]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 p-4 rounded-2xl bg-[#1E3028] light:bg-[#F5EDD4] border border-[#D4AF5A]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500/20 to-purple-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#D4AF5A]/20 to-purple-500/20 border border-[#D4AF5A]/40 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514]">
               <Languages className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-white tracking-wide">Manual Language / மொழி:</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#D4AF5A]/20 text-[#E2C275] light:text-[#9A7422] font-bold border border-[#D4AF5A]/40">
                   {lang === 'tanglish' ? '🔥 Tanglish Active' : '✨ English Active'}
                 </span>
               </div>
@@ -120,7 +120,7 @@ export const CustomerInstallation = () => {
               onClick={() => setLang('default')}
               className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 lang === 'default'
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/30 scale-[1.02]'
+                  ? 'bg-gradient-to-r from-[#D4AF5A] to-[#C49A3E] text-slate-950 shadow-md shadow-[#D4AF5A]/25 scale-[1.02]'
                   : 'text-slate-400 hover:text-white hover:bg-slate-800'
               }`}
             >
@@ -147,7 +147,7 @@ export const CustomerInstallation = () => {
       {/* Quick Jump Bar with Distinct Colors */}
         <div className="mt-8 pt-5 border-t border-white/10 flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
           <span className="text-slate-400 font-mono text-[11px] uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1.5 font-bold">
-            <Command className="w-3.5 h-3.5 text-emerald-400" /> Jump To:
+            <Command className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Jump To:
           </span>
           <button 
             onClick={() => scrollToSection('step-warning')}
@@ -169,7 +169,7 @@ export const CustomerInstallation = () => {
           </button>
           <button 
             onClick={() => scrollToSection('step-installer')}
-            className="px-3 py-1.5 rounded-xl bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/50 font-mono font-semibold shrink-0 transition-colors"
+            className="px-3 py-1.5 rounded-xl bg-[#1E3028]/85 light:bg-[#F5EDD4] hover:bg-[#24382F] light:hover:bg-[#EBD8A6] text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/35 font-mono font-semibold shrink-0 transition-colors"
           >
             03. Run Installer
           </button>
@@ -277,8 +277,8 @@ export const CustomerInstallation = () => {
                 ? 'Windows Defender custom exam browser helper files-ah false-positive nu ninachu block pannidum. Adhanaala Real-time protection-ah temporary-ah off pannanum.'
                 : 'Windows Security (Defender) aggressively blocks custom DLL hooks, memory injections, and automated scripts used by custom Safe Exam Browser helpers.'}
             </p>
-            <div className="flex items-center gap-2 text-emerald-300 text-xs font-mono pt-1">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="flex items-center gap-2 text-[#E2C275] light:text-[#9A7422] text-xs font-mono pt-1">
+              <ShieldCheck className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
               <span>
                 {lang === 'tanglish'
                   ? 'Good News: Namma installer automatic-ah exclusion add pannidum, installation mudinjadhum automatic-ah safe aayidum.'
@@ -290,7 +290,7 @@ export const CustomerInstallation = () => {
           {/* Part 1: How to Open Windows Security */}
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">
-              <Terminal className="w-4 h-4 text-emerald-400" /> Method 1: Launch Windows Security Fast
+              <Terminal className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" /> Method 1: Launch Windows Security Fast
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-black/60 border border-white/10 space-y-2.5">
@@ -386,11 +386,11 @@ export const CustomerInstallation = () => {
 
             {/* SmartScreen Bypass Dialog Visualizer */}
             <div className="mt-3 p-4 rounded-2xl bg-blue-950/20 border border-blue-500/30 text-xs text-slate-300 space-y-2">
-              <div className="flex items-center gap-2 text-emerald-300 font-bold">
-                <Lightbulb className="w-4 h-4 text-emerald-400" /> If Windows SmartScreen Pop-Up Appears:
+              <div className="flex items-center gap-2 text-[#E2C275] light:text-[#9A7422] font-bold">
+                <Lightbulb className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" /> If Windows SmartScreen Pop-Up Appears:
               </div>
               <p className="leading-relaxed text-slate-400">
-                If Windows shows a blue dialog stating <em className="text-slate-200">"Windows protected your PC"</em>, click <strong className="text-white underline">More info</strong>, then click the newly revealed <strong className="text-emerald-400 underline">Run anyway</strong> button.
+                If Windows shows a blue dialog stating <em className="text-slate-200">"Windows protected your PC"</em>, click <strong className="text-white underline">More info</strong>, then click the newly revealed <strong className="text-[#D4AF5A] light:text-[#8E6514] underline">Run anyway</strong> button.
               </p>
             </div>
           </div>
@@ -465,12 +465,12 @@ export const CustomerInstallation = () => {
         <section id="step-installer" className="rounded-3xl glass-panel p-6 sm:p-8 space-y-6 border border-white/10 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-mono font-black text-emerald-400 text-base shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center font-mono font-black text-[#D4AF5A] light:text-[#8E6514] text-base shadow-sm">
                 03
               </div>
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                  <Terminal className="w-5 h-5 text-emerald-400" />
+                  <Terminal className="w-5 h-5 text-[#D4AF5A] light:text-[#8E6514]" />
                   {lang === 'tanglish' 
                     ? 'Step 3: SecureInstaller Run Panni Install Pannunga' 
                     : 'Deploy SecureInstaller'}
@@ -485,28 +485,28 @@ export const CustomerInstallation = () => {
           </div>
 
 
-          <div className="p-5 rounded-2xl glass-panel border border-emerald-500/30 space-y-4">
+          <div className="p-5 rounded-2xl glass-panel border border-[#D4AF5A]/30 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="p-4 rounded-xl bg-black/60 border border-white/10 text-xs space-y-2">
-                <span className="font-mono text-emerald-400 font-bold block">Step 1</span>
+                <span className="font-mono text-[#D4AF5A] light:text-[#8E6514] font-bold block">Step 1</span>
                 <p className="text-white font-bold">Download Package</p>
                 <p className="text-slate-400 text-[11px]">Get the tailored .exe matching your active tier.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-black/60 border border-white/10 text-xs space-y-2">
-                <span className="font-mono text-emerald-400 font-bold block">Step 2</span>
+                <span className="font-mono text-[#D4AF5A] light:text-[#8E6514] font-bold block">Step 2</span>
                 <p className="text-white font-bold">Launch Installer</p>
                 <p className="text-slate-400 text-[11px]">Run the downloaded .exe. Click "Run anyway" if prompted.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-black/60 border border-white/10 text-xs space-y-2">
-                <span className="font-mono text-emerald-400 font-bold block">Step 3</span>
+                <span className="font-mono text-[#D4AF5A] light:text-[#8E6514] font-bold block">Step 3</span>
                 <p className="text-white font-bold">Input Credentials</p>
                 <p className="text-slate-400 text-[11px]">Enter your License Key and Gemini API Key.</p>
               </div>
 
               <div className="p-4 rounded-xl bg-black/60 border border-white/10 text-xs space-y-2">
-                <span className="font-mono text-emerald-400 font-bold block">Step 4</span>
+                <span className="font-mono text-[#D4AF5A] light:text-[#8E6514] font-bold block">Step 4</span>
                 <p className="text-white font-bold">Automatic Setup</p>
                 <p className="text-slate-400 text-[11px]">Wait for completion. Do not close the window.</p>
               </div>
@@ -573,20 +573,20 @@ export const CustomerInstallation = () => {
             </div>
 
             {/* Python */}
-            <div className="p-4 rounded-2xl bg-black/60 border border-emerald-500/30 hover:border-emerald-400/60 transition-all space-y-3 group">
+            <div className="p-4 rounded-2xl bg-black/60 border border-[#D4AF5A]/30 hover:border-[#D4AF5A]/60 transition-all space-y-3 group">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-base">
+                  <div className="w-9 h-9 rounded-xl bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514] text-base">
                     🐍
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    <h4 className="text-sm font-bold text-white group-hover:text-[#E2C275] transition-colors">
                       Python 3 Coding Helper
                     </h4>
                     <span className="text-[10px] font-mono text-slate-400">module: python_coding</span>
                   </div>
                 </div>
-                <kbd className="px-3 py-1 rounded-xl bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 font-mono text-xs font-bold shadow-[0_0_15px_rgba(16,185,129,0.35)]">
+                <kbd className="px-3 py-1 rounded-xl bg-[#16241E]/90 light:bg-[#F5EDD4] border border-[#D4AF5A]/60 text-[#E2C275] light:text-[#9A7422] font-mono text-xs font-bold shadow-[0_0_15px_rgba(212,175,90,0.35)]">
                   Ctrl + T
                 </kbd>
               </div>
@@ -596,20 +596,20 @@ export const CustomerInstallation = () => {
             </div>
 
             {/* C Coding */}
-            <div className="p-4 rounded-2xl bg-black/60 border border-emerald-500/30 hover:border-emerald-400/60 transition-all space-y-3 group">
+            <div className="p-4 rounded-2xl bg-black/60 border border-[#D4AF5A]/30 hover:border-[#D4AF5A]/60 transition-all space-y-3 group">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-base">
+                  <div className="w-9 h-9 rounded-xl bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514] text-base">
                     ⚙️
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    <h4 className="text-sm font-bold text-white group-hover:text-[#E2C275] transition-colors">
                       C Coding Helper
                     </h4>
                     <span className="text-[10px] font-mono text-slate-400">module: c_coding</span>
                   </div>
                 </div>
-                <kbd className="px-3 py-1 rounded-xl bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 font-mono text-xs font-bold shadow-[0_0_15px_rgba(16,185,129,0.35)]">
+                <kbd className="px-3 py-1 rounded-xl bg-[#16241E]/90 light:bg-[#F5EDD4] border border-[#D4AF5A]/60 text-[#E2C275] light:text-[#9A7422] font-mono text-xs font-bold shadow-[0_0_15px_rgba(212,175,90,0.35)]">
                   Ctrl + Y
                 </kbd>
               </div>
@@ -798,7 +798,7 @@ export const CustomerInstallation = () => {
                   <span className="font-mono text-amber-400 font-bold bg-amber-950/80 border border-amber-600/60 px-2.5 py-0.5 rounded-lg text-xs shrink-0">
                     5
                   </span>
-                  <span className="text-emerald-300 font-medium">
+                  <span className="text-[#E2C275] light:text-[#9A7422] font-medium">
                     {lang === 'tanglish'
                       ? 'Safe Exam Browser launch pannunga — answers super fast-ah load aagum!'
                       : 'Relaunch Safe Exam Browser — your extensions will run smoothly with fast answer generation again!'}

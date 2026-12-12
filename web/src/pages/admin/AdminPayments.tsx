@@ -195,7 +195,7 @@ export const AdminPayments = () => {
       {actionAlert && (
         <div className={`p-4 rounded-2xl text-xs font-mono flex items-center justify-between border ${
           actionAlert.type === 'success' 
-            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' 
+            ? 'bg-[#D4AF5A]/15 border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422]' 
             : 'bg-rose-500/15 border-rose-500/40 text-rose-300'
         }`}>
           <span>{actionAlert.message}</span>
@@ -242,8 +242,8 @@ export const AdminPayments = () => {
             </div>
           </div>
           <div className="p-3.5 rounded-xl bg-[#0C1612]/70 light:bg-slate-50 border border-[#D4AF5A]/25">
-            <span className="text-[10px] font-mono uppercase text-[#D4AF5A] light:text-emerald-700 block mb-1 font-semibold">Cleared Revenue</span>
-            <div className="text-2xl font-black text-[#D4AF5A] light:text-emerald-600 font-mono">₹{approvedRevenue.toLocaleString('en-IN')}</div>
+            <span className="text-[10px] font-mono uppercase text-[#D4AF5A] light:text-[#8E6514] block mb-1 font-semibold">Cleared Revenue</span>
+            <div className="text-2xl font-black text-[#D4AF5A] light:text-[#9A7422] font-mono">₹{approvedRevenue.toLocaleString('en-IN')}</div>
           </div>
           <div className="p-3.5 rounded-xl bg-[#0C1612]/70 light:bg-slate-50 border border-white/10 light:border-slate-200">
             <span className="text-[10px] font-mono uppercase text-[#B5BCAD] light:text-slate-500 block mb-1 font-semibold">Approved Orders</span>
@@ -333,10 +333,10 @@ export const AdminPayments = () => {
                             {p.customers?.email || 'No email registered'}
                           </span>
                           {(p.customers?.phone || p.customers?.department) && (
-                            <span className="text-[10.5px] font-mono text-emerald-400/90 flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span className="text-[10.5px] font-mono text-[#D4AF5A] light:text-[#8E6514] flex flex-wrap items-center gap-1.5 pt-0.5">
                               {p.customers?.phone && <span>+91 {p.customers.phone}</span>}
                               {p.customers?.phone_verified && (
-                                <span className="px-1 py-0.2 rounded bg-emerald-500/15 border border-emerald-500/30 text-[9px] text-emerald-300 uppercase">Verified</span>
+                                <span className="px-1 py-0.2 rounded bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 text-[9px] text-[#E2C275] light:text-[#9A7422] uppercase">Verified</span>
                               )}
                               {p.customers?.department && (
                                 <span className="text-purple-300">• {p.customers.department}</span>
@@ -430,7 +430,7 @@ export const AdminPayments = () => {
                               <button 
                                 onClick={() => handleApproval(p.id, 'APPROVED')} 
                                 disabled={isProcessing}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black text-xs font-mono font-bold tracking-wider uppercase transition-all shadow-md shadow-[#D4AF5A]/20 active:scale-95 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D4AF5A] hover:bg-[#E2C275] disabled:opacity-50 text-black text-xs font-mono font-bold tracking-wider uppercase transition-all shadow-md shadow-[#D4AF5A]/20 active:scale-95 cursor-pointer"
                                 title="Approve payment and issue license"
                               >
                                 {isProcessing ? (

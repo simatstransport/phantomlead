@@ -246,11 +246,11 @@ export const AdminDevices = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-black/40 border border-emerald-500/20">
+          <div className="p-4 rounded-xl bg-black/40 border border-[#D4AF5A]/25">
             <span className="text-[10px] font-mono uppercase text-slate-400 tracking-wider flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Authorized Hardware
+              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Authorized Hardware
             </span>
-            <div className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+            <div className="text-2xl font-bold font-mono text-[#D4AF5A] light:text-[#8E6514] mt-1">
               {metrics.active}
             </div>
           </div>
@@ -270,10 +270,10 @@ export const AdminDevices = () => {
       {actionAlert && (
         <div className={`p-4 rounded-xl border font-mono text-xs flex items-center gap-2.5 animate-in fade-in duration-200 ${
           actionAlert.type === 'success' 
-            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' 
+            ? 'bg-[#D4AF5A]/10 border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422]' 
             : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
         }`}>
-          {actionAlert.type === 'success' ? <Check className="w-4 h-4 shrink-0 text-emerald-400" /> : <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />}
+          {actionAlert.type === 'success' ? <Check className="w-4 h-4 shrink-0 text-[#D4AF5A] light:text-[#8E6514]" /> : <AlertTriangle className="w-4 h-4 shrink-0 text-rose-400" />}
           <span>{actionAlert.message}</span>
         </div>
       )}
@@ -402,7 +402,7 @@ export const AdminDevices = () => {
                             {d.customers?.email || 'N/A'}
                           </span>
                           {d.licenses && d.licenses.length > 0 && (
-                            <span className="text-[9px] text-emerald-400 font-bold mt-0.5">
+                            <span className="text-[9px] text-[#D4AF5A] light:text-[#8E6514] font-bold mt-0.5">
                               ● {d.licenses[0].packages?.package_code || 'ACTIVE KEY'}
                             </span>
                           )}
@@ -426,10 +426,10 @@ export const AdminDevices = () => {
                         <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold ${
                           isBanned
                             ? 'bg-rose-500/10 border border-rose-500/30 text-rose-400'
-                            : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
+                            : 'bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 text-[#D4AF5A] light:text-[#8E6514]'
                         }`}>
                           <span className={`w-1.5 h-1.5 rounded-full ${
-                            isBanned ? 'bg-rose-400' : 'bg-emerald-400 animate-pulse'
+                            isBanned ? 'bg-rose-400' : 'bg-[#D4AF5A] animate-pulse'
                           }`} />
                           {isBanned ? 'BLACKLISTED' : 'AUTHORIZED'}
                         </span>
@@ -449,7 +449,7 @@ export const AdminDevices = () => {
                             disabled={isProcessing}
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer disabled:opacity-50 active:scale-95 ${
                               isBanned
-                                ? 'bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300'
+                                ? 'bg-[#D4AF5A]/20 hover:bg-[#D4AF5A]/30 border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422]'
                                 : 'bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300'
                             }`}
                             title={isBanned ? 'Pardon and restore HWID' : 'Ban this hardware permanently'}
@@ -457,7 +457,7 @@ export const AdminDevices = () => {
                             {isProcessing ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
                             ) : isBanned ? (
-                              <Unlock className="w-3.5 h-3.5 text-emerald-400" />
+                              <Unlock className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                             ) : (
                               <Lock className="w-3.5 h-3.5 text-rose-400" />
                             )}

@@ -152,7 +152,7 @@ export const AdminCustomers = () => {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-pulse" />
               <span className="text-[11px] font-mono uppercase tracking-widest text-purple-300 font-bold bg-purple-950/60 border border-purple-500/30 px-3 py-0.5 rounded-full">
                 COMMAND IDENTITY SUITE
               </span>
@@ -168,7 +168,7 @@ export const AdminCustomers = () => {
 
           <div className="flex items-center gap-3 shrink-0">
             <span className="text-xs font-mono text-slate-300 border border-white/10 bg-black/60 px-4 py-2 rounded-2xl shadow-inner">
-              Enrolled: <strong className="text-emerald-400 text-sm ml-1 font-bold">{totalCount}</strong>
+              Enrolled: <strong className="text-[#D4AF5A] light:text-[#8E6514] text-sm ml-1 font-bold">{totalCount}</strong>
             </span>
           </div>
         </div>
@@ -183,12 +183,12 @@ export const AdminCustomers = () => {
             <div className="text-2xl font-black text-white font-mono">{totalCount}</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-black/60 border border-emerald-500/30 shadow-lg shadow-emerald-500/5 hover:border-emerald-400 transition-all">
-            <div className="flex items-center justify-between text-emerald-400/80 mb-1">
+          <div className="p-4 rounded-2xl bg-black/60 border border-[#D4AF5A]/30 shadow-lg shadow-[#D4AF5A]/10 hover:border-[#D4AF5A] transition-all">
+            <div className="flex items-center justify-between text-[#D4AF5A]/85 light:text-[#8E6514] mb-1">
               <span className="text-[11px] font-mono uppercase tracking-wider">Active</span>
-              <UserCheck className="w-4 h-4 text-emerald-400" />
+              <UserCheck className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" />
             </div>
-            <div className="text-2xl font-black text-emerald-400 font-mono">{activeCount}</div>
+            <div className="text-2xl font-black text-[#D4AF5A] light:text-[#8E6514] font-mono">{activeCount}</div>
           </div>
 
           <div className="p-4 rounded-2xl bg-black/60 border border-rose-500/30 shadow-lg shadow-rose-500/5 hover:border-rose-400 transition-all">
@@ -302,11 +302,11 @@ export const AdminCustomers = () => {
                           <span className="font-mono text-xs">{customer.email}</span>
                         </div>
                         {customer.phone && (
-                          <div className="flex items-center gap-1.5 text-emerald-400">
-                            <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <div className="flex items-center gap-1.5 text-[#D4AF5A] light:text-[#8E6514]">
+                            <Phone className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                             <span className="font-mono text-[11px] font-bold">+91 {customer.phone}</span>
                             {customer.phone_verified && (
-                              <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono uppercase">
+                              <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] font-mono uppercase">
                                 Verified
                               </span>
                             )}
@@ -347,9 +347,9 @@ export const AdminCustomers = () => {
                         <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold ${
                           isBlocked 
                             ? 'bg-rose-500/15 border border-rose-500/40 text-rose-300' 
-                            : 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
+                            : 'bg-[#D4AF5A]/15 border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422]'
                         }`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${isBlocked ? 'bg-rose-400' : 'bg-emerald-400 animate-pulse'}`} />
+                          <span className={`w-1.5 h-1.5 rounded-full ${isBlocked ? 'bg-rose-400' : 'bg-[#D4AF5A] animate-pulse'}`} />
                           {isBlocked ? 'SUSPENDED' : 'AUTHORIZED'}
                         </span>
                       </td>
@@ -361,7 +361,7 @@ export const AdminCustomers = () => {
                             onClick={() => handleToggleBlock(customer.id, customer.status)} 
                             className={`p-2.5 rounded-xl border text-xs font-mono transition-all cursor-pointer ${
                               isBlocked 
-                                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25' 
+                                ? 'bg-[#D4AF5A]/15 border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422] hover:bg-[#D4AF5A]/25' 
                                 : 'bg-amber-500/15 border-amber-500/40 text-amber-300 hover:bg-amber-500/25'
                             }`}
                             title={isBlocked ? 'Unblock user' : 'Block user'}

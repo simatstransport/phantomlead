@@ -145,7 +145,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
 
         {submitted ? (
           <div className="py-8 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-full bg-[#D4AF5A]/20 border border-[#D4AF5A]/40 text-[#D4AF5A] light:text-[#8E6514] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <h4 className="text-base font-bold text-white">Thank You for Your Feedback!</h4>
@@ -225,7 +225,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] to-emerald-500 hover:from-[#E2C275] hover:to-emerald-400 text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#D4AF5A]/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] to-[#E2C275] hover:from-[#E2C275] hover:to-[#D4AF5A] text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-lg shadow-[#D4AF5A]/20 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
               >
                 {submitting ? (
                   <span>Submitting...</span>

@@ -223,7 +223,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] to-emerald-500 hover:from-[#E2C275] hover:to-emerald-400 text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#D4AF5A]/20 active:scale-95 transition-all cursor-pointer shrink-0"
+            className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] to-[#E2C275] hover:from-[#E2C275] hover:to-[#D4AF5A] text-black text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#D4AF5A]/20 active:scale-95 transition-all cursor-pointer shrink-0"
           >
             <Star className="w-4 h-4 fill-black" />
             <span>Write a Review</span>
@@ -294,7 +294,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
           </span>
           <div className="space-y-3">
             <div className="flex items-center gap-2.5 text-xs text-slate-300">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
               <span><strong>99.8%</strong> SEB v3.10.2 Injection Success</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-slate-300">
@@ -308,7 +308,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
           </div>
           <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 font-mono">
             <span>Verified Candidate Net</span>
-            <span className="text-emerald-400 font-bold">100% Guaranteed</span>
+            <span className="text-[#D4AF5A] light:text-[#8E6514] font-bold">100% Guaranteed</span>
           </div>
         </div>
       </div>
@@ -395,7 +395,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
                   {/* Top user row */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF5A]/20 to-emerald-500/20 border border-[#D4AF5A]/30 flex items-center justify-center text-[#E2C275] light:text-[#9A7422] font-bold font-mono text-sm">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF5A]/20 to-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-[#E2C275] light:text-[#9A7422] font-bold font-mono text-sm">
                         {item.customer_name ? item.customer_name.charAt(0).toUpperCase() : <User className="w-4 h-4" />}
                       </div>
                       <div>
@@ -404,7 +404,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
                             {item.customer_name || 'Verified Student'}
                           </h4>
                           <span title="Verified Customer" className="inline-flex">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
                           </span>
                         </div>
                         <span className="text-[11px] font-mono text-slate-500 block">
@@ -448,7 +448,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ isAdminView = 
                   </span>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-emerald-400/80 flex items-center gap-1 text-[10px] font-bold">
+                    <span className="text-[#D4AF5A]/85 light:text-[#8E6514] flex items-center gap-1 text-[10px] font-bold">
                       <ThumbsUp className="w-3 h-3" /> Verified Purchase
                     </span>
 

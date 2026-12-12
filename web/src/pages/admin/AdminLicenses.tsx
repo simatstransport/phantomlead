@@ -575,7 +575,7 @@ export const AdminLicenses = () => {
       return {
         label: 'Perpetual Lifetime',
         subtext: 'No Expiration Date',
-        badgeColor: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300 dark:text-emerald-300 light:text-emerald-800',
+        badgeColor: 'bg-[#D4AF5A]/15 border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] text-[#E2C275] light:text-[#785819]',
         icon: 'lifetime',
         isExpired: false
       };
@@ -704,13 +704,13 @@ export const AdminLicenses = () => {
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 dark:text-emerald-300 light:text-emerald-700 font-bold bg-emerald-500/10 border border-emerald-500/30 px-3 py-0.5 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-pulse" />
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#E2C275] light:text-[#8E6514] font-bold bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 px-3 py-0.5 rounded-full">
                 ADMIN FLEET DECK • AUTO-SYNC 3S
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-white dark:text-white light:text-slate-900 tracking-tight flex items-center gap-3">
-              <Key className="w-7 h-7 text-emerald-400" />
+              <Key className="w-7 h-7 text-[#D4AF5A] light:text-[#8E6514]" />
               Global License &amp; <span className="text-gradient-rainbow">Hardware Nodes</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 dark:text-slate-400 light:text-slate-600 max-w-xl leading-relaxed">
@@ -721,13 +721,13 @@ export const AdminLicenses = () => {
           <div className="flex flex-wrap items-center gap-3">
             {/* Quick Installer Downloads */}
             <div className="flex items-center gap-1.5 bg-black/60 dark:bg-black/60 light:bg-slate-100 border border-slate-800 dark:border-white/10 light:border-slate-200 rounded-xl p-1.5 shadow-sm">
-              <span className="text-[10px] font-mono text-emerald-400 dark:text-emerald-400 light:text-emerald-700 font-bold px-2 flex items-center gap-1">
-                <Download className="w-3 h-3 text-emerald-400" /> EXEs:
+              <span className="text-[10px] font-mono text-[#D4AF5A] light:text-[#8E6514] font-bold px-2 flex items-center gap-1">
+                <Download className="w-3 h-3 text-[#D4AF5A] light:text-[#8E6514]" /> EXEs:
               </span>
               <button
                 onClick={() => handleDownload('SecureInstaller_L.exe')}
                 disabled={downloadingFile === 'SecureInstaller_L.exe'}
-                className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 dark:text-emerald-300 light:text-emerald-800 font-mono text-xs font-bold border border-emerald-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-[#D4AF5A]/15 hover:bg-[#D4AF5A]/25 text-[#E2C275] light:text-[#785819] font-mono text-xs font-bold border border-[#D4AF5A]/30 transition-all flex items-center gap-1 cursor-pointer"
                 title="Download Lifetime Edition (.exe)"
               >
                 {downloadingFile === 'SecureInstaller_L.exe' ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
@@ -769,7 +769,7 @@ export const AdminLicenses = () => {
 
             <button 
               onClick={handleOpenModal} 
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-[#D4AF5A]/20 transition-all cursor-pointer whitespace-nowrap active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-[#D4AF5A]/20 transition-all cursor-pointer whitespace-nowrap active:scale-95"
             >
               <Plus className="w-4 h-4 text-slate-950" /> Issue Free License
             </button>
@@ -778,15 +778,15 @@ export const AdminLicenses = () => {
 
         {/* KPI Mini-Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-800/80 dark:border-white/10 light:border-slate-200">
-          <div className="p-4 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-emerald-500/30 shadow-sm">
+          <div className="p-4 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-[#D4AF5A]/30 shadow-sm">
             <div className="flex items-center justify-between text-slate-400 mb-1">
               <span className="text-[11px] font-mono uppercase tracking-wider font-semibold">Active Licenses</span>
-              <Shield className="w-4 h-4 text-emerald-400" />
+              <Shield className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" />
             </div>
-            <div className="text-2xl font-black text-emerald-400 font-mono">
+            <div className="text-2xl font-black text-[#D4AF5A] light:text-[#8E6514] font-mono">
               {activeCount} <span className="text-xs text-slate-500 font-normal">/ {licenses.length} Total</span>
             </div>
-            <div className="text-[10px] font-mono text-emerald-400/80 dark:text-emerald-400/80 light:text-emerald-700 mt-1">Live running deployments</div>
+            <div className="text-[10px] font-mono text-[#D4AF5A]/85 light:text-[#8E6514] mt-1">Live running deployments</div>
           </div>
 
           <div className="p-4 rounded-xl bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-[#D4AF5A]/30 shadow-sm">
@@ -822,14 +822,14 @@ export const AdminLicenses = () => {
       {actionAlert && (
         <div className={`p-4 rounded-xl flex items-center justify-between gap-3 border shadow-sm animate-fadeIn ${
           actionAlert.type === 'success' 
-            ? 'bg-emerald-950/60 dark:bg-emerald-950/60 light:bg-emerald-50 border-emerald-500/40 text-emerald-300 dark:text-emerald-300 light:text-emerald-800'
+            ? 'bg-[#1E3028] light:bg-[#F5EDD4] dark:bg-[#1E3028] light:bg-[#F5EDD4] border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422] text-[#E2C275] light:text-[#785819]'
             : actionAlert.type === 'error'
             ? 'bg-rose-950/60 dark:bg-rose-950/60 light:bg-rose-50 border-rose-500/40 text-rose-300 dark:text-rose-300 light:text-rose-800'
             : 'bg-[#1E3028] light:bg-[#F5EDD4] border-[#D4AF5A]/40 text-[#E2C275] light:text-[#8E6514]'
         }`}>
           <div className="flex items-center gap-3">
             {actionAlert.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
             ) : actionAlert.type === 'error' ? (
               <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
             ) : (
@@ -858,7 +858,7 @@ export const AdminLicenses = () => {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search by candidate name, email, or package..."
-                className="w-full pl-10 pr-9 py-2.5 bg-black/50 dark:bg-black/50 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 focus:border-emerald-500 rounded-xl text-xs sm:text-sm text-white dark:text-white light:text-slate-900 placeholder-slate-500 focus:outline-none transition-all font-mono"
+                className="w-full pl-10 pr-9 py-2.5 bg-black/50 dark:bg-black/50 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 focus:border-[#D4AF5A] rounded-xl text-xs sm:text-sm text-white dark:text-white light:text-slate-900 placeholder-slate-500 focus:outline-none transition-all font-mono"
               />
               {searchQuery && (
                 <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
@@ -874,7 +874,7 @@ export const AdminLicenses = () => {
                   onClick={() => setStatusFilter(filter)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer whitespace-nowrap ${
                     statusFilter === filter
-                      ? 'bg-emerald-500 text-slate-950 shadow-sm'
+                      ? 'bg-[#D4AF5A] text-slate-950 shadow-sm'
                       : 'text-slate-400 dark:text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-900 hover:bg-white/[0.04] light:hover:bg-white'
                   }`}
                 >
@@ -904,7 +904,7 @@ export const AdminLicenses = () => {
                   onClick={() => setExpiryCategoryFilter(cat.key as any)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer flex items-center gap-1.5 border ${
                     expiryCategoryFilter === cat.key
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-sm'
+                      ? 'bg-[#D4AF5A]/20 text-[#E2C275] light:text-[#9A7422] border-[#D4AF5A]/50 shadow-sm'
                       : cat.alert
                       ? 'bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20'
                       : cat.danger
@@ -915,7 +915,7 @@ export const AdminLicenses = () => {
                   <span>{cat.label}</span>
                   <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
                     expiryCategoryFilter === cat.key
-                      ? 'bg-emerald-400 text-slate-950'
+                      ? 'bg-[#D4AF5A] text-slate-950'
                       : cat.alert
                       ? 'bg-amber-400/20 text-amber-300'
                       : cat.danger
@@ -967,7 +967,7 @@ export const AdminLicenses = () => {
                       <span className="font-bold text-white dark:text-white light:text-slate-900 block">
                         {lic.packages?.package_name || 'Custom Package'}
                       </span>
-                      <span className="inline-block text-[10px] font-mono px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 dark:text-emerald-300 light:text-emerald-700 font-bold">
+                      <span className="inline-block text-[10px] font-mono px-2 py-0.5 rounded-lg bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#8E6514] font-bold">
                         {lic.packages?.package_code || 'STANDARD'}
                       </span>
                     </td>
@@ -977,7 +977,7 @@ export const AdminLicenses = () => {
                       <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                         lic.payment_type === 'FREE' 
                           ? 'bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border border-[#D4AF5A]/40 text-[#D4AF5A] light:text-[#8E6514]' 
-                          : 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 dark:text-emerald-300 light:text-emerald-800'
+                          : 'bg-[#D4AF5A]/15 border border-[#D4AF5A]/40 text-[#D4AF5A] light:text-[#8E6514] text-[#E2C275] light:text-[#785819]'
                       }`}>
                         {lic.payment_type || 'PAID'}
                       </span>
@@ -988,7 +988,7 @@ export const AdminLicenses = () => {
                             ? 'bg-[#D4AF5A]/15 light:bg-[#9A7422]/12 border-[#D4AF5A]/30 text-[#E2C275] light:text-[#8E6514]' 
                             : lic.duration_months === -10 || (lic.duration_months && lic.duration_months > 0)
                             ? 'bg-amber-500/15 border-amber-500/30 text-amber-300 dark:text-amber-300 light:text-amber-800'
-                            : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300 dark:text-emerald-300 light:text-emerald-800'
+                            : 'bg-[#D4AF5A]/15 border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] text-[#E2C275] light:text-[#785819]'
                         }`}>
                           {lic.duration_months === 0 ? 'A.exe' : (lic.duration_months === -10 || (lic.duration_months && lic.duration_months > 0)) ? 'T.exe' : 'L.exe'}
                         </span>
@@ -1024,8 +1024,8 @@ export const AdminLicenses = () => {
                     {/* Hardware Node */}
                     <td className="py-4 px-4">
                       {lic.devices?.hostname ? (
-                        <div className="flex items-center gap-1.5 text-emerald-300 font-mono text-[11px] font-bold">
-                          <Laptop className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-[#E2C275] light:text-[#9A7422] font-mono text-[11px] font-bold">
+                          <Laptop className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                           <span>{lic.devices.hostname}</span>
                         </div>
                       ) : (
@@ -1038,9 +1038,9 @@ export const AdminLicenses = () => {
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold ${
                         isRevoked 
                           ? 'bg-rose-500/15 border border-rose-500/40 text-rose-300' 
-                          : 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
+                          : 'bg-[#D4AF5A]/15 border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422]'
                       }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${isRevoked ? 'bg-rose-400' : 'bg-emerald-400 animate-pulse'}`} />
+                        <span className={`w-1.5 h-1.5 rounded-full ${isRevoked ? 'bg-rose-400' : 'bg-[#D4AF5A] animate-pulse'}`} />
                         {isRevoked ? (lic.uninstalled_at ? 'WIPED' : 'REVOKED') : 'ACTIVE'}
                       </span>
                       {wipeLog && (
@@ -1141,7 +1141,7 @@ export const AdminLicenses = () => {
             {modalMessage.text && (
               <div className={`p-4 rounded-2xl text-xs font-mono ${
                 modalMessage.type === 'success' 
-                  ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300' 
+                  ? 'bg-[#D4AF5A]/15 border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422]' 
                   : 'bg-rose-500/15 border border-rose-500/40 text-rose-300'
               }`}>
                 {modalMessage.text}
@@ -1338,9 +1338,9 @@ export const AdminLicenses = () => {
 
               {/* Selection of EXE for Lifetime: A exe vs L exe */}
               {duration === null && (
-                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-[#D4AF5A]/30 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-mono font-bold text-emerald-300 uppercase">
+                    <label className="block text-xs font-mono font-bold text-[#E2C275] light:text-[#9A7422] uppercase">
                       Select Lifetime Installer Edition (.EXE)
                     </label>
                     <span className="text-[10px] font-mono text-slate-400">Required</span>
@@ -1351,13 +1351,13 @@ export const AdminLicenses = () => {
                       onClick={() => setLifetimeExe('L')}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                         lifetimeExe === 'L'
-                          ? 'bg-emerald-500/20 border-emerald-400 text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]'
+                          ? 'bg-[#D4AF5A]/20 border-[#D4AF5A] text-white shadow-[0_0_15px_rgba(212,175,90,0.2)]'
                           : 'bg-black/60 border-white/10 text-slate-400 hover:text-white hover:border-white/20'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-mono text-xs font-bold text-emerald-300">L.exe (Lifetime)</span>
-                        {lifetimeExe === 'L' && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
+                        <span className="font-mono text-xs font-bold text-[#E2C275] light:text-[#9A7422]">L.exe (Lifetime)</span>
+                        {lifetimeExe === 'L' && <span className="w-2 h-2 rounded-full bg-[#D4AF5A]" />}
                       </div>
                       <span className="text-[10px] text-slate-300 font-mono leading-tight">
                         SecureInstaller_L.exe

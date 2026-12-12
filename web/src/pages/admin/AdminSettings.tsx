@@ -239,7 +239,7 @@ export const AdminSettings = () => {
       <div className="flex items-center justify-between pb-6 border-b border-slate-800/80 dark:border-white/10 light:border-slate-200">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-white dark:text-white light:text-slate-900 flex items-center gap-2.5">
-            <ShieldCheck className="w-6 h-6 text-emerald-400" /> Platform &amp; Administration Settings
+            <ShieldCheck className="w-6 h-6 text-[#D4AF5A] light:text-[#8E6514]" /> Platform &amp; Administration Settings
           </h2>
           <p className="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 mt-1">
             Global controls for user signups, co-admin delegation, payment settings, and contact metadata.
@@ -250,7 +250,7 @@ export const AdminSettings = () => {
       {actionNotice && (
         <div className={`p-4 rounded-2xl border text-sm flex items-center gap-3 ${
           actionNotice.type === 'success' 
-            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' 
+            ? 'bg-[#D4AF5A]/15 border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422]' 
             : 'bg-rose-500/15 border-rose-500/40 text-rose-300'
         }`}>
           {actionNotice.type === 'success' ? <UserCheck className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
@@ -261,8 +261,8 @@ export const AdminSettings = () => {
       {/* ======================================================== */}
       {/* SECTION 1: CO-ADMIN DELEGATION & MANAGEMENT */}
       {/* ======================================================== */}
-      <div className="space-y-5 rounded-2xl bg-black/40 border border-emerald-500/20 p-5 sm:p-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="space-y-5 rounded-2xl bg-black/40 border border-[#D4AF5A]/25 p-5 sm:p-6 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF5A]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
@@ -274,7 +274,7 @@ export const AdminSettings = () => {
               Co-Admins gain access to the Admin Dashboard to manage licenses, approve payments, and support students.
             </p>
           </div>
-          <span className="text-xs font-mono font-bold px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full shrink-0">
+          <span className="text-xs font-mono font-bold px-3 py-1 bg-[#D4AF5A]/10 text-[#D4AF5A] light:text-[#8E6514] border border-[#D4AF5A]/30 rounded-full shrink-0">
             {coAdmins.length} Active Co-Admin{coAdmins.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -283,7 +283,7 @@ export const AdminSettings = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2">
           <div className="md:col-span-6 relative">
             <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
-              Candidate Email or Search User <span className="text-emerald-400">*</span>
+              Candidate Email or Search User <span className="text-[#D4AF5A] light:text-[#8E6514]">*</span>
             </label>
             <div className="relative">
               <input
@@ -294,7 +294,7 @@ export const AdminSettings = () => {
                   setNewCoAdminEmail(e.target.value);
                   setCustomerSearch(e.target.value);
                 }}
-                className="w-full pl-9 pr-3.5 py-2.5 bg-black/50 border border-white/10 focus:border-emerald-500 rounded-xl text-sm font-mono text-white placeholder-slate-500 focus:outline-none"
+                className="w-full pl-9 pr-3.5 py-2.5 bg-black/50 border border-white/10 focus:border-[#D4AF5A] rounded-xl text-sm font-mono text-white placeholder-slate-500 focus:outline-none"
               />
               <Search className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
             </div>
@@ -314,10 +314,10 @@ export const AdminSettings = () => {
                       setNewCoAdminName(cust.full_name || '');
                       setCustomerSearch('');
                     }}
-                    className="w-full text-left px-3.5 py-2 hover:bg-emerald-500/15 flex items-center justify-between text-xs text-slate-200 border-b border-white/5 last:border-b-0"
+                    className="w-full text-left px-3.5 py-2 hover:bg-[#D4AF5A]/15 flex items-center justify-between text-xs text-slate-200 border-b border-white/5 last:border-b-0"
                   >
                     <span className="font-semibold text-white">{cust.full_name || 'Customer'}</span>
-                    <span className="font-mono text-emerald-400 text-[11px]">{cust.email}</span>
+                    <span className="font-mono text-[#D4AF5A] light:text-[#8E6514] text-[11px]">{cust.email}</span>
                   </button>
                 ))}
               </div>
@@ -333,7 +333,7 @@ export const AdminSettings = () => {
               placeholder="e.g. Staff Manager"
               value={newCoAdminName}
               onChange={e => setNewCoAdminName(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-black/50 border border-white/10 focus:border-emerald-500 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none"
+              className="w-full px-3.5 py-2.5 bg-black/50 border border-white/10 focus:border-[#D4AF5A] rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none"
             />
           </div>
 
@@ -342,7 +342,7 @@ export const AdminSettings = () => {
               type="button"
               disabled={saving || !newCoAdminEmail.trim()}
               onClick={() => handlePromoteCoAdmin(newCoAdminEmail, newCoAdminName)}
-              className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-lg shadow-[#D4AF5A]/20 active:scale-95 flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 bg-gradient-to-r from-[#D4AF5A] to-[#B8903D] hover:from-[#E2C275] hover:to-[#D4AF5A] text-slate-950 rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-lg shadow-[#D4AF5A]/20 active:scale-95 flex items-center justify-center gap-1.5"
             >
               <UserPlus className="w-4 h-4" />
               <span>Promote</span>
@@ -365,16 +365,16 @@ export const AdminSettings = () => {
               {coAdmins.map(admin => (
                 <div
                   key={admin.email}
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-black/50 border border-white/10 hover:border-emerald-500/40 transition-all"
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-black/50 border border-white/10 hover:border-[#D4AF5A]/40 transition-all"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <div className="w-9 h-9 rounded-lg bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514]">
                       <Shield className="w-4 h-4" />
                     </div>
                     <div>
                       <div className="text-sm font-semibold text-white flex items-center gap-2">
                         <span>{admin.name || admin.email.split('@')[0]}</span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#D4AF5A]/20 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30">
                           CO-ADMIN
                         </span>
                       </div>
@@ -423,7 +423,7 @@ export const AdminSettings = () => {
                 checked={settings.allow_signups} 
                 onChange={e => setSettings({ ...settings, allow_signups: e.target.checked })} 
               />
-              <div className="w-11 h-6 bg-slate-800 dark:bg-slate-800 light:bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+              <div className="w-11 h-6 bg-slate-800 dark:bg-slate-800 light:bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#D4AF5A]"></div>
             </label>
           </div>
         </div>
@@ -441,7 +441,7 @@ export const AdminSettings = () => {
                 type="text" 
                 value={settings.company_name || ''} 
                 onChange={e => setSettings({ ...settings, company_name: e.target.value })} 
-                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-emerald-500 text-white dark:text-white light:text-slate-900 text-sm font-mono" 
+                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-[#D4AF5A] text-white dark:text-white light:text-slate-900 text-sm font-mono" 
               />
             </div>
             <div>
@@ -450,7 +450,7 @@ export const AdminSettings = () => {
                 type="text" 
                 value={settings.contact_number || ''} 
                 onChange={e => setSettings({ ...settings, contact_number: e.target.value })} 
-                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-emerald-500 text-white dark:text-white light:text-slate-900 text-sm font-mono" 
+                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-[#D4AF5A] text-white dark:text-white light:text-slate-900 text-sm font-mono" 
               />
             </div>
           </div>
@@ -460,7 +460,7 @@ export const AdminSettings = () => {
               type="email" 
               value={settings.support_email || ''} 
               onChange={e => setSettings({ ...settings, support_email: e.target.value })} 
-              className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-emerald-500 text-white dark:text-white light:text-slate-900 text-sm font-mono" 
+              className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-[#D4AF5A] text-white dark:text-white light:text-slate-900 text-sm font-mono" 
             />
           </div>
         </div>
@@ -468,7 +468,7 @@ export const AdminSettings = () => {
         {/* UPI PAYMENT SETTINGS */}
         <div className="space-y-4">
           <h3 className="text-xs font-mono font-bold text-slate-300 dark:text-slate-300 light:text-slate-700 border-b border-slate-800/80 dark:border-white/10 light:border-slate-200 pb-2 uppercase tracking-wider flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-emerald-400" /> Merchant UPI Payment Gateway
+            <QrCode className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" /> Merchant UPI Payment Gateway
           </h3>
           <p className="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600">
             Configure the UPI ID (VPA) and payee name displayed to students and customers during their package checkout process.
@@ -485,7 +485,7 @@ export const AdminSettings = () => {
                 placeholder="e.g. yourname@okaxis or company@upi"
                 value={settings.merchant_upi_id || ''} 
                 onChange={e => setSettings({ ...settings, merchant_upi_id: e.target.value })} 
-                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-emerald-500/30 rounded-xl focus:outline-none focus:border-emerald-500 text-white dark:text-white light:text-slate-900 text-sm font-mono font-bold" 
+                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-[#D4AF5A]/30 rounded-xl focus:outline-none focus:border-[#D4AF5A] text-white dark:text-white light:text-slate-900 text-sm font-mono font-bold" 
               />
               <span className="text-[11px] text-slate-400 dark:text-slate-400 light:text-slate-500 mt-1 block">
                 This exact UPI ID will be shown to customers to transfer payments.
@@ -500,7 +500,7 @@ export const AdminSettings = () => {
                 placeholder="e.g. Phantom Lead"
                 value={settings.merchant_upi_name || ''} 
                 onChange={e => setSettings({ ...settings, merchant_upi_name: e.target.value })} 
-                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-emerald-500 text-white dark:text-white light:text-slate-900 text-sm font-mono" 
+                className="w-full px-3.5 py-2.5 bg-black/40 dark:bg-black/40 light:bg-slate-50 border border-slate-800/80 dark:border-white/10 light:border-slate-300 rounded-xl focus:outline-none focus:border-[#D4AF5A] text-white dark:text-white light:text-slate-900 text-sm font-mono" 
               />
               <span className="text-[11px] text-slate-400 dark:text-slate-400 light:text-slate-500 mt-1 block">
                 Optional business display name shown next to the UPI handle.
@@ -508,9 +508,9 @@ export const AdminSettings = () => {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-[#D4AF5A]/10 border border-[#D4AF5A]/25 text-xs flex items-center justify-between">
             <span className="text-slate-300 dark:text-slate-300 light:text-slate-700 font-mono">Live Customer Preview:</span>
-            <span className="font-mono font-bold text-emerald-400 dark:text-emerald-300 light:text-emerald-800 bg-black/60 dark:bg-black/60 light:bg-white px-3 py-1 rounded-lg border border-emerald-500/30">
+            <span className="font-mono font-bold text-[#D4AF5A] light:text-[#8E6514] text-[#E2C275] light:text-[#785819] bg-black/60 dark:bg-black/60 light:bg-white px-3 py-1 rounded-lg border border-[#D4AF5A]/30">
               {settings.merchant_upi_id || 'phantomlead@upi'}
             </span>
           </div>
@@ -523,7 +523,7 @@ export const AdminSettings = () => {
           <button 
             type="submit" 
             disabled={saving} 
-            className="flex items-center px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-[#D4AF5A]/20 active:scale-95"
+            className="flex items-center px-6 py-2.5 bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] rounded-xl font-bold font-mono text-xs uppercase tracking-wider disabled:opacity-50 transition-all cursor-pointer shadow-md shadow-[#D4AF5A]/20 active:scale-95"
           >
             <Save className="w-4 h-4 mr-2" />
             {saving ? 'Saving...' : 'Save Settings'}

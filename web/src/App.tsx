@@ -112,7 +112,7 @@ const Login = () => {
         muted
         loop
         playsInline
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-35 light:opacity-10 scale-105"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-25 light:opacity-[0.06] grayscale contrast-125 scale-105"
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_063509_7d167302-4fd4-480b-8260-18ab572333d4.mp4"
       />
       
@@ -183,7 +183,7 @@ const Login = () => {
           </button>
 
           {notice && (
-            <div className={`mt-5 p-3.5 rounded-xl text-xs font-sans text-center ${notice.kind === 'error' ? 'bg-rose-500/15 border border-rose-500/40 text-rose-300 light:text-rose-700' : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 light:text-emerald-700'}`}>
+            <div className={`mt-5 p-3.5 rounded-xl text-xs font-sans text-center ${notice.kind === 'error' ? 'bg-rose-500/15 border border-rose-500/40 text-rose-300 light:text-rose-700' : 'bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422]'}`}>
               {notice.message}
             </div>
           )}
@@ -310,7 +310,7 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
       {/* Obsidian & Deep Moss Sidebar */}
       <aside className={`fixed inset-y-0 left-0 transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 z-50 w-64 bg-[#16241E] light:bg-white border-r border-[#EAE6D8]/10 light:border-slate-200 flex flex-col transition-transform duration-200 ease-out`}>
         {/* Brand Header */}
-        <div className="h-16 flex items-center justify-between px-6 border-b border-[#EAE6D8]/10 light:border-slate-200 bg-[#0F1C17] light:bg-emerald-50/50">
+        <div className="h-16 flex items-center justify-between px-6 border-b border-[#EAE6D8]/10 light:border-slate-200 bg-[#0F1C17] light:bg-[#F5EDD4]/70">
           <div className="flex items-center gap-3">
             <div className="relative w-8 h-8 shrink-0">
               <img src="/logo.jpg" alt="Logo" className="w-full h-full rounded-lg border border-[#D4AF5A]/60 object-cover relative z-10" />
@@ -342,11 +342,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/admin') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <LayoutDashboard className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <LayoutDashboard className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Dashboard Overview
               </Link>
               <Link 
@@ -354,11 +354,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/admin/licenses') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Key className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/licenses') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <Key className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/licenses') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Licenses
               </Link>
               <Link 
@@ -366,11 +366,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/admin/packages') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Package className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/packages') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <Package className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/packages') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Packages
               </Link>
               <Link 
@@ -378,11 +378,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/admin/payments') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <CreditCard className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/payments') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <CreditCard className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/payments') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Payments
               </Link>
               <Link 
@@ -390,11 +390,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/admin/customers') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Users className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/customers') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <Users className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/customers') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Customers
               </Link>
               <Link 
@@ -414,11 +414,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/admin/settings') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Settings className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/settings') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <Settings className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/admin/settings') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Settings
               </Link>
               <Link 
@@ -453,11 +453,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/dashboard') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <LayoutDashboard className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <LayoutDashboard className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Dashboard
               </Link>
               <Link 
@@ -465,11 +465,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/dashboard/licenses') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Key className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard/licenses') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <Key className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard/licenses') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 My License
               </Link>
               <Link 
@@ -477,11 +477,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/dashboard/packages') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
-                <Package className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard/packages') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                <Package className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard/packages') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                 Buy Packages
               </Link>
               <Link 
@@ -489,7 +489,7 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                   isCurrent('/dashboard/reviews') 
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                 }`}
               >
@@ -502,11 +502,11 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center px-3.5 py-2.5 rounded-xl transition-all group font-sans text-xs sm:text-sm font-semibold ${
                     isCurrent('/dashboard/install') 
-                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                      ? 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/30' 
                       : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
-                  <BookOpen className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard/install') ? 'text-emerald-400' : 'text-slate-400 group-hover:text-emerald-400'}`} />
+                  <BookOpen className={`w-4 h-4 mr-3 transition-transform group-hover:scale-105 ${isCurrent('/dashboard/install') ? 'text-[#D4AF5A] light:text-[#8E6514]' : 'text-slate-400 group-hover:text-[#D4AF5A]'}`} />
                   Installation Manual
                 </Link>
               )}
@@ -515,7 +515,7 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
                   <Link 
                     to="/admin" 
                     onClick={() => setSidebarOpen(false)}
-                    className="flex items-center px-3.5 py-2.5 text-emerald-400 hover:bg-emerald-500/10 rounded-xl transition-all border border-emerald-500/30 font-sans text-xs sm:text-sm font-semibold"
+                    className="flex items-center px-3.5 py-2.5 text-[#D4AF5A] light:text-[#8E6514] hover:bg-[#D4AF5A]/10 rounded-xl transition-all border border-[#D4AF5A]/30 font-sans text-xs sm:text-sm font-semibold"
                   >
                     <Shield className="w-4 h-4 mr-3" /> Back to Admin
                   </Link>
@@ -551,7 +551,7 @@ const DashboardLayout = ({ children, title, isAdmin, isActualAdmin }: { children
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E3028] light:bg-emerald-50 border border-[#D4AF5A]/30 text-xs font-sans">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E3028] light:bg-[#F5EDD4] border border-[#D4AF5A]/30 text-xs font-sans">
               <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-pulse" />
               <span className="text-[#D4AF5A] light:text-[#9A7422] font-semibold">SEB 3.10.2 Ready</span>
             </div>
@@ -595,16 +595,16 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
   return (
     <DashboardLayout title="Dashboard" isAdmin={false} isActualAdmin={isActualAdmin}>
       <div className="space-y-6 max-w-6xl mx-auto pb-8 ms-animate-in">
-        {/* Obsidian & Mint Hero Banner */}
+        {/* Forest Night & Gold Hero Banner */}
         <div className="relative overflow-hidden rounded-3xl motionsites-glass p-6 sm:p-8 border border-[#D4AF5A]/20">
           {/* Subtle Ambient Video Overlay */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-25 light:opacity-5">
+          <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20 light:opacity-[0.04]">
             <video
               autoPlay
               muted
               loop
               playsInline
-              className="w-full h-full object-cover scale-110"
+              className="w-full h-full object-cover grayscale contrast-125 scale-110"
               src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_063509_7d167302-4fd4-480b-8260-18ab572333d4.mp4"
             />
           </div>
@@ -617,13 +617,13 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF5A] animate-pulse" />
                   SEB v3.10.2 VERIFIED
                 </span>
-                <span className="text-[11px] font-mono text-[#EAE6D8] light:text-[#12211B] bg-[#1E3028] light:bg-emerald-50 border border-[#EAE6D8]/15 light:border-emerald-200 px-3 py-1 rounded-full">
+                <span className="text-[11px] font-mono text-[#EAE6D8] light:text-[#12211B] bg-[#1E3028] light:bg-[#F5EDD4] border border-[#EAE6D8]/15 light:border-[#D4AF5A]/40 px-3 py-1 rounded-full">
                   1-PC HWID LOCKED
                 </span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#EAE6D8] light:text-[#12211B] tracking-tight leading-tight">
-                Candidate <span className="text-gradient-mint">Exam Workstation</span>
+                Candidate <span className="text-gradient-gold">Exam Workstation</span>
               </h1>
 
               <p className="text-xs sm:text-sm text-[#B5BCAD] light:text-slate-600 leading-relaxed font-sans">
@@ -641,7 +641,7 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
               </Link>
               <Link 
                 to="/dashboard/licenses" 
-                className="px-5 py-3 bg-[#1E3028] hover:bg-[#24382F] text-[#EAE6D8] light:bg-emerald-50 light:hover:bg-emerald-100 light:text-[#12211B] rounded-xl text-xs sm:text-sm font-semibold border border-[#EAE6D8]/15 light:border-emerald-200 transition-all flex items-center gap-2"
+                className="px-5 py-3 bg-[#1E3028] hover:bg-[#24382F] text-[#EAE6D8] light:bg-[#F5EDD4] light:hover:bg-[#EBD8A6] light:text-[#12211B] rounded-xl text-xs sm:text-sm font-semibold border border-[#EAE6D8]/15 light:border-[#D4AF5A]/40 transition-all flex items-center gap-2"
               >
                 <Key className="w-4 h-4 text-[#D4AF5A] light:text-[#9A7422]" />
                 <span>My License</span>
@@ -656,7 +656,7 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
           <div className="rounded-2xl motionsites-glass p-5 flex flex-col justify-between group">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">License Status</span>
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <div className="w-8 h-8 rounded-lg bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514]">
                 <Key className="w-4 h-4" />
               </div>
             </div>
@@ -666,7 +666,7 @@ const CustomerDashboard = ({ isActualAdmin }: { isActualAdmin?: boolean }) => {
               </div>
               <div className="text-xs text-slate-400 mt-1">
                 {checkingLicense ? 'Verifying status...' : hasActiveLicense ? (
-                  <span className="text-emerald-400 font-medium flex items-center gap-1.5 font-mono">
+                  <span className="text-[#D4AF5A] light:text-[#8E6514] font-medium flex items-center gap-1.5 font-mono">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Bound &amp; Authorized
                   </span>
                 ) : 'Select a package to activate'}
@@ -827,7 +827,7 @@ const AdminDashboard = () => {
           <div className="bg-[#16241E] light:bg-white rounded-2xl p-5 border border-[#EAE6D8]/10 light:border-slate-200 hover:border-[#D4AF5A]/50 transition-all flex flex-col justify-between cinema-corner-mark">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-[#B5BCAD] light:text-slate-600 font-bold uppercase tracking-wider">Registered Candidates</span>
-              <div className="w-8 h-8 rounded-lg bg-[#1E3028] light:bg-emerald-50 border border-[#EAE6D8]/10 light:border-emerald-200 flex items-center justify-center text-[#D4AF5A] light:text-[#9A7422]">
+              <div className="w-8 h-8 rounded-lg bg-[#1E3028] light:bg-[#F5EDD4] border border-[#EAE6D8]/10 light:border-[#D4AF5A]/40 flex items-center justify-center text-[#D4AF5A] light:text-[#9A7422]">
                 <Users className="w-4 h-4" />
               </div>
             </div>

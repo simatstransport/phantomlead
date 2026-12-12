@@ -176,12 +176,12 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
       <div className="w-full max-w-md relative overflow-hidden rounded-3xl glass-panel p-7 sm:p-8 shadow-2xl border border-white/10 modal-enter my-auto">
         <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#D4AF5A]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
+            <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-ping" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#E2C275] light:text-[#9A7422]">
               {hadCoreProfile ? 'PROFILE UPDATE REQUIRED' : 'FIRST TIME ENROLLMENT'}
             </span>
           </div>
@@ -204,10 +204,10 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-xs font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-emerald-400" /> Full Name
+                  <User className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Full Name
                 </label>
                 {nameCheck.isValid ? (
-                  <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                  <span className="text-[11px] text-[#D4AF5A] light:text-[#8E6514] font-mono flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" /> Verified Format
                   </span>
                 ) : nameTouched && (
@@ -228,7 +228,7 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
                 className={`w-full px-4 py-2.5 bg-slate-950/70 border rounded-xl focus:outline-none focus:ring-2 text-white font-mono text-sm transition-all ${
                   nameTouched && !nameCheck.isValid
                     ? 'border-rose-500/70 focus:ring-rose-500/40 focus:border-rose-400'
-                    : 'border-white/10 focus:ring-emerald-500/50 focus:border-emerald-400'
+                    : 'border-white/10 focus:ring-[#D4AF5A]/50 focus:border-[#D4AF5A]'
                 }`}
                 placeholder="e.g. Karthik Subramanian"
               />
@@ -300,7 +300,7 @@ export const OnboardingModal = ({ session, onComplete }: { session: any, onCompl
             <button 
               type="submit" 
               disabled={submitting}
-              className="w-full py-3.5 px-4 bg-gradient-to-r from-emerald-500 via-indigo-600 to-purple-600 hover:from-emerald-400 hover:to-purple-500 text-white font-bold font-mono text-xs uppercase tracking-wider rounded-xl transition-all mt-6 disabled:opacity-50 shadow-lg shadow-indigo-500/30 cursor-pointer active:scale-95"
+              className="w-full py-3.5 px-4 bg-gradient-to-r from-[#D4AF5A] via-indigo-600 to-purple-600 hover:from-[#E2C275] hover:to-purple-500 text-white font-bold font-mono text-xs uppercase tracking-wider rounded-xl transition-all mt-6 disabled:opacity-50 shadow-lg shadow-indigo-500/30 cursor-pointer active:scale-95"
             >
               {submitting ? 'Configuring Profile...' : 'Save & Enter Platform'}
             </button>

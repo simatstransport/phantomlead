@@ -5,7 +5,7 @@ export const HowItWorksCard = () => {
     <section className="mt-8 relative overflow-hidden rounded-2xl glass-panel p-6 sm:p-8 shadow-2xl border border-white/10 light:border-stone-200">
       {/* Subtle Forest Night & Gold Ambient Orbs */}
       <div className="absolute -top-12 -right-12 w-64 h-64 bg-[#D4AF5A]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-[#D4AF5A]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -17,8 +17,8 @@ export const HowItWorksCard = () => {
               SEB v3.10.2 Verified
             </span>
           </div>
-          <span className="text-xs font-mono text-emerald-400 light:text-emerald-700 flex items-center gap-1.5 font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 light:bg-emerald-600 animate-pulse" />
+          <span className="text-xs font-mono text-[#D4AF5A] light:text-[#8E6514] flex items-center gap-1.5 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#D4AF5A] light:bg-[#9A7422] animate-pulse" />
             Hardened Safe Exam Environment
           </span>
         </div>
@@ -67,14 +67,14 @@ export const HowItWorksCard = () => {
           </div>
 
           {/* Card 3: Requirements */}
-          <div className="glass-panel-interactive rounded-2xl p-5 group border border-emerald-500/20 light:border-stone-200 hover:border-emerald-400/50 relative overflow-hidden">
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 light:text-emerald-700 mb-4 group-hover:scale-105 transition-transform">
+          <div className="glass-panel-interactive rounded-2xl p-5 group border border-[#D4AF5A]/25 light:border-stone-200 hover:border-[#D4AF5A]/50 relative overflow-hidden">
+            <div className="w-12 h-12 rounded-xl bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514] mb-4 group-hover:scale-105 transition-transform">
               <Lock className="w-6 h-6" />
             </div>
-            <div className="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-300 light:text-emerald-700 border border-emerald-500/20 mb-2">
+            <div className="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase bg-[#D4AF5A]/10 text-[#E2C275] light:text-[#9A7422] border border-[#D4AF5A]/25 mb-2">
               ZERO-FOOTPRINT DRM
             </div>
-            <h4 className="text-base font-bold text-[#EAE6D8] light:text-[#12211B] mb-2 group-hover:text-emerald-300 light:group-hover:text-emerald-700 transition-colors">
+            <h4 className="text-base font-bold text-[#EAE6D8] light:text-[#12211B] mb-2 group-hover:text-[#E2C275] light:group-hover:text-[#8E6514] transition-colors">
               Hardware Lock &amp; Clean Wipe
             </h4>
             <p className="text-xs text-[#B5BCAD] light:text-slate-600 leading-relaxed">

@@ -484,7 +484,7 @@ export const CustomerPackages = () => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-slate-400 space-y-4">
-        <div className="w-9 h-9 border-3 border-emerald-400 border-t-transparent rounded-full animate-spin" />
+        <div className="w-9 h-9 border-3 border-[#D4AF5A] border-t-transparent rounded-full animate-spin" />
         <p className="font-mono text-xs tracking-wider uppercase text-slate-400">Loading packages...</p>
       </div>
     );
@@ -496,12 +496,12 @@ export const CustomerPackages = () => {
       <div className="relative rounded-3xl motionsites-glass p-5 sm:p-7 border border-white/10 shadow-xl overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] text-[11px] font-mono font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF5A] animate-pulse" />
               <span>Official Student License Portal</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
-              <Package className="w-5 h-5 text-emerald-400 shrink-0" />
+              <Package className="w-5 h-5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
               Exam Assistant Packages
             </h1>
             <p className="text-xs text-slate-300">
@@ -514,13 +514,13 @@ export const CustomerPackages = () => {
             {/* Step 1 */}
             <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all ${
               step === 1 
-                ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300 font-bold shadow-sm' 
+                ? 'bg-[#D4AF5A]/20 border-[#D4AF5A]/50 text-[#E2C275] light:text-[#9A7422] font-bold shadow-sm' 
                 : step > 1
                 ? 'bg-white/5 border-white/10 text-slate-300'
                 : 'bg-white/[0.02] border-white/5 text-slate-500'
             }`}>
               <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
-                step > 1 ? 'bg-emerald-500 text-slate-950 font-bold' : step === 1 ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
+                step > 1 ? 'bg-[#D4AF5A] text-slate-950 font-bold' : step === 1 ? 'bg-[#D4AF5A] text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
               }`}>
                 {step > 1 ? '✓' : '1'}
               </span>
@@ -532,13 +532,13 @@ export const CustomerPackages = () => {
             {/* Step 2 */}
             <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all ${
               step === 2 
-                ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300 font-bold shadow-sm' 
+                ? 'bg-[#D4AF5A]/20 border-[#D4AF5A]/50 text-[#E2C275] light:text-[#9A7422] font-bold shadow-sm' 
                 : step > 2
                 ? 'bg-white/5 border-white/10 text-slate-300'
                 : 'bg-white/[0.02] border-white/5 text-slate-500'
             }`}>
               <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
-                step > 2 ? 'bg-emerald-500 text-slate-950 font-bold' : step === 2 ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
+                step > 2 ? 'bg-[#D4AF5A] text-slate-950 font-bold' : step === 2 ? 'bg-[#D4AF5A] text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
               }`}>
                 {step > 2 ? '✓' : '2'}
               </span>
@@ -550,11 +550,11 @@ export const CustomerPackages = () => {
             {/* Step 3 */}
             <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all ${
               step === 3 
-                ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300 font-bold shadow-sm' 
+                ? 'bg-[#D4AF5A]/20 border-[#D4AF5A]/50 text-[#E2C275] light:text-[#9A7422] font-bold shadow-sm' 
                 : 'bg-white/[0.02] border-white/5 text-slate-500'
             }`}>
               <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
-                step === 3 ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
+                step === 3 ? 'bg-[#D4AF5A] text-slate-950 font-bold' : 'bg-slate-800 text-slate-400'
               }`}>
                 3
               </span>
@@ -596,7 +596,7 @@ export const CustomerPackages = () => {
                   key={pkg.id} 
                   className={`rounded-3xl flex flex-col justify-between transition-all duration-300 relative overflow-hidden motionsites-glass ${
                     isFeatured
-                      ? 'border-2 border-emerald-500/70 shadow-[0_0_40px_rgba(16,185,129,0.18)]'
+                      ? 'border-2 border-[#D4AF5A]/70 shadow-[0_0_40px_rgba(212,175,90,0.18)]'
                       : 'border border-white/10 hover:border-white/20'
                   }`}
                 >
@@ -604,11 +604,11 @@ export const CustomerPackages = () => {
                   {guide.badge && (
                     <div className={`py-2 px-4 text-center border-b ${
                       isFeatured 
-                        ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300 font-bold' 
+                        ? 'bg-[#D4AF5A]/20 border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422] font-bold' 
                         : 'bg-black/40 border-white/5 text-slate-400'
                     }`}>
                       <span className="text-[11px] font-mono tracking-wider uppercase flex items-center justify-center gap-1.5">
-                        {isFeatured && <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                        {isFeatured && <Sparkles className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />}
                         {guide.badge}
                       </span>
                     </div>
@@ -635,7 +635,7 @@ export const CustomerPackages = () => {
                       <div className="p-3 rounded-xl bg-slate-950/80 border border-white/10 space-y-2">
                         <div className="flex items-center justify-between text-[11px] font-mono">
                           <span className="text-slate-300 font-medium flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-emerald-400" /> Validity Term
+                            <Clock className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Validity Term
                           </span>
                           <span className="text-slate-400 text-[10px]">
                             {currentDuration === null ? 'Permanent Key' : `${currentDuration} Month${currentDuration > 1 ? 's' : ''}`}
@@ -658,7 +658,7 @@ export const CustomerPackages = () => {
                                 onClick={() => setPackageDurations({ ...packageDurations, [pkg.id]: opt.value })}
                                 className={`py-2 px-1 rounded-md text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
                                   isSelected 
-                                    ? 'bg-emerald-500 text-slate-950 font-bold shadow-md shadow-[#D4AF5A]/20' 
+                                    ? 'bg-[#D4AF5A] text-slate-950 font-bold shadow-md shadow-[#D4AF5A]/20' 
                                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                                 }`}
                               >
@@ -684,7 +684,7 @@ export const CustomerPackages = () => {
                             </span>
                           </div>
                           {discount && (
-                            <span className="text-[11px] text-emerald-400 font-medium flex items-center gap-1 mt-1">
+                            <span className="text-[11px] text-[#D4AF5A] light:text-[#8E6514] font-medium flex items-center gap-1 mt-1">
                               <Sparkles className="w-3 h-3 shrink-0" />
                               {discount}
                             </span>
@@ -693,7 +693,7 @@ export const CustomerPackages = () => {
 
                         <div className="text-right">
                           <span className="text-[10px] font-mono px-2 py-1 rounded-md bg-slate-800 text-slate-300 border border-white/10 flex items-center gap-1">
-                            <Lock className="w-3 h-3 text-emerald-400" /> 1 Device Lock
+                            <Lock className="w-3 h-3 text-[#D4AF5A] light:text-[#8E6514]" /> 1 Device Lock
                           </span>
                         </div>
                       </div>
@@ -706,7 +706,7 @@ export const CustomerPackages = () => {
                         <div className="space-y-1.5">
                           {includesList.map((item: string) => (
                             <div key={item} className="flex items-center text-xs text-slate-300 gap-2">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                               <span className="font-medium">{item}</span>
                             </div>
                           ))}
@@ -720,7 +720,7 @@ export const CustomerPackages = () => {
                       onClick={() => handleBuyClick(pkg)} 
                       className={`w-full py-3 px-4 rounded-xl font-bold text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] ${
                         isFeatured
-                          ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/25'
+                          ? 'bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] shadow-lg shadow-[#D4AF5A]/25'
                           : 'bg-white/10 hover:bg-white/15 text-white border border-white/10 hover:border-white/20'
                       }`}
                     >
@@ -739,7 +739,7 @@ export const CustomerPackages = () => {
       {step === 2 && (
         <div className="max-w-xl mx-auto rounded-2xl bg-slate-900/80 border border-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-6">
           <div className="border-b border-white/10 pb-5 space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-semibold">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D4AF5A] light:text-[#8E6514] font-semibold">
               <User className="w-4 h-4" /> Step 2 • Student Verification
             </div>
             <h2 className="text-xl font-bold text-white tracking-tight">
@@ -757,7 +757,7 @@ export const CustomerPackages = () => {
               </div>
               <div className="text-right">
                 <span className="text-slate-400 block font-mono text-[11px]">Total Payable:</span>
-                <span className="text-emerald-400 font-bold text-lg font-mono">₹{selectedPrice.toLocaleString('en-IN')}</span>
+                <span className="text-[#D4AF5A] light:text-[#8E6514] font-bold text-lg font-mono">₹{selectedPrice.toLocaleString('en-IN')}</span>
               </div>
             </div>
           </div>
@@ -776,7 +776,7 @@ export const CustomerPackages = () => {
                   <User className="w-3.5 h-3.5 text-slate-400" /> Full Name
                 </label>
                 {nameStatus.isValid ? (
-                  <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                  <span className="text-[11px] text-[#D4AF5A] light:text-[#8E6514] font-mono flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" /> Real Name Verified
                   </span>
                 ) : nameTouched && (
@@ -798,7 +798,7 @@ export const CustomerPackages = () => {
                 className={`w-full px-4 py-2.5 bg-slate-950/80 border rounded-xl focus:outline-none focus:ring-2 text-white text-sm font-mono transition-all ${
                   nameTouched && !nameStatus.isValid
                     ? 'border-rose-500 focus:ring-rose-500/40 focus:border-rose-400'
-                    : 'border-white/10 focus:ring-emerald-500/40 focus:border-emerald-400'
+                    : 'border-white/10 focus:ring-[#D4AF5A]/40 focus:border-[#D4AF5A]'
                 }`}
               />
               {nameTouched && !nameStatus.isValid && nameStatus.error && (
@@ -812,7 +812,7 @@ export const CustomerPackages = () => {
                   <Phone className="w-3.5 h-3.5 text-slate-400" /> Mobile Number (10-Digit)
                 </label>
                 {phoneStatus.isValid ? (
-                  <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                  <span className="text-[11px] text-[#D4AF5A] light:text-[#8E6514] font-mono flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" /> Valid 10-Digit
                   </span>
                 ) : phoneTouched && (
@@ -824,7 +824,7 @@ export const CustomerPackages = () => {
               <div className={`relative flex rounded-xl overflow-hidden border transition-all ${
                 phoneTouched && !phoneStatus.isValid 
                   ? 'border-rose-500' 
-                  : 'border-white/10 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-500/30'
+                  : 'border-white/10 focus-within:border-[#D4AF5A] focus-within:ring-2 focus-within:ring-[#D4AF5A]/30'
               }`}>
                 <div className="inline-flex items-center px-3.5 bg-slate-900 border-r border-white/10 text-slate-300 text-xs font-mono font-bold select-none gap-1.5">
                   <span>🇮🇳</span>
@@ -855,7 +855,7 @@ export const CustomerPackages = () => {
                   <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> Confirm 10-Digit Mobile Number
                 </label>
                 {phonesMatch ? (
-                  <span className="text-[11px] text-emerald-400 font-mono flex items-center gap-1">
+                  <span className="text-[11px] text-[#D4AF5A] light:text-[#8E6514] font-mono flex items-center gap-1">
                     <Check className="w-3.5 h-3.5" /> Matched
                   </span>
                 ) : confirmPhoneTouched && (
@@ -894,7 +894,7 @@ export const CustomerPackages = () => {
                   type="checkbox"
                   checked={phoneOwnershipConfirmed}
                   onChange={e => setPhoneOwnershipConfirmed(e.target.checked)}
-                  className="mt-0.5 accent-emerald-500 rounded cursor-pointer"
+                  className="mt-0.5 accent-[#D4AF5A] rounded cursor-pointer"
                 />
                 <span>
                   I verify this is my active personal 10-digit mobile number (used for UPI payment verification and license support).
@@ -912,7 +912,7 @@ export const CustomerPackages = () => {
                 value={formData.collegeName} 
                 onChange={e => setFormData({...formData, collegeName: e.target.value})} 
                 placeholder="e.g. Saveetha School of Engineering"
-                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 text-white text-sm font-mono transition-all" 
+                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4AF5A]/40 focus:border-[#D4AF5A] text-white text-sm font-mono transition-all" 
               />
             </div>
 
@@ -952,7 +952,7 @@ export const CustomerPackages = () => {
                 type="text" 
                 value={formData.academicYear} 
                 onChange={e => setFormData({...formData, academicYear: e.target.value})} 
-                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 text-white text-sm font-mono transition-all" 
+                className="w-full px-4 py-2.5 bg-slate-950/80 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4AF5A]/40 focus:border-[#D4AF5A] text-white text-sm font-mono transition-all" 
                 placeholder="e.g. 3rd Year" 
               />
             </div>
@@ -968,7 +968,7 @@ export const CustomerPackages = () => {
               <button 
                 type="submit" 
                 disabled={verifyingDetails}
-                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-[#D4AF5A]/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                className="flex-1 py-3 bg-[#D4AF5A] hover:bg-[#E2C275] disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-[#D4AF5A]/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
               >
                 <span>{verifyingDetails ? 'Verifying Details...' : 'Continue to Payment'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -982,7 +982,7 @@ export const CustomerPackages = () => {
       {step === 3 && (
         <div className="max-w-xl mx-auto rounded-2xl bg-slate-900/80 border border-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-6">
           <div className="text-center space-y-1.5 border-b border-white/10 pb-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] font-mono text-xs font-semibold">
               <CreditCard className="w-3.5 h-3.5" /> Step 3 • UPI Payment Settlement
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -1000,7 +1000,7 @@ export const CustomerPackages = () => {
               <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 block mb-0.5">
                 Total Amount Payable
               </span>
-              <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight font-mono">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#D4AF5A] light:text-[#8E6514] tracking-tight font-mono">
                 ₹{selectedPrice.toLocaleString('en-IN')}
               </div>
               <span className="text-xs font-mono text-slate-300 mt-1 block">
@@ -1031,7 +1031,7 @@ export const CustomerPackages = () => {
                 <div>
                   <span className="text-[11px] font-mono text-slate-400 block mb-1">Official UPI VPA</span>
                   <div className="inline-flex items-center gap-2 p-2 rounded-lg bg-black/60 border border-white/10">
-                    <span className="font-mono text-xs text-emerald-300 font-bold select-all">
+                    <span className="font-mono text-xs text-[#E2C275] light:text-[#9A7422] font-bold select-all">
                       {merchantUpiId || 'phantomlead@upi'}
                     </span>
                     <button
@@ -1040,13 +1040,13 @@ export const CustomerPackages = () => {
                       className="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer"
                       title="Copy UPI ID"
                     >
-                      {copiedUpi ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedUpi ? <Check className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
                   </div>
                 </div>
 
                 {copiedUpi && (
-                  <span className="text-[11px] text-emerald-400 font-mono block">
+                  <span className="text-[11px] text-[#D4AF5A] light:text-[#8E6514] font-mono block">
                     ✓ UPI ID copied to clipboard!
                   </span>
                 )}
@@ -1070,7 +1070,7 @@ export const CustomerPackages = () => {
           {/* Quick Payment Instructions */}
           <div className="p-4 rounded-xl bg-slate-950/60 border border-white/10 space-y-2">
             <span className="text-[11px] font-mono uppercase tracking-wider text-slate-300 font-semibold block flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" /> How to Complete Payment:
+              <ShieldCheck className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" /> How to Complete Payment:
             </span>
             <ol className="space-y-1.5 text-xs text-slate-400 list-decimal list-inside leading-relaxed">
               <li>Open Google Pay, PhonePe, or Paytm and scan the QR or pay to the UPI ID above.</li>
@@ -1088,7 +1088,7 @@ export const CustomerPackages = () => {
             <ul className="space-y-1.5 text-xs text-slate-400">
               {installationSteps.map((stepText, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-emerald-400 font-mono text-[11px] font-bold">0{idx + 1}.</span>
+                  <span className="text-[#D4AF5A] light:text-[#8E6514] font-mono text-[11px] font-bold">0{idx + 1}.</span>
                   <span>{stepText}</span>
                 </li>
               ))}
@@ -1107,7 +1107,7 @@ export const CustomerPackages = () => {
                 maxLength={24}
                 value={formData.upiId} 
                 onChange={e => setFormData({...formData, upiId: e.target.value})} 
-                className="w-full px-4 py-3 bg-slate-950/80 border border-white/15 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400 font-mono text-center text-lg text-white font-bold tracking-wider transition-all placeholder:text-slate-600" 
+                className="w-full px-4 py-3 bg-slate-950/80 border border-white/15 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D4AF5A]/40 focus:border-[#D4AF5A] font-mono text-center text-lg text-white font-bold tracking-wider transition-all placeholder:text-slate-600" 
                 placeholder="e.g. 403819284719" 
               />
               <span className="text-[11px] text-slate-500 mt-1 block text-center">
@@ -1126,7 +1126,7 @@ export const CustomerPackages = () => {
               <button 
                 type="submit" 
                 disabled={submittingPayment}
-                className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-[#D4AF5A]/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                className="flex-1 py-3 bg-[#D4AF5A] hover:bg-[#E2C275] disabled:opacity-50 text-slate-950 rounded-xl font-bold cursor-pointer text-xs font-mono uppercase tracking-wider shadow-lg shadow-[#D4AF5A]/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
               >
                 {submittingPayment ? (
                   <span>Recording UTR...</span>

@@ -236,7 +236,7 @@ export const CustomerLicenses = () => {
   const getInstallerInfo = (license: CustomerLicense) => {
     let installerName = 'SecureInstaller_L.exe';
     let editionLabel = 'Lifetime Edition';
-    let badgeColor = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
+    let badgeColor = 'bg-[#D4AF5A]/10 text-[#D4AF5A] light:text-[#8E6514] border-[#D4AF5A]/30';
 
     if (license.duration_months === -10) {
       installerName = 'SecureInstaller_T.exe';
@@ -257,7 +257,7 @@ export const CustomerLicenses = () => {
     } else {
       installerName = 'SecureInstaller_L.exe';
       editionLabel = 'Permanent Lifetime';
-      badgeColor = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+      badgeColor = 'bg-[#D4AF5A]/15 text-[#E2C275] light:text-[#9A7422] border-[#D4AF5A]/40';
     }
 
     return { installerName, editionLabel, badgeColor };
@@ -370,8 +370,8 @@ export const CustomerLicenses = () => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[450px] space-y-4">
-        <div className="w-10 h-10 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin shadow-[0_0_20px_rgba(16,185,129,0.4)]" />
-        <p className="font-mono text-xs tracking-wider uppercase text-emerald-300">
+        <div className="w-10 h-10 border-4 border-[#D4AF5A] border-t-transparent rounded-full animate-spin shadow-[0_0_20px_rgba(212,175,90,0.4)]" />
+        <p className="font-mono text-xs tracking-wider uppercase text-[#E2C275] light:text-[#9A7422]">
           Syncing cryptographic license state...
         </p>
       </div>
@@ -384,13 +384,13 @@ export const CustomerLicenses = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-sans uppercase tracking-wider text-emerald-400 font-bold">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF5A] animate-pulse" />
+            <span className="text-xs font-sans uppercase tracking-wider text-[#D4AF5A] light:text-[#8E6514] font-bold">
               License Management
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <Key className="w-6 h-6 text-emerald-400" />
+            <Key className="w-6 h-6 text-[#D4AF5A] light:text-[#8E6514]" />
             My License &amp; Device Lock
           </h1>
         </div>
@@ -403,7 +403,7 @@ export const CustomerLicenses = () => {
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white rounded-xl text-xs font-sans font-semibold border border-white/10 transition-all cursor-pointer disabled:opacity-50"
             title="Refresh license state"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] ${refreshing ? 'animate-spin' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh Status'}</span>
           </button>
         </div>
@@ -469,13 +469,13 @@ export const CustomerLicenses = () => {
       {!activeLicense ? (
         <div className="relative overflow-hidden rounded-2xl bg-[#16241E] light:bg-white p-8 sm:p-12 shadow-xl border border-white/10 light:border-slate-200 text-center">
           {/* Status Icon */}
-          <div className="relative mx-auto mb-6 w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-sm">
-            <ShieldCheck className="w-8 h-8 text-emerald-400" />
+          <div className="relative mx-auto mb-6 w-16 h-16 rounded-2xl bg-[#D4AF5A]/10 border border-[#D4AF5A]/30 flex items-center justify-center text-[#D4AF5A] light:text-[#8E6514] shadow-sm">
+            <ShieldCheck className="w-8 h-8 text-[#D4AF5A] light:text-[#8E6514]" />
           </div>
 
           {/* Fresh Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-sans font-semibold mb-3">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] text-xs font-sans font-semibold mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#D4AF5A] animate-pulse" />
             Account Ready: 100% Clean
           </div>
 
@@ -490,7 +490,7 @@ export const CustomerLicenses = () => {
           {/* 3 Status Blocks */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto mb-8 text-left">
             <div className="bg-black/60 rounded-xl p-5 border border-white/10 flex flex-col justify-between">
-              <div className="flex items-center gap-2 mb-2 text-emerald-400">
+              <div className="flex items-center gap-2 mb-2 text-[#D4AF5A] light:text-[#8E6514]">
                 <HardDrive className="w-4 h-4" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Device Slot</span>
               </div>
@@ -499,7 +499,7 @@ export const CustomerLicenses = () => {
             </div>
 
             <div className="bg-black/60 rounded-xl p-5 border border-white/10 flex flex-col justify-between">
-              <div className="flex items-center gap-2 mb-2 text-emerald-400">
+              <div className="flex items-center gap-2 mb-2 text-[#D4AF5A] light:text-[#8E6514]">
                 <ShieldCheck className="w-4 h-4" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Status</span>
               </div>
@@ -521,7 +521,7 @@ export const CustomerLicenses = () => {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/dashboard/packages"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-[#D4AF5A]/20 rounded-xl transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#D4AF5A] hover:bg-[#E2C275] text-[#111111] font-bold text-sm shadow-lg shadow-[#D4AF5A]/20 rounded-xl transition-all cursor-pointer active:scale-95"
             >
               <span>Browse Packages</span>
               <ArrowRight className="w-4 h-4" />
@@ -564,7 +564,7 @@ export const CustomerLicenses = () => {
                             <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF5A] animate-ping" />
                             UPDATE AVAILABLE &bull; v{pkgVersion}
                           </span>
-                          <span className="text-xs font-mono text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 rounded-full font-bold">
+                          <span className="text-xs font-mono text-[#D4AF5A] light:text-[#8E6514] border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-2 py-0.5 rounded-full font-bold">
                             FREE IN-PLACE UPGRADE
                           </span>
                         </div>
@@ -606,17 +606,17 @@ export const CustomerLicenses = () => {
               )}
               {/* Tactical Main Card */}
               <div className="relative overflow-hidden rounded-3xl glass-panel border border-white/15 p-6 sm:p-8 shadow-2xl">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-emerald-500/10 via-purple-500/10 to-transparent blur-3xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#D4AF5A]/12 via-purple-500/10 to-transparent blur-3xl pointer-events-none" />
 
                 {/* Tactical Header */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
                       <span className="relative flex h-2.5 w-2.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF5A] opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF5A]" />
                       </span>
-                      <span className="text-[11px] font-mono uppercase tracking-widest font-bold text-emerald-300">
+                      <span className="text-[11px] font-mono uppercase tracking-widest font-bold text-[#E2C275] light:text-[#9A7422]">
                         ACTIVE LICENSE
                       </span>
                       <span className="text-slate-500">•</span>
@@ -642,35 +642,35 @@ export const CustomerLicenses = () => {
                 {/* 3 Modular Cyber Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 py-6">
                   {/* Card 1: Cryptographic License Key Vault */}
-                  <div className="glass-panel rounded-2xl p-5 flex flex-col justify-between border border-emerald-500/30 hover:border-emerald-400/50 transition-all">
+                  <div className="glass-panel rounded-2xl p-5 flex flex-col justify-between border border-[#D4AF5A]/30 hover:border-[#D4AF5A]/50 transition-all">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="text-xs font-mono uppercase font-bold text-slate-300 flex items-center gap-1.5">
-                          <Sparkles className="w-4 h-4 text-emerald-400" /> License Key
+                          <Sparkles className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" /> License Key
                         </span>
-                        <span className="text-[10px] text-emerald-300 font-mono bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">
+                        <span className="text-[10px] text-[#E2C275] light:text-[#9A7422] font-mono bg-[#1E3028] light:bg-[#F5EDD4] px-2 py-0.5 rounded border border-[#D4AF5A]/35">
                           Active
                         </span>
                       </div>
 
                       {activeLicense.license_key ? (
-                        <div className="bg-black/70 border border-emerald-500/30 rounded-xl p-3.5 flex flex-col gap-2.5">
-                          <span className="text-emerald-300 font-mono font-bold text-sm sm:text-base tracking-widest select-all break-all text-center">
+                        <div className="bg-black/70 border border-[#D4AF5A]/30 rounded-xl p-3.5 flex flex-col gap-2.5">
+                          <span className="text-[#E2C275] light:text-[#9A7422] font-mono font-bold text-sm sm:text-base tracking-widest select-all break-all text-center">
                             {activeLicense.license_key}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopyKey(activeLicense.license_key!)}
-                            className="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 hover:text-white transition-all flex items-center justify-center gap-1.5 text-xs font-bold font-mono border border-emerald-500/40 cursor-pointer shadow-sm active:scale-95"
+                            className="w-full py-2.5 rounded-xl bg-[#D4AF5A]/20 hover:bg-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] hover:text-white transition-all flex items-center justify-center gap-1.5 text-xs font-bold font-mono border border-[#D4AF5A]/40 cursor-pointer shadow-sm active:scale-95"
                           >
                             {copiedKey === activeLicense.license_key ? (
                               <>
-                                <Check className="w-4 h-4 text-emerald-400" />
+                                <Check className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" />
                                 <span>Key Copied to Clipboard!</span>
                               </>
                             ) : (
                               <>
-                                <Copy className="w-4 h-4 text-emerald-400" />
+                                <Copy className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514]" />
                                 <span>Copy License Key</span>
                               </>
                             )}
@@ -681,7 +681,7 @@ export const CustomerLicenses = () => {
                       )}
                     </div>
                     <div className="text-[11px] text-slate-400 mt-3 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                       <span>Paste into SecureInstaller when prompted</span>
                     </div>
                   </div>
@@ -736,12 +736,12 @@ export const CustomerLicenses = () => {
                       ? 'bg-rose-950/30 border-rose-500/50 shadow-[0_0_20px_rgba(244,63,94,0.2)]'
                       : countdown.urgency === 'warning'
                       ? 'bg-amber-950/30 border-amber-500/50 shadow-[0_0_20px_rgba(245,158,11,0.2)]'
-                      : 'glass-panel border-emerald-500/30 hover:border-emerald-400/50'
+                      : 'glass-panel border-[#D4AF5A]/30 hover:border-[#D4AF5A]/50'
                   }`}>
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="text-xs font-mono uppercase font-bold text-slate-300 flex items-center gap-1.5">
-                          <Clock className={`w-4 h-4 ${countdown.urgency === 'critical' ? 'text-rose-400 animate-spin' : countdown.urgency === 'warning' ? 'text-amber-400' : 'text-emerald-400'}`} />
+                          <Clock className={`w-4 h-4 ${countdown.urgency === 'critical' ? 'text-rose-400 animate-spin' : countdown.urgency === 'warning' ? 'text-amber-400' : 'text-[#D4AF5A] light:text-[#8E6514]'}`} />
                           Time Remaining
                         </span>
                         <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
@@ -749,7 +749,7 @@ export const CustomerLicenses = () => {
                             ? 'bg-rose-950/80 text-rose-300 border-rose-700/60'
                             : countdown.urgency === 'warning'
                             ? 'bg-amber-950/80 text-amber-300 border-amber-700/60'
-                            : 'bg-emerald-950/60 text-emerald-300 border-emerald-800/50'
+                            : 'bg-[#1E3028] light:bg-[#F5EDD4] text-[#E2C275] light:text-[#9A7422] border-[#D4AF5A]/35'
                         }`}>
                           Live Clock
                         </span>
@@ -760,7 +760,7 @@ export const CustomerLicenses = () => {
                           ? 'bg-rose-950/50 border border-rose-800/60'
                           : countdown.urgency === 'warning'
                           ? 'bg-amber-950/50 border border-amber-800/60'
-                          : 'bg-black/70 border border-emerald-500/30'
+                          : 'bg-black/70 border border-[#D4AF5A]/30'
                       }`}>
                         <div className={`font-mono font-black text-xl sm:text-2xl tracking-wider tabular-nums ${
                           countdown.urgency === 'critical'
@@ -768,8 +768,8 @@ export const CustomerLicenses = () => {
                             : countdown.urgency === 'warning'
                             ? 'text-amber-400'
                             : countdown.isPermanent
-                            ? 'text-emerald-300 text-lg'
-                            : 'text-emerald-400'
+                            ? 'text-[#E2C275] light:text-[#9A7422] text-lg'
+                            : 'text-[#D4AF5A] light:text-[#8E6514]'
                         }`}>
                           {countdown.countdownStr}
                         </div>
@@ -779,7 +779,7 @@ export const CustomerLicenses = () => {
                             : countdown.urgency === 'warning'
                             ? 'text-amber-300'
                             : countdown.isPermanent
-                            ? 'text-emerald-300'
+                            ? 'text-[#E2C275] light:text-[#9A7422]'
                             : 'text-slate-300'
                         }`}>
                           {countdown.moreToExpireText}
@@ -798,11 +798,11 @@ export const CustomerLicenses = () => {
 
                 {/* Download Notice Banner */}
                 {downloadNotice && (
-                  <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center gap-2 animate-in fade-in duration-200 mb-4">
+                  <div className="p-3.5 rounded-xl bg-[#D4AF5A]/15 border border-[#D4AF5A]/40 text-[#E2C275] light:text-[#9A7422] text-xs font-mono flex items-center gap-2 animate-in fade-in duration-200 mb-4">
                     {downloadingFile ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-emerald-400 shrink-0" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                     ) : (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
                     )}
                     <span>{downloadNotice}</span>
                   </div>
@@ -815,7 +815,7 @@ export const CustomerLicenses = () => {
                       type="button"
                       onClick={() => handleDownload(installerName)}
                       disabled={downloadingFile === installerName}
-                      className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600 hover:from-emerald-400 hover:to-teal-400 text-slate-950 rounded-xl font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all hover:scale-[1.02] cursor-pointer active:scale-95 disabled:opacity-75 disabled:cursor-wait"
+                      className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-[#D4AF5A] via-[#E2C275] to-[#C49A3E] hover:from-[#E2C275] hover:to-[#D4AF5A] text-slate-950 rounded-xl font-bold text-sm shadow-lg shadow-[#D4AF5A]/25 transition-all hover:scale-[1.02] cursor-pointer active:scale-95 disabled:opacity-75 disabled:cursor-wait"
                     >
                       {downloadingFile === installerName ? (
                         <Loader2 className="w-4 h-4 animate-spin text-slate-950" />

@@ -25,14 +25,14 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
 
   return (
     <div className="relative overflow-hidden rounded-3xl bg-[#16241E] light:bg-white border border-[#D4AF5A]/30 p-6 sm:p-8 backdrop-blur-xl space-y-6">
-      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-emerald-500/10 via-[#D4AF5A]/10 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#D4AF5A]/12 via-[#D4AF5A]/10 to-transparent blur-3xl pointer-events-none" />
 
       {/* Header Deck */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10 relative z-10">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="px-3 py-0.5 rounded-full bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 text-[#E2C275] light:text-[#9A7422] text-[11px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
               Your Active Plan Tools &amp; Hotkeys
             </span>
             <span className="text-xs font-mono text-slate-400 bg-slate-900 border border-white/10 px-2.5 py-0.5 rounded-full">
@@ -65,7 +65,7 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
             <span>Download Tool Guide PDF</span>
           </button>
 
-          <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
+          <span className="text-xs font-mono text-[#D4AF5A] light:text-[#8E6514] bg-[#1E3028] light:bg-[#F5EDD4] border border-[#D4AF5A]/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5" />
             {tools.length} Assistant{tools.length > 1 ? 's' : ''} Enabled
           </span>
@@ -82,7 +82,7 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
               onClick={() => setActiveToolId(tool.id)}
               className={`px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer border ${
                 isActive
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-md shadow-[#D4AF5A]/20'
+                  ? 'bg-[#D4AF5A]/20 text-[#E2C275] light:text-[#9A7422] border-[#D4AF5A]/50 shadow-md shadow-[#D4AF5A]/20'
                   : 'bg-black/60 text-slate-400 border-white/10 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -101,11 +101,11 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
         <div className="relative rounded-2xl bg-black/70 border border-white/10 p-5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF5A]/15 border border-[#D4AF5A]/30 flex items-center justify-center text-2xl shrink-0 shadow-sm">
                 {currentTool.icon}
               </div>
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#D4AF5A] light:text-[#8E6514] font-bold block">
                   {currentTool.badge}
                 </span>
                 <h4 className="text-lg font-bold text-white flex items-center gap-2">
@@ -117,7 +117,7 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
             {/* Hotkey Keybind Pill */}
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono text-slate-400">Trigger Hotkey:</span>
-              <kbd className="px-4 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 font-mono text-sm font-bold shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+              <kbd className="px-4 py-1.5 rounded-xl bg-[#16241E]/95 light:bg-[#F5EDD4] border border-[#D4AF5A]/60 text-[#E2C275] light:text-[#9A7422] font-mono text-sm font-bold shadow-[0_0_15px_rgba(212,175,90,0.3)]">
                 {currentTool.shortcut}
               </kbd>
               {currentTool.secondaryShortcut && (
@@ -131,7 +131,7 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
           {/* Sequential Step-by-Step Execution Guide */}
           <div className="space-y-3 pt-2">
             <h5 className="text-xs font-mono uppercase tracking-wider text-slate-300 font-bold flex items-center gap-2">
-              <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+              <BookOpen className="w-3.5 h-3.5 text-[#D4AF5A] light:text-[#8E6514]" />
               <span>{currentTool.instructionTitle}</span>
             </h5>
 
@@ -141,7 +141,7 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
                   key={idx}
                   className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-white/5 text-xs text-slate-300 leading-relaxed font-sans"
                 >
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-mono font-bold flex items-center justify-center text-[11px] shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-[#D4AF5A]/20 text-[#D4AF5A] light:text-[#8E6514] border border-[#D4AF5A]/30 font-mono font-bold flex items-center justify-center text-[11px] shrink-0">
                     {idx + 1}
                   </span>
                   <span>{step}</span>
@@ -151,8 +151,8 @@ export const PackageToolsUsageCard: React.FC<PackageToolsUsageCardProps> = ({
           </div>
 
           {/* Operational Tip Footer */}
-          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300 flex items-center gap-2 font-mono">
-            <HelpCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="p-3.5 rounded-xl bg-[#D4AF5A]/10 border border-[#D4AF5A]/25 text-xs text-[#E2C275] light:text-[#9A7422] flex items-center gap-2 font-mono">
+            <HelpCircle className="w-4 h-4 text-[#D4AF5A] light:text-[#8E6514] shrink-0" />
             <span>
               <strong>Pro-Tip:</strong> {currentTool.tips}
             </span>
