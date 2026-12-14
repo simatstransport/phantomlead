@@ -15,7 +15,7 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.2.0.zip",
     "alt_zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_version-2.3.0.zip",
-    "sha256": "5a98209015adfa6efa8dfc4584de8f9397694a9c8d52a85ffc82fd1181a2fdb0"
+    "sha256": "322101828e4b4595bd764f626c8ba5014319c4dfa717b2fcec2b6a6d53b42901"
   },
   {
     "package_code": "FULL_ACCESS_MANUAL",
@@ -32,7 +32,7 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\FULL_ACCESS_MANUAL_version-2.3.0.zip",
     "alt_zip_path": null,
-    "sha256": "60b9f82124475e2627b7f0be493e004f26e8d1915411cf30cfdaabf6ec723fff"
+    "sha256": "6de2c789957f68f6d32370bd0019cda7ff8a0a994880e6487d2a776154eb8661"
   },
   {
     "package_code": "PYTHON_C",
@@ -44,7 +44,7 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\PYTHON_C_version-2.0.0.zip",
     "alt_zip_path": null,
-    "sha256": "628eab5f97eee7b362453a89762a036a378ad72e96b6b186ef4357801d08a796"
+    "sha256": "f4a9643c8f25082ce51a02da99513f10886570cb066fe538ae0bce51f72d5a2a"
   },
   {
     "package_code": "JAVA_VIVA",
@@ -56,7 +56,7 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_VIVA_version-2.0.0.zip",
     "alt_zip_path": null,
-    "sha256": "a31885d489b5430f57b02f45bbb566ffa68c9e402be51555680892264ee9cb39"
+    "sha256": "3eeb3f715e0dcb6b6b1da5409d7213a317f42da8c680af5e51ea7cb02cfa1c10"
   },
   {
     "package_code": "JAVA_QA",
@@ -70,7 +70,7 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.0.0.zip",
     "alt_zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\JAVA_QA_version-1.1.0.zip",
-    "sha256": "ad1ae2d0f6cd42536478a35100620830dbcbf94b261a54cb7c25b36d0864ed11"
+    "sha256": "55fd878cc605ad76a1d37b981c357c530e1f7079b4dbcd13f7bf8bd687699c03"
   },
   {
     "package_code": "QA_PLACEMENT",
@@ -83,6 +83,6 @@
     ],
     "zip_path": "c:\\Users\\Admin\\Documents\\phantomlead\\secure-license-platform\\dist_packages\\QA_PLACEMENT_version-2.2.0.zip",
     "alt_zip_path": null,
-    "sha256": "4a49e122cfd3374401fe1032a8bd9986641ad063089ab8d9d6081ab06399f114"
+    "sha256": "c3e2df574aeb5634fa80509b781fda3678528f014865a4352a399fdf2290f01d"
   }
 ]
