@@ -142,7 +142,7 @@ serve(async (req) => {
       
       const isMatch = (boundFp === fingerprint) || (boundHost && clientHostname && boundHost === clientHostname);
       if (!isMatch) {
-        return new Response(JSON.stringify({ valid: false, error: 'This license is already registered to another device.' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 })
+        return new Response(JSON.stringify({ valid: false, status: 'DEVICE_MISMATCH', error: 'This license is already registered to another device.' }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 })
       }
     }
 

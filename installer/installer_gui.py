@@ -1,4 +1,5 @@
 import os
+import platform
 import stat
 import sys
 import ctypes
@@ -546,7 +547,7 @@ def run_heartbeat(mode="TIMEBOMB"):
                 try:
                     resp = requests.post(
                         API_VALIDATE_LICENSE,
-                        json={"license_key": license_key, "device_id": hwid},
+                        json={"license_key": license_key, "device_id": hwid, "hostname": platform.node()},
                         headers=headers,
                         timeout=10
                     )

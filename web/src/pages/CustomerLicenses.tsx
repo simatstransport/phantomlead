@@ -317,7 +317,8 @@ export const CustomerLicenses = () => {
         }
       }
 
-      setRevokedLicense(foundRevoked);
+      // Only show revocation notice if the customer has no active license
+      setRevokedLicense(validLicenses.length === 0 ? foundRevoked : null);
 
       // Do NOT silently delete expired or revoked licenses.
       // Licenses remain until the admin manually deletes them or customer acknowledges.
